@@ -57,6 +57,7 @@ h1{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;font-size:clamp
 main{padding:6px 0 60px}
 .unit{display:grid;grid-template-columns:240px 1fr;gap:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
 .unit.off{opacity:.62}
+.ph.none{display:none}/* no photo: the card starts with the name instead of an empty grey box */
 .ph{aspect-ratio:4/3;border-radius:12px;background:var(--stone);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:13px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ub{display:flex;flex-direction:column;min-width:0}
@@ -245,7 +246,7 @@ function render(){const nights=din&&dout?Math.round((toT(dout)-toT(din))/DAY):0,
 // photos: one request per unit, only when its card is near the screen
 const PH={};let io=null;
 function loadPhotos(){const els=[...document.querySelectorAll("[data-ph]")];
-  const put=el=>{const a=el.dataset.ph;if(PH[a]!==undefined){if(PH[a])el.innerHTML=`<img src="${PH[a]}" alt="${esc(a)}" loading="lazy">`;return}
+  const put=el=>{const a=el.dataset.ph;if(PH[a]!==undefined){if(PH[a])el.innerHTML=`<img src="${PH[a]}" alt="${esc(a)}" loading="lazy">`;else if(PH[a]==="")el.classList.add("none");return}
     PH[a]=null;api("pub_photo",{apt:a}).then(r=>{PH[a]=r.data||"";document.querySelectorAll(`[data-ph="${CSS.escape(a)}"]`).forEach(put)}).catch(()=>{PH[a]=""})};
   if(!("IntersectionObserver" in window)){els.forEach(put);return}
   io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);put(e.target)}}),{rootMargin:"300px"});els.forEach(el=>PH[el.dataset.ph]?put(el):io.observe(el))}

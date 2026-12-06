@@ -1700,6 +1700,16 @@ html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"] small,html:
 #f-pay,#f-who{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}#f-pay::-webkit-scrollbar,#f-who::-webkit-scrollbar{display:none}#f-pay button,#f-who button{flex:0 0 auto;white-space:nowrap}
 .faptpick{display:flex;gap:8px;align-items:center;margin:4px 0 6px;flex:1 1 100%;width:100%;grid-column:1/-1}.faptpick .fdd{flex:1}html body .faptpick select{padding-left:14px!important;height:52px!important;font-size:16px!important;border-radius:14px!important;width:100%!important}.faptpick .fdd{flex:1 1 auto!important;min-width:0}
 @media(max-width:599px){#v-azi,#v-cln{padding-bottom:110px}}
+/* design pass 06.12: spacing, the floating + no longer covers the last rows, calendar labels, today column */
+@media (max-width:859px){.wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}
+#f-out{margin-bottom:12px}#f-out:empty{margin:0}
+.bv-nophone{margin:8px 0 6px}
+html:root[data-skin="host"] .sh-tl .td{box-shadow:none!important;background:rgba(6,102,235,.07)!important;width:var(--W)!important;margin-left:0!important;opacity:1!important}
+html:root[data-skin="host"] .sh .bar.stk{padding-left:calc(7px + var(--stk))!important}
+body.ro:has(#subbar:not([hidden]))::after,body.ro:has(.subbar)::after{display:none}
+.inl-ic svg{width:16px;height:16px;vertical-align:-3px}
+[data-uprice]{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}[data-uprice] svg{width:17px;height:17px;flex:none}
+html:root[data-skin="host"] .cal-empty-a .btn{min-height:46px;height:auto!important;padding:11px 16px!important;line-height:1.2}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3354,7 +3364,7 @@ function aptsSection(){
     ${arch.length?`<div class="card"><b>Архив</b><p class="small" style="margin:4px 0 8px">Скрыты из календаря и новых отчётов. Старые брони и расходы остаются.</p>
       ${arch.map(a=>`<div class="setrow" style="gap:8px"><span class="um"><b>${esc(a)}</b><small>${esc(unitLine(a)||"в архиве")}</small></span>
         ${RO?"":`<button type="button" class="btn sm" data-urestore="${esc(a)}">Вернуть</button>`}</div>`).join("")}</div>`:""}
-    <p class="small" style="margin-bottom:0">Нажми на ⚙ рядом с квартирой, чтобы заполнить площадь, спальни, кровати и удобства. Кнопка корзины уводит объект в архив — из календаря пропадает, история броней остаётся.</p>`}
+    <p class="small" style="margin-bottom:0">Нажми на <span class="inl-ic">${setIc("det")}</span> рядом с квартирой, чтобы заполнить площадь, спальни, кровати и удобства. Кнопка корзины уводит объект в архив — из календаря пропадает, история броней остаётся.</p>`}
 // the form's fields; keys the form doesn't show (rtype, the iCal key…) are kept as they were
 const UFORM_K=["layout","kind","group","area","bedrooms","baths","floor","beds","guests","price","pcur","cin","cout","amen","note","desc","how","map","wifi","wpass","door","gate","park","cmin","cpay","cfee","dep","minn","dow","xg","xgFrom","xc","los","bufB","bufA","lead","ahead","maxn","arr"];
 function unitRead(a){const num0=id=>{const v=String(($(id)||{}).value||"").replace(",",".").trim();return v===""?"":Math.max(0,+v||0)},txt=(id,n)=>String(($(id)||{}).value||"").trim().slice(0,n);
@@ -3403,6 +3413,8 @@ function unitRestore(a){
   if(!a||cfg.apts.includes(a)){toast("Уже в списке");return}
   const arch=(cfg.archived||[]).filter(x=>x!==a);
   saveCfg({...cfg,apts:[...cfg.apts,a],archived:arch},"Вернули из архива")}
+// from the unit page straight to its price and settings
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-uprice]");if(!t)return;const a=t.dataset.uprice;closeSheet();show("settings");uOpen=a;uDelArm="";settingsPage("apts");setTimeout(()=>{icalLoad(a);const p=$("uf-price");if(p){p.scrollIntoView({block:"center"});p.focus({preventScroll:true})}},60)});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-uedit],[data-ustep],[data-uamen],[data-uilang],[data-usave],[data-ucopy],[data-ucpall],[data-ucpgo],[data-udel],[data-urestore],[data-uhotel],[data-bedit],[data-bsave],#uh-add");if(!t)return;const ds=t.dataset;
   if(ds.uedit!=null){uOpen=uOpen===ds.uedit?"":ds.uedit;uDelArm="";settingsPage("apts");if(uOpen)setTimeout(()=>icalLoad(uOpen),0);return}
   if(ds.ustep){const el=$("uf-b-"+ds.ustep);el.textContent=Math.max(0,Math.min(20,(+el.textContent||0)+(+ds.d)));const g=$("uf-guests");if(g&&!g.value){const b={};BEDT.forEach(([k])=>b[k]=+$("uf-b-"+k).textContent);g.placeholder="по кроватям: "+capAuto({beds:b})}return}
@@ -3690,7 +3702,8 @@ function toggleCalPic(){const show=!calPicOn();try{localStorage.setItem("kv_calp
   const nextL=show?Lpic:Lname,dL=nextL-prevL;
   sh.style.setProperty("--L",nextL+"px");
   sh.classList.toggle("pics",show);sh.classList.toggle("names",!show);
-  if(el){el.style.scrollPaddingLeft=nextL+"px";el.scrollLeft=Math.max(0,el.scrollLeft+dL);calMon()}
+  /* the first visible day is scrollLeft / day width whatever the name column is, so the scroll stays put (adding dL jumped days back) */
+  if(el){el.style.scrollPaddingLeft=nextL+"px";calMon();calStick()}
   // group row widths follow the stretched rail
   sh.querySelectorAll(".sh-grp").forEach(g=>{const dw=parseFloat(sh.style.getPropertyValue("--days-w"))||0;g.style.width=(nextL+dw)+"px"});
   if(show){sh.classList.remove("tn-anim");void sh.offsetWidth;sh.classList.add("tn-anim");clearTimeout(toggleCalPic._t);toggleCalPic._t=setTimeout(()=>sh.classList.remove("tn-anim"),600)}}
@@ -3781,6 +3794,9 @@ function tinyAmt(b,k=1){const r=v=>String(Math.round(v*k));const parts=[b.mdl?r(
 function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" лей":"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+" "+b.oth_cur:"",+b.util?"ком. "+r(+b.util)+(b.util_cur==="EUR"?"€":b.util_cur==="USD"?"$":" лей"):""].filter(Boolean);return parts.join(" + ")}
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
 const MON_C=["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
+// a stay that began before the visible days: its name slides along so it is never hidden under the unit names
+function calStick(){const el=$("c-body");if(!el)return;const x=el.scrollLeft;
+  el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(x-b.offsetLeft,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
 function calMon(){const el=$("c-body"),m=$("c-mon");if(!el||!m)return;const i=Math.round(el.scrollLeft/calW),a=new Date(calS0+i*DAY),b=new Date(calS0+(i+calP-1)*DAY);const ya=a.getUTCFullYear(),cy=new Date().getFullYear();
   // Fresha-style range in the top bar: 12-18 oct.
   const t=a.getUTCMonth()===b.getUTCMonth()
@@ -3880,7 +3896,7 @@ function renderCal(){
      // old LT offset (BACK-1) hid "today" under a 1-cell photo rail — nudge forward
      if(Lw<=W+1&&go<todayX&&go>=todayX-W-1)go=todayX;
      el.scrollLeft=go;el.scrollTop=t0;
-     calMon();el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(calMon)};
+     calMon();calStick();el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
      // re-fit cell if real width differed from first paint (device chrome / keyboard)
      const CW2=el.clientWidth||CW,cell2=Math.max(28,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
      if(cell2!==cell&&!calRefit){calRefit=true;renderCal();calRefit=false}})}
@@ -4279,7 +4295,7 @@ function finPickupHtml(from,to,label){
   let h=`<h3>Пик-ап · ${esc(label)}</h3>`;
   h+=srcs.length>1?`<div class="finper" role="group" aria-label="Канал"><button type="button" data-pksrc="" aria-pressed="${!pkSrc}">Все каналы</button>${srcs.map(x=>`<button type="button" data-pksrc="${esc(x)}" aria-pressed="${pkSrc===x}">${esc(x)}</button>`).join("")}</div>`:"";
   if(!sel.length) return h+`<div class="empty">За этот период новых броней нет</div>`;
-  h+=`<div class="fks">${fKpi("Новых броней",String(live.length),plural(live.length,"бронь","брони","броней")+" создано")}${fKpi("Ночей",String(nights),"в новых бронях")}${fKpi("Сумма",fmt0(sum)+" €","стоимость новых броней")}${fKpi("Бронируют за",avg===null?"—":avg+" дн.","в среднем до заезда")}</div>`;
+  h+=`<div class="fks">${fKpi("Новых броней",String(live.length),plural(live.length,"бронь","брони","броней")+" создано")}${fKpi("Ночей",String(nights),"в новых бронях")}${fKpi("Сумма",fmt0(sum)+" €","стоимость новых броней")}${fKpi("Бронируют за",avg===null?"—":avg+" "+plural(Math.round(avg),"день","дня","дней"),"в среднем до заезда")}</div>`;
   // new bookings per day (per week if the period is long)
   const days=Math.round((s1-s0)/DAY), step=days>62?7:1, n=Math.ceil(days/step), cnt=Array(n).fill(0);
   live.forEach(b=>{const i=Math.floor((b.createdAt-s0)/DAY/step);if(i>=0&&i<n)cnt[i]++});
@@ -4472,11 +4488,11 @@ function aptPage(a){
     ${ad?`<p class="small" style="margin:6px 0 0">📍 ${esc(ad)} · <a href="${esc(mapsUrl(ad))}" target="_blank" rel="noopener">На карте</a></p>`:""}
     <div class="tiles" style="margin-top:12px">
       <div class="tile"><span>Загрузка · ${MONTHS[mon.m].toLowerCase()}</span><b class="num">${Math.round(st.nights/n*100)}%</b><small>${Math.round(st.nights)} из ${n} ночей</small></div>
-      <div class="tile inc"><span>Доход</span><b class="num">${fmt0(st.inc)} €</b><small>${st.nights?fmt0(st.inc/st.nights)+" €/ночь":"&nbsp;"}</small></div>
+      <div class="tile inc"><span>Доход</span><b class="num">${fmt0(st.inc)} €</b><small>${st.sold?fmt0(st.rev/st.sold)+" €/ночь":"&nbsp;"}</small></div>
       <div class="tile exp"><span>Расходы</span><b class="num">${fmt0(st.exp)} €</b><small>&nbsp;</small></div>
       <div class="tile ok"><span>Прибыль</span><b class="num">${fmt0(st.profit)} €</b><small>&nbsp;</small></div>
     </div>
-    <div class="actions"><button class="btn primary" data-newb="${esc(a)}">+ Бронь</button><button class="btn expbtn" data-newe="${esc(a)}">+ Расход</button><button class="btn" data-photo="${esc(a)}">📷 ${photos[a]?"Сменить фото":"Добавить фото"}</button></div>
+    <div class="actions"><button class="btn primary" data-newb="${esc(a)}">+ Бронь</button><button class="btn expbtn" data-newe="${esc(a)}">+ Расход</button><button class="btn" data-photo="${esc(a)}">📷 ${photos[a]?"Сменить фото":"Добавить фото"}</button>${RO||(ROLE!=="owner"&&ROLE!=="manager")?"":`<button class="btn" data-uprice="${esc(a)}">${setIc("det")} Цена и настройки</button>`}</div>
     <h3>Предстоящие и текущие <span class="count">${upcoming.length}</span></h3>${upcoming.length?`<div class="list">${upcoming.map(b=>rowB(b,false)).join("")}</div>`:`<div class="empty">Пока нет</div>`}
     <h3>Брони · ${MONTHS[mon.m].toLowerCase()}</h3>${hist.length?`<div class="list">${hist.map(b=>rowB(b,false)).join("")}</div>`:`<div class="empty">Других броней в этом месяце нет</div>`}
     <h3>Расходы · ${MONTHS[mon.m].toLowerCase()}</h3>${ex.length?`<div class="list">${ex.map(rowE).join("")}</div>`:`<div class="empty">Расходов нет</div>`}`;
@@ -4660,7 +4676,7 @@ function renderMenu(){
   const c=hubCounts(), vb=+(($("v-badge")||{}).textContent||0)||0, ac=document.documentElement.getAttribute("data-accent")||"";
   const T=(go,ic,l,sub,n)=>{if(SEC_VIEWS[go]&&go!=="settings"&&!canSec(SEC_VIEWS[go]))return"";return `<button type="button" class="mtile" data-go="${go}"><span class="mi">${svgI(go)}</span><div><b>${l}</b>${sub?`<small>${sub}</small>`:""}</div>${n?`<em>${n}</em>`:""}</button>`};
   const moneyTiles=[T("today","","Касса и смена","деньги на руках, пересменка"),T("exp","🧾","Расходы","траты по месяцам"),T("fin","📊","Финансы","доход, каналы, периоды"),T("verify","✅","Проверка оплат","сверка денег за месяц",vb),T("shifts","🗂️","Все смены","закрытые пересменки"),T("log","🕘","Журнал изменений","кто что поменял"),T("tax","🧮","Налоги",(()=>{const n=taxNext();return n?`к оплате ${fmt0(n.tax)} лей до ${dm(n.due)}`:"доход и налог по месяцам"})())].join("");
-  $("menu-body").innerHTML=`<h2 class="ptitle">Ещё</h2>${ME&&ME.orgs&&ME.orgs.length>1?`<div class="mgroup">Компания: ${esc(orgName())}</div><div class="mtiles">${ME.orgs.filter(o=>!ME.org||o.id!==ME.org.id).map(o=>SLUG?`<a class="mtile" href="${esc(ORG_URL(o.code))}" style="text-decoration:none;color:inherit"><span class="mi">${svgI("settings")}</span><div><b>${esc(o.name)}</b><small>перейти в эту компанию</small></div></a>`:`<button type="button" class="mtile" data-orgsw="${esc(o.id)}"><span class="mi">${svgI("settings")}</span><div><b>${esc(o.name)}</b><small>перейти в эту компанию</small></div></button>`).join("")}</div>`:""}${ME&&ME.super?`<div class="mgroup">Платформа</div><div class="mtiles"><a class="mtile" href="https://admin.espace.md/${/^[0-9a-f]{64}$/.test(PIN||"")?"#t="+PIN:""}" style="text-decoration:none;color:inherit"><span class="mi">${svgI("settings")}</span><div><b>Панель администратора</b><small>компании, оплаты, ошибки, поддержка</small></div></a></div>`:""}<div class="mgroup">Работа</div><div class="mtiles">${T("todo","","Задачи и ремонт","дела, ремонт, напоминания",(c.todo||0)+(c.rep||0))}${moneyTiles.includes('data-go="shifts"')?"":T("shifts","","Все смены","закрытые пересменки")}</div>${moneyTiles?`<div class="mgroup">Деньги</div><div class="mtiles">${moneyTiles}</div>`:""}
+  $("menu-body").innerHTML=`<h2 class="ptitle">${innerWidth<860?"Меню":"Ещё"}</h2>${ME&&ME.orgs&&ME.orgs.length>1?`<div class="mgroup">Компания: ${esc(orgName())}</div><div class="mtiles">${ME.orgs.filter(o=>!ME.org||o.id!==ME.org.id).map(o=>SLUG?`<a class="mtile" href="${esc(ORG_URL(o.code))}" style="text-decoration:none;color:inherit"><span class="mi">${svgI("settings")}</span><div><b>${esc(o.name)}</b><small>перейти в эту компанию</small></div></a>`:`<button type="button" class="mtile" data-orgsw="${esc(o.id)}"><span class="mi">${svgI("settings")}</span><div><b>${esc(o.name)}</b><small>перейти в эту компанию</small></div></button>`).join("")}</div>`:""}${ME&&ME.super?`<div class="mgroup">Платформа</div><div class="mtiles"><a class="mtile" href="https://admin.espace.md/${/^[0-9a-f]{64}$/.test(PIN||"")?"#t="+PIN:""}" style="text-decoration:none;color:inherit"><span class="mi">${svgI("settings")}</span><div><b>Панель администратора</b><small>компании, оплаты, ошибки, поддержка</small></div></a></div>`:""}<div class="mgroup">Работа</div><div class="mtiles">${T("todo","","Задачи и ремонт","дела, ремонт, напоминания",(c.todo||0)+(c.rep||0))}${moneyTiles.includes('data-go="shifts"')?"":T("shifts","","Все смены","закрытые пересменки")}</div>${moneyTiles?`<div class="mgroup">Деньги</div><div class="mtiles">${moneyTiles}</div>`:""}
     <div class="mgroup">Гости и настройки</div><div class="mtiles">${T("guests","","Контакты","база гостей из броней")}${T("guide","📖","Гид для гостей","Wi‑Fi, вход, правила")}${T("svc","","Заказы услуг","из гида: трансфер, ранний заезд…")}${T("shop","","Список покупок","что кончается у горничных")}${T("settings","⚙️","Настройки",canSec("settings")?"квартиры, горничные, PIN":"аккаунт и подписка")}${T("help","","Помощь","как всё устроено — коротко")}</div>
     <div class="mgroup">Вид · на этом телефоне</div><div class="skinsw">${[["wow","Тёмный","#14171d","#2a303b"],["host","Светлый","#e8f2fa","#0d8a7f"]].map(([k,l,c1,c2])=>`<button type="button" data-skinpick="${k}" aria-pressed="${(document.documentElement.getAttribute("data-skin")||"host")===k}"><i style="background:linear-gradient(135deg,${c1} 50%,${c2} 50%);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)"></i>${l}</button>`).join("")}</div>
     ${document.documentElement.getAttribute("data-skin")==="host"?"":`<div class="mgroup">Цвет приложения · на этом телефоне</div><div class="skinsw">${[["","Жёлтый","#fed36a","#ef8159"],["violet","Фиолетовый","#c4b0ff","#e48bd6"],["sky","Голубой","#8fcbff","#8f8cff"]].map(([k,l,c1,c2])=>`<button type="button" data-accent="${k}" aria-pressed="${ac===k}"><i style="background:linear-gradient(135deg,${c1},${c2})"></i>${l}</button>`).join("")}</div>`}`;
@@ -5604,7 +5620,7 @@ document.addEventListener("click",e=>{
   if(ap){
     // names mode: tap left edge where the photo was → restore circles (Hostfully)
     if(ap.classList.contains("sh-name")&&!calPicOn()){
-      const x=e.clientX-ap.getBoundingClientRect().left;if(x<40){toggleCalPic();return}
+      const x=e.clientX-ap.getBoundingClientRect().left;if(x<12){toggleCalPic();return}
     }
     aptPage(ap.dataset.aptpage);return
   }
@@ -5810,7 +5826,10 @@ document.addEventListener("click",e=>{
   if(ds.pricecur){form.price_cur=ds.pricecur;renderSegsB();infoB();return}
   if(ds.tagopen){fTagOpen=!fTagOpen;renderChipsB();return}
   if(ds.tag!=null&&t.closest("#f-tag")){readB();form.tag=ds.tag;fTagOpen=false;renderChipsB();infoB();return}
-  if(ds.pst){readB();const auto=payState({...asB(),pay_status:"",id:form.id}).state;form.pay_status=ds.pst===auto?"":ds.pst;infoB();return}
+  if(ds.pst){readB();const b0=asB(),auto=payState({...b0,pay_status:"",id:form.id}).state;
+    // "Paid" with nothing received yet: the received amount is the price, in the booking's currency (it can still be changed)
+    if(ds.pst==="paid"&&+b0.price>0&&![b0.mdl,b0.eur,b0.usd,b0.oth].some(x=>+x>0)){const k=({MDL:"mdl",USD:"usd"})[b0.price_cur]||"eur";form[k]=+b0.price;fillB();form.pay_status="";infoB();return}
+    form.pay_status=ds.pst===auto?"":ds.pst;infoB();return}
   if(ds.eedit){editE(ds.eedit);return}
   if(ds.newb!=null){newB(ds.newb,todayStr());return}
   if(ds.newe!=null){newE(ds.newe);return}
