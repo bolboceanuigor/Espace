@@ -52,5 +52,12 @@
 "тестовый": "de test",
 "проект": "proiectul",
 "Нужны": "Trebuie",
-"ваш": "al tău"
+"ваш": "al tău",
+"Двойное бронирование: на эти даты в этом объекте уже есть бронь. Записать всё равно (овербукинг)?": "Rezervare dublă: în acest obiect există deja o rezervare pe aceste date. O salvezi oricum (supra-rezervare)?",
+"Эти ночи уже заняты — бронь не перенесена": "Aceste nopți sunt deja ocupate — rezervarea nu a fost mutată",
+"Эти ночи уже заняты — выбери другие даты": "Aceste nopți sunt deja ocupate — alege alte date",
+"Эти ночи уже заняты": "Aceste nopți sunt deja ocupate",
+"Записать всё равно": "Salvează oricum",
+"Заявки ждут ответа": "Cereri care așteaptă răspuns",
+"гост.": "oasp."
 }

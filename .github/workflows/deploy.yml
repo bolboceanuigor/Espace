@@ -18,6 +18,10 @@ jobs:
       - run: npx tsc --noEmit
       - name: Every table the code uses exists in schema.sql
         run: python3 tools/check_schema.py
+      - name: Unit tests
+        run: npm test
+      - name: API tests (fresh local database; double booking, isolation between companies, sign-up)
+        run: bash tests/run.sh
       - name: App in Romanian and English (public/app-ro.html, app-en.html from public/app.html)
         run: python3 tools/build_i18n.py
       - name: Cloudflare account

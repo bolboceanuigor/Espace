@@ -25,6 +25,8 @@ import { googleOk } from "../../lib/google";
 import { upsertFromBooking, syncAll as syncContacts, listContacts, getContact, saveContact, mergeContacts, toCsv as contactsCsv } from "../../lib/contacts";
 import { exportGuest, forgetGuest, guestApts } from "../../lib/guestdata";
 import { stayGuideUrl } from "../../lib/stay";
+import { guarded, clashSql, clashWith, insertIfFree } from "../../lib/clash";
+import { DEFAULT_CHECKLIST, ckLocal } from "../../lib/checklist";
 import { runOwnerReports } from "../../lib/ownerreport";
 import { sendNative, saveNative } from "../../lib/native";
 import { ensureCheckin, checkinCfgOf, parseData as parseCheckinData, validateSubmit as validateCheckin, purgeCheckins } from "../../lib/checkin";
@@ -185,7 +187,8 @@ async function loadAll(db: D1Database, O: string, rights?: MemberRights, lang?: 
   }
   for (const e of expenses) { e.yearly = !!e.yearly; delete e.org_id; }
   for (const h of handovers) { h.rows = JSON.parse(h.rows || "[]"); h.cols = JSON.parse(h.cols || "[]"); h.closed = !!h.closed; h.verified = !!h.verified; delete h.org_id; }
-  const notifs = (await all(db, "SELECT id, at, title, body FROM notifs WHERE org_id = ? AND target = 'manager' ORDER BY id DESC LIMIT 50", O)).map((n: any) => ntrMsg(n, lang || "ru"));
+  const notifs = (await all(db, "SELECT id, at, title, body, go FROM notifs WHERE org_id = ? AND target = 'manager' ORDER BY id DESC LIMIT 50", O)
+    .catch(() => all(db, "SELECT id, at, title, body FROM notifs WHERE org_id = ? AND target = 'manager' ORDER BY id DESC LIMIT 50", O))).map((n: any) => ntrMsg(n, lang || "ru"));
   const vinfo = await all(db, "SELECT kind, ref_id, state, who, at, note, snap FROM verify_info WHERE org_id = ?", O);
   const closedMonths = await all(db, "SELECT ym, who, at FROM month_close WHERE org_id = ? ORDER BY ym", O);
   const t0 = nowIso().slice(0, 10), dayRates = await dayRules(db, O, addDays(t0, -70), addDays(t0, 430));
@@ -267,20 +270,6 @@ function onDuty(st: any, d: string) {
   const len = (st.on_days || 3) + (st.off_days || 3);
   return (((dayNum(d) - dayNum(st.cycle_start)) % len) + len) % len < (st.on_days || 3);
 }
-const DEFAULT_CHECKLIST = [
-  { id: "c1", text: "Всё работает: свет, вода, пульт, Wi-Fi", every: 0 },
-  { id: "c2", text: "Свежее бельё и полотенца, мусор вынесен, холодильник пуст", every: 0 },
-  { id: "c3", text: "Под кроватью и за диваном", every: 14 },
-  { id: "c4", text: "Холодильник и морозилка внутри", every: 14 },
-  { id: "c5", text: "Духовка и микроволновка внутри", every: 14 },
-  { id: "c6", text: "Вытяжка и жир на кухне", every: 30 },
-  { id: "c7", text: "Окна и подоконники", every: 30 },
-  { id: "c8", text: "Слив в душе и сифон", every: 30 },
-  { id: "c9", text: "Плинтусы и двери", every: 30 },
-  { id: "c10", text: "Шторы — снять и постирать", every: 60 },
-  { id: "c11", text: "Фильтр кондиционера", every: 60 },
-  { id: "c12", text: "Матрас перевернуть, наматрасник постирать", every: 90 },
-];
 // a checklist item can be limited to some units (apts: [] or missing = every unit)
 const ckForApt = (c: any, apt: string) => !Array.isArray(c?.apts) || !c.apts.length || c.apts.includes(apt);
 // housekeeping state of every unit. dirty = a stay ended after the last finished cleaning;
@@ -311,7 +300,7 @@ async function roomStates(db: D1Database, O: string, cfg: any) {
 
 async function cleanerView(db: D1Database, O: string, me: any, td: string, lang?: string) {
   const cfg = (await getConfig(db, O)) || {};
-  const checklist = (Array.isArray(cfg.checklist) && cfg.checklist.length ? cfg.checklist : DEFAULT_CHECKLIST);
+  const checklist = ckLocal(Array.isArray(cfg.checklist) && cfg.checklist.length ? cfg.checklist : DEFAULT_CHECKLIST, lang);
   const staff = await all(db, "SELECT * FROM staff WHERE org_id = ? AND active = 1 ORDER BY created_at", O);
   const staffIdsAll = staff.map((x: any) => x.id);
   const from = addDays(td, -1), to = addDays(td, 6);
@@ -445,7 +434,9 @@ async function dropStaleCleans(db: D1Database, O: string, bookingId: string, kee
   }
 }
 async function notify(db: D1Database, O: string, who: string[], msg: { title: string; body?: string; tag?: string; go?: string }) {
-  for (const w of who) await run(db, "INSERT INTO notifs(org_id, target, title, body) VALUES (?,?,?,?)", O, w, msg.title, msg.body || "").catch(() => {});
+  // go = what a tap opens ("b:<booking id>", "cln", "rep"); the bell list uses it as the phone push does
+  for (const w of who) await run(db, "INSERT INTO notifs(org_id, target, title, body, go) VALUES (?,?,?,?,?)", O, w, msg.title, msg.body || "", str(msg.go, 60))
+    .catch(() => run(db, "INSERT INTO notifs(org_id, target, title, body) VALUES (?,?,?,?)", O, w, msg.title, msg.body || "")).catch(() => {});
   if (ENV && who.includes("manager")) await tgNotify(ENV, db, O, msg).catch(() => 0); // linked Telegram chats
   const conds: string[] = [], args: string[] = [];
   for (const w of who) {
@@ -745,8 +736,8 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
     }
     const cur = ["EUR", "MDL", "USD"].includes(u.pcur) ? u.pcur : "EUR";
     const id = uuid(), now = nowIso(), msg = str(body.message, 600).trim();
-    await run(db, `INSERT INTO bookings(id, org_id, date, apt, guest, nights, phone, email, pax, source, tag, note, price, price_cur, pay_status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,'Прямой','req',?,?,?, 'unpaid', ?, ?)`,
-      id, org.id, date, apt, name, nights, phone, email, pax + kids, ("Cerere online" + (kids ? ` (${pax} adulți, ${kids} copii)` : "") + (wantCode ? ` · cod ${wantCode}` : "") + (msg ? ": " + msg : "")).slice(0, 1000), price, cur, now, now);
+    if (!(await insertIfFree(db, cfg, org.id, { apt, date, nights, tag: "req" }, "id,org_id,date,apt,guest,nights,phone,email,pax,source,tag,note,price,price_cur,pay_status,created_at,updated_at".split(","), [
+      id, org.id, date, apt, name, nights, phone, email, pax + kids, "Прямой", "req", ("Cerere online" + (kids ? ` (${pax} adulți, ${kids} copii)` : "") + (wantCode ? ` · cod ${wantCode}` : "") + (msg ? ": " + msg : "")).slice(0, 1000), price, cur, "unpaid", now, now]))) return json({ message: "taken" }, 409);
     { const ex = extraOf({ kids, lang: ["ro", "ru", "en"].includes(body.lang) ? body.lang : "", ...(discExtra || {}) }); if (ex && ex !== "{}") await run(db, "UPDATE bookings SET extra = ? WHERE org_id = ? AND id = ?", ex, org.id, id).catch(() => {}); }
     await audit(db, org.id, null, "booking", "request", id, bLabel({ apt, date, guest: name }), { nights, pax, price, price_cur: cur, discount: wantCode || undefined }, "web");
     await upsertFromBooking(db, org.id, { guest: name, phone, email }).catch(() => {});
@@ -839,8 +830,8 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
     const q = EsPrice.quote(u, date, nights, { P: cfg.pricing, R: rules[apt] || {}, pax, kids });
     const price = q.total, cur = ["EUR", "MDL", "USD"].includes(u.pcur) ? u.pcur : "EUR";
     const id = uuid(), now = nowIso(), msg = str(body.message, 600).trim();
-    await run(db, `INSERT INTO bookings(id, org_id, date, apt, guest, nights, phone, email, pax, source, tag, note, price, price_cur, pay_status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,'Прямой','req',?,?,?, 'unpaid', ?, ?)`,
-      id, of.org_id, date, apt, name, nights, phone, email, pax + kids, ("Cerere din ofertă" + (kids ? ` (${pax} adulți, ${kids} copii)` : "") + (msg ? ": " + msg : "")).slice(0, 1000), price, cur, now, now);
+    if (!(await insertIfFree(db, cfg, of.org_id, { apt, date, nights, tag: "req" }, "id,org_id,date,apt,guest,nights,phone,email,pax,source,tag,note,price,price_cur,pay_status,created_at,updated_at".split(","), [
+      id, of.org_id, date, apt, name, nights, phone, email, pax + kids, "Прямой", "req", ("Cerere din ofertă" + (kids ? ` (${pax} adulți, ${kids} copii)` : "") + (msg ? ": " + msg : "")).slice(0, 1000), price, cur, "unpaid", now, now]))) return json({ message: "taken" }, 409);
     { const ex = extraOf({ kids, lang: ["ro", "ru", "en"].includes(body.lang) ? body.lang : "" }); if (ex && ex !== "{}") await run(db, "UPDATE bookings SET extra = ? WHERE org_id = ? AND id = ?", ex, of.org_id, id).catch(() => {}); }
     await audit(db, of.org_id, null, "booking", "request", id, bLabel({ apt, date, guest: name }), { nights, pax, price, price_cur: cur, offer: tok }, "web");
     await notify(db, of.org_id, ["manager"], { go: "b:" + id, title: `Запрос из предложения: ${apt}`, body: `${name} · ${date} · ${nights} n. · ${pax} pers.${phone ? " · " + phone : ""}` });
@@ -1537,11 +1528,21 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
         price: Math.max(0, num(b.price)), price_cur: (["MDL", "EUR", "USD"].includes(str(b.price_cur, 5).toUpperCase()) ? str(b.price_cur, 5).toUpperCase() : "EUR"), pay_status: (["unpaid", "part", "paid"].includes(str(b.pay_status, 10)) ? str(b.pay_status, 10) : ""), tag,
         util_cur: (["MDL", "EUR", "USD"].includes(str(b.util_cur, 5).toUpperCase()) ? str(b.util_cur, 5).toUpperCase() : "MDL"), email };
       const extra = extraOf(b.x); // null = an older app that does not send it: keep what is stored
+      // double booking: refused inside the write itself (lib/clash.ts); owner/manager may overbook on purpose (force), it is logged
+      const bcfg = (await getConfig(db, O)) || {};
+      const force = body.force === true && (c.role === "owner" || c.role === "manager");
+      // an edit that does not move the stay (money, name, notes) never trips on an old overlap already in the data
+      const moved = !prev || prev.date !== v.date || prev.apt !== v.apt || +prev.nights !== v.nights || (prev.tag === "cancel") !== (v.tag === "cancel");
+      const guard = !force && moved && guarded(bcfg, v);
+      const taken = async (selfId: string) => { const o = await clashWith(db, bcfg, O, v, selfId); return json({ message: "taken", with: o ? { id: o.id, apt: o.apt, date: o.date, nights: o.nights, guest: o.guest, tag: o.tag } : null }, 409); };
       if (isUuid(b.id)) {
+        const cl = guard ? clashSql(bcfg, O, v, b.id) : null;
         const r = await one(db, `UPDATE bookings SET verified=(verified AND mdl=? AND eur=? AND usd=? AND oth IS ? AND util=? AND pay=?),
-          date=?, apt=?, guest=?, nights=?, mdl=?, eur=?, usd=?, pay=?, who=?, note=?, source=?, phone=?, pax=?, oth=?, oth_cur=?, util=?, util_cur=?, price=?, price_cur=?, pay_status=?, tag=?, email=?, updated_at=? WHERE org_id=? AND id=? RETURNING id`,
+          date=?, apt=?, guest=?, nights=?, mdl=?, eur=?, usd=?, pay=?, who=?, note=?, source=?, phone=?, pax=?, oth=?, oth_cur=?, util=?, util_cur=?, price=?, price_cur=?, pay_status=?, tag=?, email=?, updated_at=? WHERE org_id=? AND id=?${cl ? " AND NOT " + cl.sql : ""} RETURNING id`,
           v.mdl, v.eur, v.usd, v.oth, v.util, v.pay,
-          v.date, v.apt, v.guest, v.nights, v.mdl, v.eur, v.usd, v.pay, v.who, v.note, v.source, v.phone, v.pax, v.oth, v.oth_cur, v.util, v.util_cur, v.price, v.price_cur, v.pay_status, v.tag, v.email, nowIso(), O, b.id);
+          v.date, v.apt, v.guest, v.nights, v.mdl, v.eur, v.usd, v.pay, v.who, v.note, v.source, v.phone, v.pax, v.oth, v.oth_cur, v.util, v.util_cur, v.price, v.price_cur, v.pay_status, v.tag, v.email, nowIso(), O, b.id, ...(cl ? cl.p : []));
+        if (!r?.id && prev && cl) return taken(b.id);
+        if (r?.id && force && moved && guarded(bcfg, v) && await clashWith(db, bcfg, O, v, b.id)) await audit(db, O, c, "booking", "overbook", b.id, bLabel(v), {});
         if (r?.id && extra !== null) await run(db, "UPDATE bookings SET extra = ? WHERE org_id = ? AND id = ?", extra, O, r.id).catch(() => {});
         if (r?.id && prev) { const d = diffOf(prev, v, B_F); if (Object.keys(d).length) await audit(db, O, c, "booking", "update", b.id, bLabel(v), d); }
         if (r?.id && prev && (prev.date !== v.date || prev.apt !== v.apt || +prev.nights !== v.nights || (v.tag === "cancel" && prev.tag !== "cancel")))
@@ -1555,8 +1556,10 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
         return json(r?.id ?? null);
       }
       const id = uuid(), t = nowIso();
-      await run(db, "INSERT INTO bookings(id,org_id,date,apt,guest,nights,mdl,eur,usd,pay,who,note,source,phone,pax,oth,oth_cur,util,util_cur,price,price_cur,pay_status,tag,email,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        id, O, v.date, v.apt, v.guest, v.nights, v.mdl, v.eur, v.usd, v.pay, v.who, v.note, v.source, v.phone, v.pax, v.oth, v.oth_cur, v.util, v.util_cur, v.price, v.price_cur, v.pay_status, v.tag, v.email, t, t);
+      const got = await insertIfFree(db, bcfg, O, v, "id,org_id,date,apt,guest,nights,mdl,eur,usd,pay,who,note,source,phone,pax,oth,oth_cur,util,util_cur,price,price_cur,pay_status,tag,email,created_at,updated_at".split(","),
+        [id, O, v.date, v.apt, v.guest, v.nights, v.mdl, v.eur, v.usd, v.pay, v.who, v.note, v.source, v.phone, v.pax, v.oth, v.oth_cur, v.util, v.util_cur, v.price, v.price_cur, v.pay_status, v.tag, v.email, t, t], !guard);
+      if (!got) return taken("");
+      if (force && guarded(bcfg, v) && await clashWith(db, bcfg, O, v, id)) await audit(db, O, c, "booking", "overbook", id, bLabel(v), {});
       if (extra !== null && extra !== "{}") await run(db, "UPDATE bookings SET extra = ? WHERE org_id = ? AND id = ?", extra, O, id).catch(() => {});
       await audit(db, O, c, "booking", "create", id, bLabel(v), snapOf(v, B_F));
       const full = await one(db, "SELECT * FROM bookings WHERE org_id = ? AND id = ?", O, id);
@@ -2505,7 +2508,7 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
       if (!tk) return json({ message: "not_found" }, 404);
       { const d = denyApt(tk.apt); if (d) return d; }
       const cfg = (await getConfig(db, O)) || {};
-      const list = (Array.isArray(cfg.checklist) && cfg.checklist.length ? cfg.checklist : DEFAULT_CHECKLIST).filter((c: any) => ckForApt(c, tk.apt));
+      const list = ckLocal(Array.isArray(cfg.checklist) && cfg.checklist.length ? cfg.checklist : DEFAULT_CHECKLIST, str(body.lang, 2)).filter((c: any) => ckForApt(c, tk.apt));
       const got = new Set((await all(db, "SELECT item FROM checks WHERE org_id = ? AND apt = ? AND date = ?", O, tk.apt, tk.date)).map((r: any) => String(r.item)));
       const items = list.filter((c: any) => !c.every || got.has(String(c.id))).map((c: any) => ({ id: c.id, text: c.text, req: !!c.req, ok: got.has(String(c.id)) }));
       return json({ apt: tk.apt, date: tk.date, status: tk.status, done_at: tk.done_at, has_photo: !!tk.has_photo, items });

@@ -52,5 +52,12 @@
 "тестовый": "test",
 "проект": "project",
 "Нужны": "Need",
-"ваш": "your"
+"ваш": "your",
+"Двойное бронирование: на эти даты в этом объекте уже есть бронь. Записать всё равно (овербукинг)?": "Double booking: this unit already has a booking on these dates. Save it anyway (overbooking)?",
+"Эти ночи уже заняты — бронь не перенесена": "These nights are already taken — the booking was not moved",
+"Эти ночи уже заняты — выбери другие даты": "These nights are already taken — pick other dates",
+"Эти ночи уже заняты": "These nights are already taken",
+"Записать всё равно": "Save anyway",
+"Заявки ждут ответа": "Requests waiting for an answer",
+"гост.": "guests"
 }

@@ -110,6 +110,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE INDEX IF NOT EXISTS bookings_org_date_idx ON bookings(org_id, date);
+CREATE INDEX IF NOT EXISTS bookings_org_apt_date_idx ON bookings(org_id, apt, date);
 CREATE INDEX IF NOT EXISTS bookings_shift_idx ON bookings(shift_id);
 -- files on a stay: R2 key when FILES binding exists, else data (base64 data-URL) in D1 like apt_photos
 CREATE TABLE IF NOT EXISTS booking_files (

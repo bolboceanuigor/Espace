@@ -310,7 +310,7 @@
 "Владелец": "Owner",
 "Добавить": "Add",
 "Загружаю": "Uploading",
-"Загрузка": "Loading",
+"Загрузка": "Occupancy",
 "Записано": "Recorded",
 "Зарплата": "Salary",
 "Заселили": "Checked in",
@@ -348,5 +348,6 @@
 "выходной": "day off",
 "для Юлии": "for Iulia",
 "записать": "record",
-"заселили": "checked in"
+"заселили": "checked in",
+"Загружается": "Loading"
 }

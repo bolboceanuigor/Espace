@@ -39,6 +39,11 @@ export function ntr(s: string, lang: string): string {
   // "Сегодня у тебя 3 уборки" — the maid's morning list
   const m = /^Сегодня у тебя (\d+) (?:уборка|уборки|уборок)(.*)$/.exec(s);
   if (m && l !== "ru") s = (l === "ro" ? `Curățenii azi: ${m[1]}` : `Cleanings today: ${m[1]}`) + m[2];
+  // card top-up: "+200 кредитов" / "Оплата картой прошла · баланс 214"
+  const cr = /^\+(\d+(?:\.\d+)?) кредитов$/.exec(s);
+  if (cr && l !== "ru") s = `+${cr[1]} ` + (l === "ro" ? "credite" : "credits");
+  const pb = /^Оплата картой прошла · баланс (.+)$/.exec(s);
+  if (pb && l !== "ru") s = (l === "ro" ? "Plata cu cardul a reușit · sold " : "Card payment received · balance ") + pb[1];
   // "✅ Месяц закрыт: ноябрь 2026" — the month name too
   const c = /^(✅ )(?:Месяц закрыт|Luna închisă|Month closed): (\S+) (\d{4})$/.exec(s);
   if (c) { let i = -1; for (const x of Object.values(MON)) { const j = x.indexOf(c[2]); if (j >= 0) i = j; }

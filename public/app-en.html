@@ -605,6 +605,8 @@ html body .setup-s{flex-wrap:wrap}html body .setup-s .m{flex:1 1 calc(100% - 44p
 .mt2-main b{font-size:15.5px}.mt2-main small{font-size:12px;color:var(--muted);font-weight:600}.mt2.on .mt2-main small{color:var(--a1)}
 .mt2-msg{position:absolute;top:10px;right:10px;height:30px;padding:0 8px;border-radius:999px;display:flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:11px;font-weight:800}.mt2-msg svg{width:15px;height:15px}.mt2-msg i{font-style:normal}
 .wa{background:#1fae54}.vb{background:#7360f2}.tg{background:#229ed9}
+/* messenger buttons: white text on their colour, whatever link colour the sheet or skin sets */
+.fcontact a.fc.wa,.fcontact a.fc.vb,.fcontact a.fc.tg,.fcontact a.fc.wa:visited,.fcontact a.fc.vb:visited,.fcontact a.fc.tg:visited{color:#fff!important}
 .mt2-add{border:1.5px dashed var(--line);background:none;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:12px;gap:2px;text-align:left}.mt2-add span{font-size:22px;line-height:1}.mt2-add b{color:var(--fg)}.mt2-add small{font-size:12px}
 .msheet .ms-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ms-seg button,.ms-seg3 button{height:46px;border:0;border-radius:14px;background:var(--surface);color:var(--fg);font-weight:800;font-size:14.5px}.ms-seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--hink,#17140a)}
 .ms-seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ms-seg3 button{height:40px;font-size:13.5px}.ms-seg3 button[aria-pressed="true"]{background:var(--hink,#17140a);color:var(--a1);box-shadow:inset 0 0 0 1.5px var(--a1)}
@@ -1286,6 +1288,8 @@ body.calmode .wrap{padding-bottom:0;max-width:none}
 .rpact button.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .rpact button.del{margin-left:auto;width:40px;padding:0;color:var(--muted)}
 .rpmore{padding:0 12px 12px 52px}
+.az-req{border:1px solid color-mix(in srgb,var(--warn,#f7a44c) 55%,var(--line));background:color-mix(in srgb,var(--warn,#f7a44c) 8%,var(--surface));border-radius:16px;padding:12px 14px;margin:0 0 14px}.az-req .az-bh{margin-bottom:6px}.az-reqn{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--warn,#f7a44c);color:#fff;font-size:13px;text-align:center;margin-left:4px}.az-reqi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.az-reqi:first-of-type{border-top:0}.az-reqt{flex:1 1 200px;min-width:0;cursor:pointer}.az-reqt b{display:block}.az-reqt span{font-size:13px;opacity:.8}.az-reqb{display:flex;gap:8px;margin-left:auto}
+.ntap{cursor:pointer;position:relative;padding-right:28px}.ntap:active{opacity:.7}.ntap .ngo{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--mut,#888)}
 .clc{margin-top:10px;padding:12px}.clc.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
 .clc .clh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.clc .clh b{font-size:18px}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--fg)}.pill.warn{background:#fde8c8;color:#8a4b00}.pill.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}.pill.bad{background:#fde3e1;color:#a3271f}
@@ -1399,7 +1403,9 @@ body.wizon{overflow:hidden}
 .wizf{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 0 max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}.wizf .btn{min-width:120px}
 .cl-beds{margin-top:6px;font-size:14px}
 .hint.bad{color:#b42318;font-weight:600}
-.pcur{display:flex;gap:6px}.pcur input{flex:1;min-width:0}.pcur select{width:auto;flex:none}
+.pcur{display:flex;gap:8px;width:100%}.pcur input{flex:1;min-width:0}.pcur select{width:96px;min-width:96px;flex:none}
+/* settings pages set every field to width:100% — in the price row the number takes the space, the currency stays narrow */
+#v-settings .pcur input,.uform .pcur input{flex:1 1 auto;width:auto!important;min-width:0}#v-settings .pcur select,.uform .pcur select{flex:0 0 104px;width:104px!important;min-width:104px}
 .trates{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 8px}.trates>small{display:block;color:var(--muted);font-weight:600;margin-bottom:6px}
 .trate{display:flex;align-items:center;gap:6px;margin-bottom:6px}.trate span{flex:1;min-width:0;font-weight:600;font-size:14px}.trate em{font-style:normal;color:var(--muted);font-weight:400}.trate input{width:96px;height:38px}.trate select{width:auto;height:38px}
 .sh-grp.sh-sub b{text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:var(--fg)}
@@ -2154,16 +2160,21 @@ function occMap(y=mon.y,m=mon.m){
 }
 // how much of a night a unit is taken: 1, or for a hostel dorm the share of its beds
 function occF(a,list){if(!list||!list.length)return 0;const u=unitOf(a);if(u.kind!=="dorm"||!(+u.dbeds>0))return 1;return Math.min(1,list.reduce((x,o)=>x+Math.max(1,+o.b.pax||1),0)/(+u.dbeds))}
+// average night price (ADR) = what the sold nights are worth / sold nights.
+// worth = the booking price, or the money received if that is more (old rows have no price); requests, blocks and cancellations are not sold nights
+const soldStay=b=>b.nights>0&&b.tag!=="req"&&b.tag!=="closed"&&b.tag!=="cancel";
+function stayWorth(b){if(!(b.nights>0))return b.tag==="cancel"?0:eurOf(b);if(!soldStay(b))return 0;return Math.max(eurOf(b),toEurC(+b.price||0,b.price_cur||"EUR"))}
 function monthStats(y=mon.y,m=mon.m,A=cfg.apts){
   const occ=occMap(y,m), n=daysIn(y,m), res={}, s=mStartOf(y,m), list=A&&A.length?A:cfg.apts;
-  const T={nights:0,cnt:0,inc:0,util:0,exp:0,mdl:0,eur:0,usd:0};
+  const T={nights:0,cnt:0,inc:0,util:0,exp:0,mdl:0,eur:0,usd:0,rev:0,sold:0};
   for(const a of list){
     let nights=0; for(let i=0;i<n;i++) nights+=occF(a,occ[a+"|"+(s+i*DAY)]); nights=Math.round(nights*10)/10;
     const bl=(byApt(bookings)[a]||[]).map(b=>[b,shareOf(b,y,m)]).filter(([,k])=>k>0);
     const el=(byApt(expenses)[a]||[]).map(e=>[e,expShare(e,y,m)]).filter(([,k])=>k>0);
     const util=bl.reduce((x,[b,k])=>x+utilEur(b)*k,0);
     const r={nights,cnt:bl.filter(([b])=>b.nights>0&&inMonthOf(b.date,y,m)).length,util,inc:bl.reduce((x,[b,k])=>x+eurOf(b)*k,0)+util,exp:el.reduce((x,[e,k])=>x+eurOf(e)*k,0),
-      mdl:bl.reduce((x,[b,k])=>x+b.mdl*k,0),eur:bl.reduce((x,[b,k])=>x+b.eur*k,0),usd:bl.reduce((x,[b,k])=>x+b.usd*k,0)};
+      mdl:bl.reduce((x,[b,k])=>x+b.mdl*k,0),eur:bl.reduce((x,[b,k])=>x+b.eur*k,0),usd:bl.reduce((x,[b,k])=>x+b.usd*k,0),
+      rev:bl.reduce((x,[b,k])=>x+stayWorth(b)*k,0),sold:bl.reduce((x,[b,k])=>x+(soldStay(b)?b.nights*k:0),0)};
     r.profit=r.inc-r.exp; res[a]=r;
     for(const k in T) T[k]+=r[k];
   }
@@ -2281,7 +2292,7 @@ function infoB(){
   payBoxSync()
 }
 function payBoxSync(){const pb=$("f-paybox");if(!pb)return;const b=asB(),st=payState({...b,id:form.id}),got=[b.mdl,b.eur,b.usd,b.oth,b.util].some(x=>+x>0);pb.hidden=st.state==="unpaid"&&!got;const p=$("f-pst");if(p)p.querySelectorAll("[data-pst]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.pst===st.state)))}
-async function saveB(){
+async function saveB(force){
   readB(); const b=asB(), errs=[];
   if(!b.apt) errs.push("Choose an apartment");
   if(!/^\d{4}-\d\d-\d\d$/.test(b.date)) errs.push("Set the check-in date");
@@ -2294,14 +2305,18 @@ async function saveB(){
   if(b.x.com_pct&&!b.x.com&&b.price) b.x.com=Math.round(b.price*b.x.com_pct)/100;
   $("f-save").disabled=true;
   try{
-    await api("kv_save",{b:{...b,id:form.id||null}}); await reload();
+    await api("kv_save",{b:{...b,id:form.id||null},force:force===true}); await reload();
     if(b.pay) ls.set("pay",b.pay); if(b.who) ls.set("who",b.who);
     if(b.source&&b.x.com_pct&&b.x.com_pct!==comPct(b.source)&&(ROLE==="owner"||ROLE==="manager")) api("kv_set_config",{p_data:{...cfg,com:{...(cfg.com||{}),[b.source]:b.x.com_pct}}}).then(()=>{cfg={...cfg,com:{...(cfg.com||{}),[b.source]:b.x.com_pct}}}).catch(()=>{});
     toast("Saved: "+(b.guest||"no name")+" · "+b.apt+" · "+dm(b.date)+(b.nights?" · "+b.nights+" n.":""));
     if(bpop){closeBPop()}else{form=blankB({date:b.date}); fillB(); window.scrollTo({top:0,behavior:"smooth"});}
-  }catch(e){if(e.code==="bad_pin")return lock("Session ended — sign in again");toast(navigator.onLine?"Not saved, try again":"No internet — the record wasn’t saved")}
+  }catch(e){if(e.code==="bad_pin")return lock("Session ended — sign in again");if(e.code==="taken")return takenAsk(()=>saveB(true));toast(navigator.onLine?"Not saved, try again":"No internet — the record wasn’t saved")}
   finally{$("f-save").disabled=false}
 }
+// the server refused: these nights are already taken (double booking). Owner/manager may still overbook on purpose.
+function takenAsk(again){reload().then(()=>{if(view==="cal")renderCal()}).catch(()=>{});
+  if(ROLE==="owner"||ROLE==="manager")askDel("These nights are already taken","Double booking: this unit already has a booking on these dates. Save it anyway (overbooking)?",again,"Save anyway");
+  else toast("These nights are already taken — pick other dates")}
 // from the calendar the booking opens as a pop-up over it (✕ closes, the calendar stays where it was)
 let bpop=false;
 function openBForm(focus){closeSheet();setMode("b");if(view==="cal"){bpop=true;document.body.classList.add("bpop");$("v-add").hidden=false;fillB();$("v-add").scrollTop=0}else{show("add");fillB();window.scrollTo({top:0})}if(focus)setTimeout(()=>{const f=$("f-guest");if(f)f.focus({preventScroll:true})},60)}
@@ -2413,9 +2428,12 @@ function renderAzi(){const el=$("azi-body");if(!el)return;const td=todayStr();
   else if(aziTab==="stay")list=stay.length?stay.map(b=>aziCard(b,true,true)).join(""):`<div class="az-empty">${aziIc("home",28)}<b>Nobody staying</b></div>`;
   else list=rows.length?rows.map(r=>`<article class="az-card"><div class="az-top"><span class="az-ava ok">${aziIc("cln",18)}</span><div class="az-who"><span class="az-eye">${r.time?"By "+esc(r.time):r.kind==="general"?"Deep cleaning":"After check-out"}</span><b>${esc(r.apt)}</b><span class="az-sub">${r.staff?esc(stName(r.staff)):"no maid assigned"}${r.b&&r.b.nights?"":""}</span></div>${r.status==="done"?`<span class="az-pill ok">${aziIc("check",12)}Done</span>`:`<span class="az-pill warn">Not ready</span>`}</div></article>`).join("")+`<button type="button" class="btn az-more" data-azigo="cln">Open cleanings${aziIc("arrow",15)}</button>`:`<div class="az-empty">${aziIc("cln",28)}<b>No cleanings today</b></div>`;
   const ev=(notifs||[]).slice(0,4);
+  // requests from the booking page waiting for a yes/no — first thing on the screen
+  const reqs=RO?[]:bookings.filter(b=>b.tag==="req"&&b.nights>0&&endOf(b)>=td).sort((a,b)=>a.date.localeCompare(b.date));
+  const reqBox=reqs.length?`<section class="az-req"><div class="az-bh"><b>Requests waiting for an answer <span class="az-reqn">${reqs.length}</span></b></div>${reqs.map(b=>`<div class="az-reqi"><div class="az-reqt" data-edit="${b.id}"><b>${esc(b.guest||"no name")}</b><span>${esc(b.apt)} · ${dm(b.date)} → ${dm(endOf(b))} · ${b.nights} n.${b.pax?" · "+b.pax+" guests":""}${b.price?" · "+fmt0(b.price)+" "+(CUR_L[b.price_cur]||b.price_cur):""}</span></div><div class="az-reqb"><button type="button" class="btn sm" data-reqno="${b.id}">Decline</button><button type="button" class="btn sm primary" data-reqok="${b.id}">Confirm</button></div></div>`).join("")}</section>`:"";
   el.innerHTML=`<div class="az-head"><div><h1>Bookings</h1><p class="az-date">${aziRange===7?dm(d0)+" – "+dm(fromT(toT(d1)-DAY)):esc(WDL[new Date(toT(d0)).getUTCDay()]||"")+", "+dm(d0)}</p></div>${RO?"":`<button type="button" class="btn primary" id="azi-new">+ New booking</button>`}</div>
     <div class="az-range" role="tablist">${[[0,"Today"],[1,"Tomorrow"],[7,"7 days"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${aziRange===k}" data-azirange="${k}">${l}</button>`).join("")}</div>
-    <div id="setup-card"></div>
+    <div id="setup-card"></div>${reqBox}
     ${aziRange?"":`<div class="az-stats">${stat("in","","Arrivals today",ins.length,ins.length?esc(ins[0].apt)+" — first":"no")}${stat("out","warn","Departures today",outs.length,outs.length?"until "+esc(unitOf(outs[0].apt).cout||"12:00"):"no")}${stat("cln","ok","Cleanings",rows.length-done,done+" of "+rows.length+" ready")}${stat("money","mute","To collect",fmt0(oweEur)+" €",owe.length+" "+plural(owe.length,"booking","bookings","bookings"))}</div>`}
     <div class="az-grid"><section><div class="az-seg" role="tablist" aria-label="Day">${tabs.map(([k,l,n])=>`<button type="button" role="tab" aria-selected="${aziTab===k}" data-azitab="${k}">${l}<span>${n}</span></button>`).join("")}</div>${list}</section>
     <aside class="az-side"><section class="az-box"><div class="az-bh"><b>Occupancy today</b></div><div class="az-occ"><b>${Math.round(occ/tot*100)}<small>%</small></b><span>${occ} of ${tot} ${plural(tot,"units","units","units")}</span></div><div class="az-track">${cfg.apts.map(a=>`<i class="${live.some(b=>b.apt===a&&b.date<=td&&endOf(b)>td)?"on":""}" title="${esc(a)}"></i>`).join("")}</div><button type="button" class="btn az-more" data-azigo="cal">Open the calendar${aziIc("arrow",15)}</button></section>
@@ -2506,7 +2524,8 @@ function unitForm(a){const u=unitOf(a),b=u.beds||{},groups=[...new Set(cfg.apts.
       <div id="uf-lay">${(u.layout||[]).map(r=>layRow(r)).join("")}</div>
       <button type="button" class="btn sm" data-layadd="1">＋ Room</button>
       <p class="small" style="margin:6px 0 0">Fill in the rooms and the bed totals above add up by themselves. Guests see the layout on the booking page.</p></details>
-    <div class="grid2">${n("uf-guests",u.guests,"Max guests","by beds: "+capAuto(u))}<div><label class="l" for="uf-price">Price per night</label><div class="pcur"><input type="text" inputmode="decimal" id="uf-price" value="${esc(u.price??"")}" placeholder="optional"><select id="uf-pcur" aria-label="Currency">${[["EUR","€"],["MDL","lei"],["USD","$"]].map(([c,l])=>`<option value="${c}"${(u.pcur||"EUR")===c?" selected":""}>${l}</option>`).join("")}</select></div></div></div>
+    <div class="grid2">${n("uf-guests",u.guests,"Max guests","by beds: "+capAuto(u))}<div></div></div>
+    <div class="uprice"><label class="l" for="uf-price">Price per night</label><div class="pcur"><input type="text" inputmode="decimal" id="uf-price" value="${esc(u.price??"")}" placeholder="optional"><select id="uf-pcur" aria-label="Currency">${[["EUR","€"],["MDL","lei"],["USD","$"]].map(([c,l])=>`<option value="${c}"${(u.pcur||"EUR")===c?" selected":""}>${l}</option>`).join("")}</select></div></div>
     <div class="grid2"><div><label class="l" for="uf-cin">Check-in from</label><input type="time" id="uf-cin" value="${esc(u.cin||"14:00")}"></div><div><label class="l" for="uf-cout">Check-out by</label><input type="time" id="uf-cout" value="${esc(u.cout||"12:00")}"></div></div>
     <label class="l">Amenities</label>
     <div class="uamen">${AMEN.map(([k,t])=>`<button type="button" data-uamen="${k}" aria-pressed="${(u.amen||[]).includes(k)}">${t}</button>`).join("")}</div>
@@ -3976,7 +3995,7 @@ async function calDndCommit(b,apt,date){
   const nb={...b,apt,date};const hit=overlaps(nb,bookings);
   if(hit.length){toast("Overlaps "+(hit[0].guest||"no name")+" · "+hit[0].apt+" · "+dm(hit[0].date));return}
   try{await api("kv_save",{b:{...nb,id:b.id}});await reload();if(view==="cal")renderCal();toast("Booking moved: "+(b.guest||"no name")+" → "+apt+" · "+dm(date)+(b.nights?" · "+b.nights+" n.":""))}
-  catch(e){toast(navigator.onLine?"Not saved":"No internet")}
+  catch(e){if(e.code==="taken"){reload().then(()=>{if(view==="cal")renderCal()}).catch(()=>{});return toast("These nights are already taken — the booking was not moved")}toast(navigator.onLine?"Not saved":"No internet")}
 }
 function calDndUp(e){
   if(!calDnd)return;
@@ -4331,20 +4350,20 @@ function finCats(map){const e=Object.entries(map).filter(([,v])=>v>0);return e.l
 const finSeg=y=>finPerBar()+`<div class="seg" style="margin:4px 0 14px"><button type="button" data-finy="0" aria-pressed="${!y&&(finPer==="cur"||finPer==="next")}">Month</button><button type="button" data-finy="1" aria-pressed="${!!y||finPer==="year"||finPer==="ly"}">Year ${mon.y}</button></div>`;
 // stats for days 1..d of a month (to compare "so far this month" with the same days of the previous month)
 function periodStats(y,m,d,A=repApts()){
-  const s=mStartOf(y,m),e=s+d*DAY,n=daysIn(y,m),list=A&&A.length?A:cfg.apts,occ=occMap(y,m),T={inc:0,util:0,exp:0,nights:0,cnt:0};
+  const s=mStartOf(y,m),e=s+d*DAY,n=daysIn(y,m),list=A&&A.length?A:cfg.apts,occ=occMap(y,m),T={inc:0,util:0,exp:0,nights:0,cnt:0,rev:0,sold:0};
   const allow=new Set(list);
   for(const b of bookings){if(!allow.has(b.apt))continue;const t=toT(b.date);let k;
     if(!(b.nights>0))k=t>=s&&t<e?1:0;else{const en=t+b.nights*DAY;k=Math.max(0,Math.min(en,e)-Math.max(t,s))/DAY/b.nights;if(b.nights>0&&t>=s&&t<e)T.cnt++}
-    if(k){T.util+=utilEur(b)*k;T.inc+=(eurOf(b)+utilEur(b))*k}}
+    if(k){T.util+=utilEur(b)*k;T.inc+=(eurOf(b)+utilEur(b))*k;T.rev+=stayWorth(b)*k;if(soldStay(b))T.sold+=b.nights*k}}
   for(const x of expenses){if(x.apt&&!allow.has(x.apt)&&cfg.apts.includes(x.apt))continue;if(!x.apt&&list.length!==cfg.apts.length)continue;const k=x.yearly?expShare(x,y,m)*d/n:(toT(x.date)>=s&&toT(x.date)<e?1:0);if(k)T.exp+=eurOf(x)*k}
   for(const a of list)for(let i=0;i<d;i++)T.nights+=occF(a,occ[a+"|"+(s+i*DAY)]);
-  T.profit=T.inc-T.exp;T.occ=T.nights/(d*list.length||1);T.adr=T.nights?(T.inc-T.util)/T.nights:0;return T}
+  T.profit=T.inc-T.exp;T.occ=T.nights/(d*list.length||1);T.adr=T.sold?T.rev/T.sold:0;return T}
 function renderFinYear(){
   const y=mon.y, A=repApts();
   const ms=[...Array(12)].map((_,m)=>({m,...monthStats(y,m,A)}));
-  const sum=list=>{const Y={inc:0,exp:0,profit:0,nights:0,cnt:0,util:0,days:0};list.forEach(r=>{for(const k in Y)Y[k]+=(k==="days"?r.T.days:r.T[k])||0});return Y};
+  const sum=list=>{const Y={inc:0,exp:0,profit:0,nights:0,cnt:0,util:0,days:0,rev:0,sold:0};list.forEach(r=>{for(const k in Y)Y[k]+=(k==="days"?r.T.days:r.T[k])||0});return Y};
   const Y=sum(ms), P=sum([...Array(12)].map((_,m)=>({T:monthStats(y-1,m,A).T})));
-  const occ=Y.nights/(Y.days*A.length||1), pocc=P.nights/(P.days*A.length||1), adr=Y.nights?(Y.inc-Y.util)/Y.nights:0;
+  const occ=Y.nights/(Y.days*A.length||1), pocc=P.nights/(P.days*A.length||1), adr=Y.sold?Y.rev/Y.sold:0;
   const byCat={}; expenses.forEach(e=>{if(e.apt&&!A.includes(e.apt)&&cfg.apts.includes(e.apt))return;if(!e.apt&&A.length!==cfg.apts.length)return;for(let m=0;m<12;m++){const k=expShare(e,y,m);if(k)byCat[e.category]=(byCat[e.category]||0)+eurOf(e)*k}});
   const aptY=A.map(a=>{const r={a,inc:0,exp:0,profit:0,nights:0,util:0,cnt:0};ms.forEach(x=>{const s=x.apts[a];for(const k of ["inc","exp","profit","nights","util","cnt"])r[k]+=s[k]||0});return r}).sort((p,q)=>q.profit-p.profit);
   const now=new Date(), done=ms.filter(r=>y<now.getFullYear()||r.m<=now.getMonth()), bestM=[...done].sort((p,q)=>q.T.profit-p.T.profit)[0];
@@ -4356,7 +4375,7 @@ function renderFinYear(){
     ${P.inc?`<div class="fh-c">${fDelta(Y.profit,P.profit,1,"vs. "+(y-1)+" ")}</div>`:""}</div>`;
   h+=`<div class="fks">${fKpi("Income",fmt0(Y.inc)+" €",`${Y.cnt} ${plural(Y.cnt,"check-in","check-in","check-ins")}`,P.inc?fDelta(Y.inc,P.inc):"")}
     ${fKpi("Expenses",fmt0(Y.exp)+" €",Y.inc?Math.round(Y.exp/Y.inc*100)+"% of income":"",P.exp?fDelta(Y.exp,P.exp,-1):"")}
-    ${fKpi("Loading",Math.round(occ*100)+"%",`${Y.nights} ${plural(Y.nights,"night","nights","nights")}`,P.nights?`<em class="fd ${occ>=pocc?"up":"dn"}">${occ>=pocc?"▲":"▼"} ${Math.abs(Math.round((occ-pocc)*100))} pp</em>`:"")}
+    ${fKpi("Occupancy",Math.round(occ*100)+"%",`${Y.nights} ${plural(Y.nights,"night","nights","nights")}`,P.nights?`<em class="fd ${occ>=pocc?"up":"dn"}">${occ>=pocc?"▲":"▼"} ${Math.abs(Math.round((occ-pocc)*100))} pp</em>`:"")}
     ${fKpi("Price per night",fmt0(adr)+" €","on average, without utilities","")}
     ${fKpi("Best month",bestM&&bestM.T.profit>0?MONTHS[bestM.m]:"—",bestM&&bestM.T.profit>0?fmt0(bestM.T.profit)+" € of profit":"","")}
     ${fKpi("Per month",fmt0(done.length?Y.profit/done.length:0)+" €","average profit","")}</div>`;
@@ -4373,10 +4392,10 @@ function renderFinYear(){
 }
 function renderFinSpan(){
   const B=finBounds(), A=repApts();
-  let inc=0, util=0, nights=0, cnt=0, exp=0;
-  for(const b of bookings){if(!A.includes(b.apt)||b.tag==="cancel"||b.tag==="closed"||b.tag==="req")continue;const k=rangeShare(b,B.from,B.to);if(!k)continue;inc+=(eurOf(b)+utilEur(b))*k;util+=utilEur(b)*k;if(b.nights>0){nights+=b.nights*k;if(b.date>=B.from&&b.date<=B.to)cnt++}}
+  let inc=0, util=0, nights=0, cnt=0, exp=0, rev=0;
+  for(const b of bookings){if(!A.includes(b.apt)||b.tag==="cancel"||b.tag==="closed"||b.tag==="req")continue;const k=rangeShare(b,B.from,B.to);if(!k)continue;inc+=(eurOf(b)+utilEur(b))*k;util+=utilEur(b)*k;rev+=stayWorth(b)*k;if(b.nights>0){nights+=b.nights*k;if(b.date>=B.from&&b.date<=B.to)cnt++}}
   for(const e of expenses){if(e.apt&&!A.includes(e.apt)&&cfg.apts.includes(e.apt))continue;if(!e.apt&&A.length!==cfg.apts.length)continue;if(e.yearly){/* skip yearly split for span — count 1/12 per overlapping month */let y=+e.date.slice(0,4),m=+e.date.slice(5,7)-1;for(let i=0;i<12;i++){const ym=y*12+m+i, fy=+B.from.slice(0,4),fm=+B.from.slice(5,7)-1, ty=+B.to.slice(0,4),tm=+B.to.slice(5,7)-1;if(ym>=fy*12+fm&&ym<=ty*12+tm)exp+=eurOf(e)/12}}else if(e.date>=B.from&&e.date<=B.to)exp+=eurOf(e)}
-  const profit=inc-exp, adr=nights?(inc-util)/nights:0;
+  const profit=inc-exp, adr=nights?rev/nights:0;
   let h=`<div class="bal fhero" style="box-shadow:0 20px 40px rgba(var(--a1-rgb),.18)"><div class="fh-l">Period · ${esc(B.label)}</div><div class="bal-amt">${profit<0?"−":""}${fmt0(Math.abs(profit))} €</div>
     <div class="fh-s">income ${fmt0(inc)} € − expenses ${fmt0(exp)} €${inc?` · margin ${Math.round(profit/inc*100)}%`:""}</div></div>`;
   h+=`<div class="fks">${fKpi("Income",fmt0(inc)+" €",`${cnt} ${plural(cnt,"check-in","check-in","check-ins")}`,"")}
@@ -4399,10 +4418,10 @@ function renderFin(){
   const byCat={}; expenses.forEach(e=>{if(e.apt&&!A.includes(e.apt)&&cfg.apts.includes(e.apt))return;if(!e.apt&&A.length!==cfg.apts.length)return;const k=expShare(e,mon.y,mon.m);if(k)byCat[e.category]=(byCat[e.category]||0)+eurOf(e)*k});
   const cash=[...cfg.people,""].map(p=>{const r={p,mdl:0,eur:0,usd:0};month.filter(b=>(b.who||"")===p&&b.pay==="Кэш").forEach(b=>{r.mdl+=b.mdl;r.eur+=b.eur;r.usd+=b.usd});return r}).filter(r=>r.mdl+r.eur+r.usd);
   const flagged=month.filter(b=>issues(b).length).sort((a,b)=>a.date.localeCompare(b.date));
-  const adr=T.nights?(T.inc-T.util)/T.nights:0, revpar=(T.inc-T.util)/(n*A.length||1);
+  const adr=T.sold?T.rev/T.sold:0, revpar=(T.inc-T.util)/(n*A.length||1);
   // compare like with like: in the running month — days 1..today vs the same days of the previous month
   const _now=new Date(), running=mon.y===_now.getFullYear()&&mon.m===_now.getMonth(), dd=_now.getDate();
-  const C=running?periodStats(mon.y,mon.m,dd,A):{...T,adr}, P=running?periodStats(py,pm,Math.min(dd,daysIn(py,pm)),A):{...PT,adr:PT.nights?(PT.inc-PT.util)/PT.nights:0};
+  const C=running?periodStats(mon.y,mon.m,dd,A):{...T,adr}, P=running?periodStats(py,pm,Math.min(dd,daysIn(py,pm)),A):{...PT,adr:PT.sold?PT.rev/PT.sold:0};
   const cmpL=running?`vs. 1–${Math.min(dd,daysIn(py,pm))} ${MONTHS_G[pm]}`:"vs. last month";
   const stays=month.filter(b=>b.nights>0), avgStay=stays.length?stays.reduce((x,b)=>x+b.nights,0)/stays.length:0;
   // this month: how far we are, what's still free
@@ -4415,7 +4434,7 @@ function renderFin(){
     ${P.inc||P.exp?`<div class="fh-c">${running?`<span class="fh-ptd">for 1–${dd} ${MONTHS_G[mon.m]}: ${fmt0(C.profit)} €</span>`:""}${fDelta(C.profit,P.profit,1,cmpL)}</div>`:""}${pace}</div>`;
   h+=`<div class="fks">${fKpi("Income",fmt0(T.inc)+" €",`${T.cnt} ${plural(T.cnt,"check-in","check-in","check-ins")}${T.util?" · utilities "+fmt0(T.util)+" €":""}`,fDelta(C.inc,P.inc))}
     ${fKpi("Expenses",fmt0(T.exp)+" €",T.shared?"of which shared "+fmt0(T.shared)+" €":T.inc?Math.round(T.exp/T.inc*100)+"% of income":"",fDelta(C.exp,P.exp,-1))}
-    ${fKpi("Loading",Math.round(T.occ*100)+"%",`${Math.round(T.nights)} of ${n*A.length} nights`,P.nights?`<em class="fd ${C.occ>=P.occ?"up":"dn"}">${C.occ>=P.occ?"▲":"▼"} ${Math.abs(Math.round((C.occ-P.occ)*100))} pp</em>`:"")}
+    ${fKpi("Occupancy",Math.round(T.occ*100)+"%",`${Math.round(T.nights)} of ${n*A.length} nights`,P.nights?`<em class="fd ${C.occ>=P.occ?"up":"dn"}">${C.occ>=P.occ?"▲":"▼"} ${Math.abs(Math.round((C.occ-P.occ)*100))} pp</em>`:"")}
     ${fKpi("Price per night",fmt0(adr)+" €","average, without utilities",fDelta(C.adr,P.adr))}
     ${fKpi("Income from the apartment",fmt0(revpar)+" €","per day, counting empty days",'')}
     ${fKpi("Stay",avgStay?avgStay.toFixed(1).replace(".",",")+" "+plural(Math.round(avgStay),"night","nights","nights"):"—","on average per check-in","")}</div>`;
@@ -4452,7 +4471,7 @@ function aptPage(a){
     <p class="small" style="margin:10px 0 0">${now?`Staying now: <b>${esc(now.guest||"no name")}</b> until ${dm(endOf(now))}`:"Free now"}</p>
     ${ad?`<p class="small" style="margin:6px 0 0">📍 ${esc(ad)} · <a href="${esc(mapsUrl(ad))}" target="_blank" rel="noopener">On the map</a></p>`:""}
     <div class="tiles" style="margin-top:12px">
-      <div class="tile"><span>Loading · ${MONTHS[mon.m].toLowerCase()}</span><b class="num">${Math.round(st.nights/n*100)}%</b><small>${Math.round(st.nights)} of ${n} nights</small></div>
+      <div class="tile"><span>Occupancy · ${MONTHS[mon.m].toLowerCase()}</span><b class="num">${Math.round(st.nights/n*100)}%</b><small>${Math.round(st.nights)} of ${n} nights</small></div>
       <div class="tile inc"><span>Income</span><b class="num">${fmt0(st.inc)} €</b><small>${st.nights?fmt0(st.inc/st.nights)+" €/night":"&nbsp;"}</small></div>
       <div class="tile exp"><span>Expenses</span><b class="num">${fmt0(st.exp)} €</b><small>&nbsp;</small></div>
       <div class="tile ok"><span>Profit</span><b class="num">${fmt0(st.profit)} €</b><small>&nbsp;</small></div>
@@ -5928,8 +5947,11 @@ document.addEventListener("pointerdown",()=>{try{audioCtx()}catch(e){}},{capture
 function chime(){try{const c=audioCtx();if(!c)return;const t=c.currentTime;[[880,0],[1318.5,.13]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.2,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.65)});if(navigator.vibrate)navigator.vibrate([90,50,90])}catch(e){}}
 function bellUpdate(list,badgeId,key){const seen=+(ls.get(key)||0);const n=list.filter(x=>x.id>seen).length;const b=$(badgeId);if(b){b.hidden=!n;b.textContent=n>9?"9+":n}}
 function bellNew(list){const top=list.length?list[0].id:0;if(notifMax!==null&&top>notifMax){chime();toast("🔔 "+list[0].title)}notifMax=top}
-function bellSheet(list,key,badgeId){ls.set(key,list.length?list[0].id:0);bellUpdate(list,badgeId,key);
-  openSheet("Notifications",list.length?`<div class="list">${list.map(x=>`<div class="card clc" style="margin-top:8px"><div class="clh"><b style="font-size:15px">${esc(x.title)}</b><span class="small" style="margin-left:auto;white-space:nowrap">${fdt(x.at)}</span></div>${x.body?`<div class="small" style="margin-top:4px;white-space:pre-line">${esc(x.body)}</div>`:""}</div>`).join("")}</div>`:`<div class="empty" style="margin-top:12px">No notifications yet.</div>`,{type:"bell"})}
+// what a tap on a notification in the bell opens; older rows without "go" are guessed from the title
+function notifGo(x){if(x.go)return x.go;const t=x.title||"";return /^(✓ Убрано|✓ Curățat|✓ Cleaned)/.test(t)?"cln":/^🔧/.test(t)?"rep":/^(Запрос|Cerere|Booking request|Request from)/.test(t)?"bk":""}
+function bellSheet(list,key,badgeId){ls.set(key,list.length?list[0].id:0);bellUpdate(list,badgeId,key);const tap=key==="bellseen";
+  openSheet("Notifications",list.length?`<div class="list">${list.map(x=>{const g=tap?notifGo(x):"";return `<div class="card clc${g?" ntap":""}" style="margin-top:8px"${g?` data-ngo="${esc(g)}" role="button" tabindex="0"`:""}>`+`<div class="clh"><b style="font-size:15px">${esc(x.title)}</b><span class="small" style="margin-left:auto;white-space:nowrap">${fdt(x.at)}</span></div>${x.body?`<div class="small" style="margin-top:4px;white-space:pre-line">${esc(x.body)}</div>`:""}${g?`<span class="ngo">›</span>`:""}</div>`}).join("")}</div>`:`<div class="empty" style="margin-top:12px">No notifications yet.</div>`,{type:"bell"})}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-ngo]");if(!c)return;const g=c.dataset.ngo;closeSheet();if(g==="bk"){show("azi");return}goTarget(g)});
 let CPIN=null, CORG="", cl=null, clDay=null, clChecked={}, clPhotos={};
 const loginShow=v=>v&&/^\d+$/.test(v)?"0"+v:(v||"");
 async function clApi(fn,args={}){const r=await fetch("/api/"+fn,{method:"POST",headers:{"Content-Type":"application/json","X-Espace-Org":SLUG},body:JSON.stringify({org:CORG,s_pin:CPIN,today:todayStr(),...args})});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const e=new Error((j&&j.message)||"HTTP "+r.status);e.code=j&&j.message;throw e}return j}
@@ -5938,7 +5960,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="clr-photo")return;const
 document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset||!t.dataset.clph)return;const f=t.files&&t.files[0];if(!f)return;
   try{clPhotos[t.dataset.clph]=await resizeImg(f);toast("Photo added");renderCl()}catch(x){toast("Could not upload the photo")}});
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-lcinfo]");if(!t)return;t.disabled=true;
-  try{const r=await api("kv_clean_info",{id:t.dataset.lcinfo});const ok=r.items.filter(x=>x.ok).length;
+  try{const r=await api("kv_clean_info",{id:t.dataset.lcinfo,lang:document.documentElement.lang||"ru"});const ok=r.items.filter(x=>x.ok).length;
     openSheet(r.apt+" · "+dm(r.date),`<p class="small" style="margin-top:0">${r.status==="done"?"Cleaned"+(r.done_at?" · "+fdt(r.done_at):""):"Not cleaned yet"} · ticked ${ok} of ${r.items.length}</p>
       <div class="card">${r.items.length?r.items.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)">${x.ok?"✓":"✗"} ${x.req?"★ ":""}${esc(x.text)}</div>`).join(""):`<div class="small">Checklist is empty</div>`}</div>
       <div id="lci-ph">${r.has_photo?`<div class="small">Uploading photo…</div>`:`<p class="small">No photo</p>`}</div>`,{type:"pic"});
