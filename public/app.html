@@ -1830,6 +1830,47 @@ html:root[data-skin="host"] .tap-plus{border-radius:10px!important;top:3px!impor
   html:root[data-skin="host"] .sh.sq .bar .amt{font-size:10px!important;padding:2px 5px!important}
   html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(7px + var(--stk))!important}
 }
+
+/* ===== Calendar "Smoobu" (09.12, Igor's choice): white grid with thin lines, solid channel-coloured bars from mid
+   check-in day to mid check-out day, white name, channel letter at the start, nights in a chip; unpaid = red chip ===== */
+html:root[data-skin="host"]{--ch-airbnb:#FF5A5F;--ch-booking:#003580;--ch-direct:#2BB673;--ch-insta:#C13584;--ch-msg:#7B61FF;--ch-repeat:#E8A33D;--ch-other:#6B7280}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl,html:root[data-skin="host"] .sh.sq .sh-tl{background-color:#fff!important;background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#E6E8EC calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important;background-repeat:repeat!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:1px solid #E6E8EC!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{background:#fff!important;border-right:1px solid #D9DCE1!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .sh-head{border-bottom:1px solid #D9DCE1!important;background:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-days .sh-day{border-right:1px solid #EEF0F3!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we{background:#F7F8FA!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we small,html:root[data-skin="host"] .sh.sq .sh-day.we b{color:#6B7280!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today{background:#FFF0F3!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today b{background:#FF385C!important;color:#fff!important;border-radius:8px!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today small{color:#E0234A!important}
+html:root[data-skin="host"] .sh-tl .td{background:rgba(255,56,92,.05)!important;box-shadow:inset 0 0 0 0 transparent!important;opacity:1!important}
+html:root[data-skin="host"] .sh .fp{color:#9CA3AF!important;font-size:10px!important;place-items:end end!important;padding:0 5px 4px 0!important}
+html:root[data-skin="host"] .sh.sq .bar{background:var(--c)!important;border:0!important;border-radius:5px!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;top:6px!important;height:calc(var(--H) - 12px)!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:0 3px 0 4px!important}
+html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar *{color:#fff!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:12px!important;font-weight:700!important;flex:1 1 auto;min-width:0}
+html:root[data-skin="host"] .sh.sq .bar .bd{display:grid!important;place-items:center;flex:none;width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.95)!important;font-size:10px!important;font-weight:800!important;font-style:normal}
+html:root[data-skin="host"] .sh.sq .bar .bd.A{color:#FF5A5F!important}html:root[data-skin="host"] .sh.sq .bar .bd.B{color:#003580!important}html:root[data-skin="host"] .sh.sq .bar .bd.D{color:#2BB673!important}
+html:root[data-skin="host"] .sh.sq .bar .amt{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar .nn{flex:none;background:rgba(255,255,255,.22)!important;border-radius:4px;padding:2px 6px;font-size:10.5px;font-weight:800;white-space:nowrap}
+html:root[data-skin="host"] .sh.sq .bar.unp .nn{background:#fff!important;color:#D92D3A!important}
+html:root[data-skin="host"] .sh.sq .bar.req{background:#fff!important;border:1.5px dashed #FF385C!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.req .nm,html:root[data-skin="host"] .sh.sq .bar.req *{color:#E0234A!important}html:root[data-skin="host"] .sh.sq .bar.req .nn{background:#FFF0F3!important}
+html:root[data-skin="host"] .sh.sq .bar.closed{background:repeating-linear-gradient(135deg,#EEF0F3 0 6px,#E2E5EA 6px 12px)!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.closed *,html:root[data-skin="host"] .sh.sq .bar.closed .nm{color:#4B5563!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-l{border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-r{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
+html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(4px + var(--stk))!important}
+html:root[data-skin="host"] .tap-plus{border-radius:5px!important;top:6px!important;height:calc(var(--H) - 12px)!important;width:calc(var(--W) - 2px)!important;margin-left:1px}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:12.5px!important;font-weight:700!important;color:#1F2430!important}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#E6E8EC calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
+  html:root[data-skin="host"] .sh.sq .bar{top:5px!important;height:calc(var(--H) - 10px)!important;border-radius:4px!important;padding:0 2px 0 3px!important;gap:4px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11px!important}
+  html:root[data-skin="host"] .sh.sq .bar .bd{width:15px;height:15px;font-size:9px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nn{font-size:9.5px;padding:2px 4px}
+  html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(3px + var(--stk))!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3944,7 +3985,7 @@ function renderCal(){
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(cell,44):Math.max(Math.min(cell,52),46)):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(cell,40):Math.max(Math.min(cell,46),42)):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>не оплачено</span>`}
   let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Сегодня" aria-label="Сегодня"><b id="c-arr">←</b><span class="ctoday-lbl">Сегодня</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Цены и правила по дням">Цены</button><button type="button" id="c-offer" class="cpm" title="Ссылка-предложение для гостя">Оферта</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
@@ -3997,7 +4038,7 @@ function renderCal(){
       // coral look: a stay runs from the middle of the check-in day to the middle of the check-out day (afternoon in, morning out), like Airbnb/Booking
       const hd=LIGHT()?.5:0, x0=st<0?0:(st+hd)*W, x1=en>n?n*W:Math.min(n*W,(en+hd)*W);
       const gap=LT?(innerWidth<600?1:2):4, barW=Math.max(8,x1-x0-gap*2);
-      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
+      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${LT&&b.nights>0&&b.tag!=="closed"&&b.tag!=="cancel"&&barW>=74?`<span class="nn">${b.nights} н.</span>`:""}${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
     }
     const cells=dayCells(a,s0,n,W,list);
     const uc=capOf(unitOf(a)),ul=unitLine(a),ug=unitOf(a).group;
