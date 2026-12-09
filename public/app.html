@@ -211,8 +211,8 @@ button,.btn,.chip,nav.tabs,.mtile,.bar,.sh-name,.sh-day{-webkit-user-select:none
 .az-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 18px}.az-head h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}.az-date{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .ptitle,#set-title{margin:18px 0 14px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .cal-empty{margin:18px 16px;padding:20px;border:1px dashed var(--line);border-radius:18px;text-align:center;background:var(--surface)}.cal-empty b{font-size:16px}.cal-empty p{color:var(--muted);font-size:14px;margin:6px 0 14px}.cal-empty-a{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.az-range{display:flex;gap:6px;margin:0 0 14px;background:var(--surface);border-radius:999px;padding:4px;box-shadow:0 1px 2px rgba(25,28,31,.05)}.az-range button{flex:1;border:0;background:none;border-radius:999px;min-height:38px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}.az-range button[aria-selected="true"]{background:var(--accent-soft,#e8f1fe);color:var(--accent,#0666EB)}
-.setup-more{border:0;background:none;color:var(--accent,#0666EB);font:inherit;font-weight:600;padding:8px 0 0;cursor:pointer}
+.az-range{display:flex;gap:6px;margin:0 0 14px;background:var(--surface);border-radius:999px;padding:4px;box-shadow:0 1px 2px rgba(25,28,31,.05)}.az-range button{flex:1;border:0;background:none;border-radius:999px;min-height:38px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}.az-range button[aria-selected="true"]{background:var(--accent-soft,#e8f1fe);color:var(--accent,var(--accent))}
+.setup-more{border:0;background:none;color:var(--accent,var(--accent));font:inherit;font-weight:600;padding:8px 0 0;cursor:pointer}
 .az-head .btn{flex:0 0 auto;width:auto!important;max-width:max-content;height:42px;padding:0 18px;margin:0}
 .az-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
 .az-stat{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
@@ -422,11 +422,11 @@ html body .setup-s{flex-wrap:wrap}html body .setup-s .m{flex:1 1 calc(100% - 44p
 .rmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
 .rm{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 10px;border-radius:14px;border:1.5px solid transparent;background:#F2F4F7;font:inherit;text-align:left;cursor:pointer;min-width:0}
 .rm b{font-size:15px;font-weight:800;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;word-break:break-word}.rm span{font-size:12px;font-weight:700}.rm small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.rm.bad{background:#FDECEC}.rm.bad span{color:#d13438}.rm.cl span{color:#0666EB}.rm.ok{background:#E8F7EE}.rm.ok span{color:#12a150}
-.rm.occ{background:#F2F4F7}.rm.occ span{color:var(--muted)}.rm.on{border-color:#0666EB}
+.rm.bad{background:#FDECEC}.rm.bad span{color:#d13438}.rm.cl span{color:var(--accent)}.rm.ok{background:#E8F7EE}.rm.ok span{color:#12a150}
+.rm.occ{background:#F2F4F7}.rm.occ span{color:var(--muted)}.rm.on{border-color:var(--accent)}
 .rmact{margin-top:10px;padding:12px;border-radius:14px;background:#F7F8FB}.rmact small{display:block;color:var(--muted);margin-top:2px}.rmact .actions{margin-top:8px}
 .sh-tl .dr{position:absolute;top:0;bottom:0;pointer-events:none}
-.sh-tl .dr.lk{background:repeating-linear-gradient(135deg,rgba(6,102,235,.13) 0 4px,transparent 4px 9px)}
+.sh-tl .dr.lk{background:repeating-linear-gradient(135deg,rgba(255,56,92,.13) 0 4px,transparent 4px 9px)}
 .sh.pm .bar{opacity:.32;pointer-events:none}
 .rseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.rseg button{flex:1;min-width:0;min-height:40px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--surface,transparent);color:var(--ink,#eee);border-radius:8px;font:inherit;font-size:13.5px;padding:6px 8px;cursor:pointer}
 .rseg button[aria-pressed=true]{border-color:var(--accent,#fed36a);box-shadow:inset 0 0 0 1px var(--accent,#fed36a);font-weight:600}
@@ -1534,20 +1534,20 @@ html:root[data-skin="host"] .sh .bar .amt{background:var(--c,#5A6B7F)!important;
 html:root[data-skin="host"] .sh .bar.unp{border-color:var(--bad);box-shadow:none!important}
 html:root[data-skin="host"] .sh .bar.cancel{opacity:.55;border-style:dashed}
 html:root[data-skin="host"] .sh .bar.closed{background:repeating-linear-gradient(135deg,#F2F4F8 0 6px,#fff 6px 12px)!important;border-color:#C9D1DC;color:var(--muted)!important}
-/* paleta Revolut (19.11.2026): structura SmartRepair, culori moderne — negru #191C1F, albastru #0666EB, degrade albastru-violet */
-html:root[data-skin="host"]{--ink:#191C1F;--fg:#191C1F;--muted:#717680;--navy:#191C1F;--gold:#fff;--goldd:#0666EB;--accent:#0666EB;--accent-h:#0552BC;--accent-ink:#fff;--accent-soft:#E8F0FD;--a1:#0666EB;--a-soft:#E8F0FD;--occ:#E8F0FD;--occ-ink:#0666EB;--raised:#F4F5F7;--inc:#0666EB}
-html:root[data-skin="host"] .bal{background:linear-gradient(135deg,#7B61FF 0%,#3D63F2 50%,#0666EB 100%)!important;box-shadow:0 16px 36px rgba(61,99,242,.28)!important}
+/* paleta Revolut (19.11.2026): structura SmartRepair, culori moderne — negru #191C1F, albastru var(--accent), degrade albastru-violet */
+html:root[data-skin="host"]{--ink:#222222;--fg:#222222;--muted:#6A6A6A;--navy:#222222;--gold:#fff;--goldd:#FF385C;--accent:#FF385C;--accent-h:#E0234A;--accent-ink:#fff;--accent-soft:#FFF0F3;--a1:#FF385C;--a1-rgb:255,56,92;--a-soft:#FFF0F3;--occ:#FFF0F3;--occ-ink:#E0234A;--raised:#F7F7F7;--inc:#00A699;--bg:#FFFFFF;--surface:#FFFFFF;--line:#EBEBEB;--line2:#DDDDDD;--ring:0 0 0 3px rgba(255,56,92,.18);--font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Manrope",system-ui,sans-serif;--r:16px;--r-sm:12px;--ch-airbnb:#FF385C;--ch-booking:#222222;--ch-direct:#00A699;--ch-insta:#C13584;--ch-msg:#7B61FF;--ch-repeat:#E8A33D;--ch-req:#FF385C;--ch-other:#717171;--ch-closed:#B0B0B0;--ok:#008A05;--bad:#C13515;--hl:#FF385C;--hl-rgb:255,56,92;--hink:#FF385C;--hink-rgb:255,56,92}
+html:root[data-skin="host"] .bal{background:linear-gradient(135deg,#7B61FF 0%,#3D63F2 50%,var(--accent) 100%)!important;box-shadow:0 16px 36px rgba(61,99,242,.28)!important}
 html:root[data-skin="host"] .bal .clttl,html:root[data-skin="host"] .bal h3{color:#fff!important;opacity:.85}
 html:root[data-skin="host"] .bal .clbig .ok,html:root[data-skin="host"] .bal [aria-pressed="true"],html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"]{background:#fff!important;border-color:#fff!important;color:#191C1F!important}
 html:root[data-skin="host"] .bal .clbig .ok span,html:root[data-skin="host"] .bal [aria-pressed="true"] span{color:#717680!important}
 html:root[data-skin="host"] .bal .clbar i.on{background:#fff}
 html:root[data-skin="host"] .btn.primary{background:#191C1F!important;color:#fff!important}
-html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 #0666EB!important}
+html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 var(--accent)!important}
 html:root[data-skin="host"] .tn.mono{background:#191C1F!important;color:#fff!important}
-html:root[data-skin="host"] .sh-day.today b{background:#0666EB!important}
-html:root[data-skin="host"] .setli .ic,html:root[data-skin="host"] .mtile .mi{color:#0666EB!important;background:#E8F0FD!important}
-@media (max-width:859px){html:root[data-skin="host"] nav.tabs button[aria-current="true"]:not(.mid){background:#E8F1FE!important;color:#0666EB!important}html:root[data-skin="host"] nav.tabs button.mid svg{background:#0666EB!important;box-shadow:0 8px 18px rgba(6,102,235,.35)!important}}
-@media (min-width:860px){html:root[data-skin="host"] nav.tabs button[aria-current="true"]{background:#E8F1FE!important;color:#0666EB!important}}
+html:root[data-skin="host"] .sh-day.today b{background:var(--accent)!important}
+html:root[data-skin="host"] .setli .ic,html:root[data-skin="host"] .mtile .mi{color:var(--accent)!important;background:var(--accent-soft)!important}
+@media (max-width:859px){html:root[data-skin="host"] nav.tabs button[aria-current="true"]:not(.mid){background:#E8F1FE!important;color:var(--accent)!important}html:root[data-skin="host"] nav.tabs button.mid svg{background:var(--accent)!important;box-shadow:0 8px 18px rgba(255,56,92,.35)!important}}
+@media (min-width:860px){html:root[data-skin="host"] nav.tabs button[aria-current="true"]{background:#E8F1FE!important;color:var(--accent)!important}}
 /* calendar: rândul „liber X din Y” al clădirii / tipului de cameră */
 .sh-row.sh-sum{height:28px!important;min-height:28px}
 .sh-row.sh-sum .sh-name{border:0;background:#F7F8FB;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;text-align:left;padding:0 10px;height:28px;display:flex;align-items:center;width:var(--L)!important;min-width:var(--L);max-width:var(--L);flex:none;box-sizing:border-box}
@@ -1577,7 +1577,7 @@ html:root[data-skin="host"] .setli .ic,html:root[data-skin="host"] .mtile .mi{co
   nav.tabs{padding:6px!important;gap:4px!important}
   nav.tabs button.tab-ph{flex:1;min-height:52px;padding:6px 4px!important;font-size:11.5px!important;gap:3px!important}
   nav.tabs button.tab-ph svg{width:22px;height:22px}
-  #fab{display:flex;position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:40;width:58px;height:58px;border-radius:50%;border:0;align-items:center;justify-content:center;background:var(--accent,#0666EB);color:#fff;box-shadow:0 10px 24px rgba(6,102,235,.35),0 2px 6px rgba(25,28,31,.12);cursor:pointer}
+  #fab{display:flex;position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:40;width:58px;height:58px;border-radius:50%;border:0;align-items:center;justify-content:center;background:var(--accent,var(--accent));color:#fff;box-shadow:0 10px 24px rgba(255,56,92,.35),0 2px 6px rgba(25,28,31,.12);cursor:pointer}
   #fab svg{width:26px;height:26px}
   #fab:active{transform:scale(.95)}
   #azi-new{display:none}
@@ -1593,10 +1593,10 @@ html:root[data-skin="host"] .sh.sq .sh-days .sh-day{border-right:0!important;pad
 html:root[data-skin="host"] .sh.sq .sh-day small{font-size:11px!important;font-weight:500!important;color:#8A919C!important;text-transform:none}
 html:root[data-skin="host"] .sh.sq .sh-day b{font-size:16px;font-weight:600;color:#191C1F;width:30px;height:30px;line-height:30px;border-radius:50%;text-align:center;padding:0}
 html:root[data-skin="host"] .sh.sq .sh-day.we,html:root[data-skin="host"] .sh-day.we{background:#FAFBFC!important}
-html:root[data-skin="host"] .sh.sq .sh-day.today b{background:#0666EB!important;color:#fff!important}
-html:root[data-skin="host"] .sh.sq .sh-day.today small{color:#0666EB!important;font-weight:600!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today b{background:var(--accent)!important;color:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today small{color:var(--accent)!important;font-weight:600!important}
 html:root[data-skin="host"] .sh-tl{background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--W) - 1px),#F1F3F6 calc(var(--W) - 1px),#F1F3F6 var(--W))!important}
-html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 #0666EB!important;opacity:.55}
+html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 var(--accent)!important;opacity:.55}
 html:root[data-skin="host"] .sh-row{border-bottom:1px solid #EEF1F5!important}
 html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background:#fff!important}
 html:root[data-skin="host"] .sh.sq .sh-name{border-right:1px solid #EEF1F5!important}
@@ -1618,8 +1618,8 @@ html:root[data-skin="host"] .sh.sq .bar.closed{background:repeating-linear-gradi
 /* empty calendar: calm card */
 html:root[data-skin="host"] .cal-empty{border:0!important;background:#fff!important;box-shadow:0 1px 2px rgba(25,28,31,.04),0 6px 20px rgba(25,28,31,.06);margin:16px!important;padding:24px 20px!important}
 html:root[data-skin="host"] .cal-empty-a{flex-direction:column;align-items:stretch}html:root[data-skin="host"] .cal-empty-a .btn{white-space:nowrap;width:100%}
-html:root[data-skin="host"] .cal-empty .btn.primary{background:#0666EB!important;border-color:#0666EB!important;color:#fff!important}
-html:root[data-skin="host"] .cal-empty .btn:not(.primary){background:transparent!important;border:0!important;color:#0666EB!important}
+html:root[data-skin="host"] .cal-empty .btn.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html:root[data-skin="host"] .cal-empty .btn:not(.primary){background:transparent!important;border:0!important;color:var(--accent)!important}
 
 /* phone: every day is a clear tappable square; tap → „+” and a new booking for that apartment and date */
 @media (max-width:599px){
@@ -1629,7 +1629,7 @@ html:root[data-skin="host"] .cal-empty .btn:not(.primary){background:transparent
   html:root[data-skin="host"] .sh.sq .bar{top:3px!important;height:calc(var(--H) - 6px)!important;border-radius:10px!important}
 }
 .sh .fp{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:600;color:#9AA1AB;pointer-events:none;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tap-plus{position:absolute;top:2.5px;width:calc(var(--W) - 5px);height:calc(var(--H) - 5px);border-radius:9px;background:#0666EB;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:500;pointer-events:none;z-index:3;animation:tapp .35s ease-out}
+.tap-plus{position:absolute;top:2.5px;width:calc(var(--W) - 5px);height:calc(var(--H) - 5px);border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:500;pointer-events:none;z-index:3;animation:tapp .35s ease-out}
 @keyframes tapp{from{transform:scale(.6);opacity:.2}to{transform:none;opacity:1}}
 
 
@@ -1637,13 +1637,13 @@ html:root[data-skin="host"] .cal-empty .btn:not(.primary){background:transparent
 html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh-tl{background-color:#fff!important;background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#DCE1E8 calc(var(--W) - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),#DCE1E8 calc(100% - 1px))!important;background-size:var(--W) 100%,100% 100%!important;background-repeat:repeat-x,no-repeat!important;background-position:0 0!important}
 html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:0!important}
 html:root[data-skin="host"] .sh-tl .wk{display:none!important}
-html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 #0666EB!important;background:transparent!important;opacity:.5!important}
+html:root[data-skin="host"] .sh-tl .td{box-shadow:inset 2px 0 0 var(--accent)!important;background:transparent!important;opacity:.5!important}
 html:root[data-skin="host"] .sh.sq .sh-name{background:#fff!important;border-right:1px solid #C9D0DA!important;box-shadow:inset 0 -1px 0 #DCE1E8!important}
 html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:13px!important;font-weight:700!important;line-height:1.2!important}
 html:root[data-skin="host"] .sh.sq .sh-head{border-bottom:1px solid #C9D0DA!important}
 html:root[data-skin="host"] .sh.sq .sh-days .sh-day{border-right:1px solid #E6EAF0!important;padding:6px 0 7px!important;gap:2px}
 html:root[data-skin="host"] .sh.sq .sh-day b{font-size:15px!important;width:28px!important;height:28px!important;line-height:28px!important}
-html:root[data-skin="host"] .sh.sq .sh-day.today{background:rgba(6,102,235,.07)!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today{background:rgba(255,56,92,.07)!important}
 html:root[data-skin="host"] .sh .fp{color:#6B7280!important;font-size:11px!important;font-weight:600!important}
 html:root[data-skin="host"] .sh.sq .bar{background:var(--c)!important;color:#fff!important;border-radius:7px!important;box-shadow:none!important;top:6px!important;height:calc(var(--H) - 12px)!important;font-weight:700}
 html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar *{color:#fff!important}
@@ -1659,7 +1659,7 @@ html:root[data-skin="host"] .tap-plus{top:0!important;height:var(--H)!important;
 html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl{background-color:#F3F4F6!important}
 html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{background:#F3F4F6!important}
 html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#D5DAE1 calc(var(--W) - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),#D5DAE1 calc(100% - 1px))!important}
-html:root[data-skin="host"] .sh.sq.names .sh-name span{color:#0666EB!important;font-size:14px!important;font-weight:700!important;-webkit-line-clamp:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{color:var(--accent)!important;font-size:14px!important;font-weight:700!important;-webkit-line-clamp:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
 html:root[data-skin="host"] .sh.sq .sh-name{box-shadow:inset 0 -1px 0 #D5DAE1,2px 0 4px rgba(0,0,0,.06)!important;border-right:1px solid #BFC6D0!important}
 html:root[data-skin="host"] .sh.sq .sh-day.we b,html:root[data-skin="host"] .sh.sq .sh-day.we small{color:#D92D3A!important}
 html:root[data-skin="host"] .sh.sq .sh-day.today b{color:#fff!important}
@@ -1679,18 +1679,18 @@ html:root[data-skin="host"] .bal *{color:inherit}
 html:root[data-skin="host"] .bal small,html:root[data-skin="host"] .bal .sub,html:root[data-skin="host"] .bal span:not(.cur):not(.n),html:root[data-skin="host"] .bal .clttl,html:root[data-skin="host"] .bal h3{color:#717680!important;opacity:1!important}
 html:root[data-skin="host"] .bal b,html:root[data-skin="host"] .bal strong,html:root[data-skin="host"] .bal .big{color:#191C1F!important}
 html:root[data-skin="host"] .bal .acct{background:#F6F7F9!important;border:0!important}
-html:root[data-skin="host"] .bal .qa button i{background:#F1F4F8!important;color:#0666EB!important}
-html:root[data-skin="host"] .bal .qa button.pri i{background:#0666EB!important;color:#fff!important}
+html:root[data-skin="host"] .bal .qa button i{background:#F1F4F8!important;color:var(--accent)!important}
+html:root[data-skin="host"] .bal .qa button.pri i{background:var(--accent)!important;color:#fff!important}
 html:root[data-skin="host"] .bal .qa button{color:#191C1F!important}
-html:root[data-skin="host"] .bal .btn,html:root[data-skin="host"] .bal button.btn{background:#0666EB!important;border-color:#0666EB!important;color:#fff!important}
+html:root[data-skin="host"] .bal .btn,html:root[data-skin="host"] .bal button.btn{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
 html:root[data-skin="host"] .bal .btn *{color:#fff!important}
 html:root[data-skin="host"] .bal .clbig>*{background:#F6F7F9!important;border:0!important;color:#191C1F!important}
 html:root[data-skin="host"] .bal .clbig .ok{background:#E9F7EF!important}
 html:root[data-skin="host"] .bal .clbar i{background:#ECEEF2!important}html:root[data-skin="host"] .bal .clbar i.on{background:#16A34A!important}
 html:root[data-skin="host"] .bal .cldays button{background:#F6F7F9!important;border:0!important;color:#191C1F!important}
-html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"]{background:#0666EB!important;color:#fff!important}
+html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"]{background:var(--accent)!important;color:#fff!important}
 html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"] *{color:#fff!important}
-html:root[data-skin="host"] .bal [aria-pressed="true"]:not(.cldays button){background:#E8F0FD!important;color:#0666EB!important}
+html:root[data-skin="host"] .bal [aria-pressed="true"]:not(.cldays button){background:var(--accent-soft)!important;color:var(--accent)!important}
 html:root[data-skin="host"] .bal .bar-p,html:root[data-skin="host"] .bal progress,html:root[data-skin="host"] .bal .prog{background:#ECEEF2!important}
 
 .fsels{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.fsels .fdd{flex:1;min-width:140px;display:block;border:0;padding:0;background:none}html body .fdd select{appearance:none;-webkit-appearance:none;padding-right:34px!important;background:#F2F3F5 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236B7280%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center/16px!important;font-weight:600}
@@ -1704,12 +1704,132 @@ html:root[data-skin="host"] .bal .cldays button[aria-pressed="true"] small,html:
 @media (max-width:859px){.wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}
 #f-out{margin-bottom:12px}#f-out:empty{margin:0}
 .bv-nophone{margin:8px 0 6px}
-html:root[data-skin="host"] .sh-tl .td{box-shadow:none!important;background:rgba(6,102,235,.07)!important;width:var(--W)!important;margin-left:0!important;opacity:1!important}
-html:root[data-skin="host"] .sh .bar.stk{padding-left:calc(7px + var(--stk))!important}
+html:root[data-skin="host"] .sh-tl .td{box-shadow:none!important;background:rgba(255,56,92,.07)!important;width:var(--W)!important;margin-left:0!important;opacity:1!important}
+html:root[data-skin="host"] .sh .bar.stk{padding-left:calc(8px + var(--stk))!important}
 body.ro:has(#subbar:not([hidden]))::after,body.ro:has(.subbar)::after{display:none}
 .inl-ic svg{width:16px;height:16px;vertical-align:-3px}
 [data-uprice]{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}[data-uprice] svg{width:17px;height:17px;flex:none}
 html:root[data-skin="host"] .cal-empty-a .btn{min-height:46px;height:auto!important;padding:11px 16px!important;line-height:1.2}
+
+/* ================= CORAL (09.12): one design system on top of every earlier layer =================
+   white surfaces, ink #222, coral accent #FF385C, Manrope, 16px radius, soft shadows.
+   Calendar: stays as rounded pills from mid check-in day to mid check-out day, coloured by channel. */
+html:root[data-skin="host"] body{background:#fff!important;color:#222;font-family:var(--font)!important;letter-spacing:-.005em}
+html:root[data-skin="host"] body,html:root[data-skin="host"] .wrap{background:#fff!important}
+html:root[data-skin="host"] h2,html:root[data-skin="host"] .ptitle{font-weight:800!important;letter-spacing:-.025em!important;color:#222!important}
+html:root[data-skin="host"] h3{color:#6A6A6A!important;font-weight:700!important}
+/* header */
+html:root[data-skin="host"] header.top{background:#fff!important;/* no backdrop-filter here: #tabs and #fab live inside the header and are position:fixed */border-bottom:1px solid #F0F0F0!important;box-shadow:none!important}
+html:root[data-skin="host"] header.top :is(button,.ib,.icon-btn){border-radius:14px}
+/* bottom bar: floating white pill, active = coral on soft coral */
+@media (max-width:859px){
+  html:root[data-skin="host"] #tabs{background:rgba(255,255,255,.94)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid #F0F0F0!important;box-shadow:0 10px 30px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.04)!important;border-radius:26px!important}
+  html:root[data-skin="host"] #tabs .tab{color:#717171!important;border-radius:18px!important;font-weight:700!important}
+  html:root[data-skin="host"] #tabs .tab[aria-current="page"],html:root[data-skin="host"] #tabs .tab.on,html:root[data-skin="host"] #tabs .tab[aria-selected="true"]{color:#FF385C!important;background:#FFF0F3!important}
+  html:root[data-skin="host"] #tabs .tab[aria-current="page"] *,html:root[data-skin="host"] #tabs .tab.on *,html:root[data-skin="host"] #tabs .tab[aria-selected="true"] *{color:#FF385C!important}
+}
+/* floating + */
+html:root[data-skin="host"] #fab{background:#FF385C!important;color:#fff!important;border-radius:20px!important;box-shadow:0 10px 24px rgba(255,56,92,.38)!important;border:0!important}
+html:root[data-skin="host"] #fab:active{transform:scale(.94)}
+/* buttons */
+html:root[data-skin="host"] .btn{border-radius:14px!important;font-weight:700!important}
+html:root[data-skin="host"] .btn.primary,html:root[data-skin="host"] button.primary{background:#FF385C!important;border-color:#FF385C!important;color:#fff!important;box-shadow:0 4px 12px rgba(255,56,92,.22)}
+html:root[data-skin="host"] .btn.primary:hover{background:#E0234A!important;border-color:#E0234A!important}
+html:root[data-skin="host"] .btn:not(.primary):not(.danger):not(.wa):not(.vb):not(.tg){background:#F7F7F7;border-color:#F7F7F7;color:#222}
+/* surfaces */
+html:root[data-skin="host"] .card,html:root[data-skin="host"] .mtile,html:root[data-skin="host"] .stitem,html:root[data-skin="host"] .bal,html:root[data-skin="host"] .az-card,html:root[data-skin="host"] .k,html:root[data-skin="host"] .fk{border-color:#EBEBEB!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(0,0,0,.03),0 6px 16px rgba(0,0,0,.05)!important}
+/* fields */
+html:root[data-skin="host"] input:not([type=checkbox]):not([type=radio]):not([type=range]),html:root[data-skin="host"] select,html:root[data-skin="host"] textarea{border-radius:12px!important;border-color:#DDDDDD!important}
+html:root[data-skin="host"] input:focus,html:root[data-skin="host"] select:focus,html:root[data-skin="host"] textarea:focus{border-color:#222!important;box-shadow:0 0 0 3px rgba(34,34,34,.08)!important;outline:0}
+/* chips / segments: Airbnb style, pressed = ink */
+html:root[data-skin="host"] [aria-pressed="true"]:not(.tab):not(#tabs *):not(.bal *){background:#222!important;color:#fff!important;border-color:#222!important}
+html:root[data-skin="host"] [aria-pressed="true"]:not(.tab):not(#tabs *):not(.bal *) *{color:#fff!important}
+/* sheets */
+html:root[data-skin="host"] .sheet,html:root[data-skin="host"] .sheet-body,html:root[data-skin="host"] dialog{border-radius:28px 28px 0 0}
+
+/* ---------- calendar ---------- */
+html:root[data-skin="host"] .sh.sq .sh-head{background:#fff!important;border-bottom:1px solid #EBEBEB!important}
+html:root[data-skin="host"] .sh.sq .sh-days .sh-day{border-right:0!important;padding:8px 0!important}
+html:root[data-skin="host"] .sh.sq .sh-day small{font-size:10.5px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#8E8E93!important}
+html:root[data-skin="host"] .sh.sq .sh-day b{font-size:15px!important;font-weight:800!important;color:#222!important;width:30px!important;height:30px!important;line-height:30px!important;border-radius:10px!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we small,html:root[data-skin="host"] .sh.sq .sh-day.we b{color:#FF385C!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we{background:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today{background:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today b{background:#222!important;color:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today small{color:#222!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl,html:root[data-skin="host"] .sh-tl{background-color:#fff!important;background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#F2F2F2 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:1px solid #F2F2F2!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{background:#fff!important;border-right:1px solid #EBEBEB!important;box-shadow:4px 0 10px -8px rgba(0,0,0,.18)!important}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{color:#222!important;font-size:13px!important;font-weight:800!important;letter-spacing:-.015em!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;line-height:1.15!important;overflow:hidden!important;text-overflow:clip!important;word-break:break-word}
+html:root[data-skin="host"] .sh.sq .sh-day.we{background:#FFFAFB!important}
+html:root[data-skin="host"] .sh-tl .td{background:rgba(255,56,92,.06)!important;box-shadow:none!important;opacity:1!important}
+/* the night price sits in the right half of the day: that is the part a new stay would take (check-in in the afternoon) */
+html:root[data-skin="host"] .sh .fp{color:#B0B0B0!important;font-size:10.5px!important;font-weight:700!important;place-items:start end!important;padding:6px 6px 0 0!important}
+html:root[data-skin="host"] .sh-grp{background:#FAFAFA!important}
+/* the pill */
+html:root[data-skin="host"] .sh.sq .bar{background:var(--c)!important;color:#fff!important;border:0!important;border-radius:14px!important;top:7px!important;height:calc(var(--H) - 14px)!important;box-shadow:0 2px 8px rgba(0,0,0,.10)!important;padding:0 10px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:0!important;overflow:hidden!important}
+html:root[data-skin="host"] .sh.sq .bar.half{border-radius:9px!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-l{border-top-left-radius:4px!important;border-bottom-left-radius:4px!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-r{border-top-right-radius:4px!important;border-bottom-right-radius:4px!important}
+html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar *{color:#fff!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:12px!important;font-weight:800!important;line-height:1.2!important;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+html:root[data-skin="host"] .sh.sq .bar .bd,html:root[data-skin="host"] .sh.sq .bar .vk{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar .amt{position:static!important;background:transparent!important;padding:0!important;margin:0!important;font-size:10.5px!important;font-weight:700!important;line-height:1.2!important;opacity:.9;border-radius:0!important;white-space:nowrap}
+html:root[data-skin="host"] .sh.sq .bar .amt{color:rgba(255,255,255,.85)!important}
+html:root[data-skin="host"] .sh.sq .bar .amt.pst{background:transparent!important;color:#FFD166!important;opacity:1}
+html:root[data-skin="host"] .sh.sq .bar.unp{box-shadow:0 2px 8px rgba(0,0,0,.10)!important}
+html:root[data-skin="host"] .sh.sq .bar.req{background:#fff!important;border:1.5px dashed #FF385C!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.req .nm,html:root[data-skin="host"] .sh.sq .bar.req *{color:#E0234A!important}
+html:root[data-skin="host"] .sh.sq .bar.closed{background:repeating-linear-gradient(135deg,#F2F2F2 0 6px,#E6E6E6 6px 12px)!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.closed *,html:root[data-skin="host"] .sh.sq .bar.closed .nm{color:#717171!important}
+html:root[data-skin="host"] .sh.sq .bar.cancel{opacity:.45}
+html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(10px + var(--stk))!important}
+@media (max-width:599px){html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(7px + var(--stk))!important}}
+html:root[data-skin="host"] .sh.sq .bar.over{outline:2px solid #C13515;outline-offset:1px}
+html:root[data-skin="host"] .sh.sq .bar.narrow .amt,html:root[data-skin="host"] .sh.sq .bar.short .amt{display:none!important}
+html:root[data-skin="host"] .tap-plus{background:#FF385C!important;border-radius:12px!important;top:6px!important;height:calc(var(--H) - 12px)!important;width:calc(var(--W) - 4px)!important}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#F2F2F2 calc(var(--W) - 1px))!important}
+  html:root[data-skin="host"] .sh.sq .bar{top:5px!important;height:calc(var(--H) - 10px)!important;border-radius:11px!important;padding:0 7px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11px!important}
+}
+/* Rezervări cards: channel chip */
+html:root[data-skin="host"] .az-ch{border-radius:999px!important;font-weight:700!important}
+/* hero panels kept their own indigo ink: coral like everything else */
+html:root[data-skin="host"] .bal{--hink:#FF385C;--hink-rgb:255,56,92;--hink2:#6A6A6A}
+
+/* ===== Coral calendar v2 (09.12, after Igor's SmartRepair screen): every day is a soft grey tile,
+   stays are tinted pills with a coloured outline and the money in a small chip; today = dashed coral line ===== */
+html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl,html:root[data-skin="host"] .sh.sq .sh-tl{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Crect x='2' y='2' width='36' height='36' rx='9' fill='%23F1F2F4'/%3E%3C/svg%3E")!important;background-size:var(--W) var(--H)!important;background-repeat:repeat-x!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:0!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{border-right:0!important;box-shadow:6px 0 10px -8px rgba(0,0,0,.14)!important}
+html:root[data-skin="host"] .sh.sq .sh-head{border-bottom:1px solid #F0F0F0!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we,html:root[data-skin="host"] .sh.sq .sh-day.today{background:#fff!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we small,html:root[data-skin="host"] .sh.sq .sh-day.we b{color:#A3A8B0!important}
+html:root[data-skin="host"] .sh-tl .td{background:repeating-linear-gradient(to bottom,#FF385C 0 6px,transparent 6px 11px) center / 2px 100% no-repeat!important;box-shadow:none!important;opacity:.7!important}
+html:root[data-skin="host"] .sh .fp{color:#A3A8B0!important}
+/* pill */
+html:root[data-skin="host"] .sh.sq .bar{background:color-mix(in srgb,var(--c) 12%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--c) 75%,#fff)!important;box-shadow:none!important;border-radius:12px!important;top:4px!important;height:calc(var(--H) - 8px)!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;padding:0 4px 0 9px!important}
+html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar *{color:color-mix(in srgb,var(--c) 85%,#000)!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:12px!important;font-weight:700!important;flex:1 1 auto;min-width:0}
+html:root[data-skin="host"] .sh.sq .bar .amt{flex:none;background:#fff!important;border-radius:8px!important;padding:3px 7px!important;font-size:11px!important;font-weight:800!important;opacity:1!important;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html:root[data-skin="host"] .sh.sq .bar .amt{color:color-mix(in srgb,var(--c) 85%,#000)!important}
+html:root[data-skin="host"] .sh.sq .bar .amt.pst{background:#FFF0F3!important;color:#E0234A!important}
+html:root[data-skin="host"]{--ch-booking:#2E6BE6;--ch-direct:#12A27A;--ch-other:#7A7F87}
+html:root[data-skin="host"] .sh.sq .bar.unp{box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.req{background:#fff!important;border:1.5px dashed #FF385C!important}
+html:root[data-skin="host"] .sh.sq .bar.req .nm,html:root[data-skin="host"] .sh.sq .bar.req *{color:#E0234A!important}
+html:root[data-skin="host"] .sh.sq .bar.closed{background:repeating-linear-gradient(135deg,#F1F2F4 0 6px,#E4E6EA 6px 12px)!important;border-color:#D5D8DE!important}
+html:root[data-skin="host"] .sh.sq .bar.closed *,html:root[data-skin="host"] .sh.sq .bar.closed .nm{color:#6A6A6A!important}
+html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(9px + var(--stk))!important}
+html:root[data-skin="host"] .tap-plus{border-radius:10px!important;top:3px!important;height:calc(var(--H) - 6px)!important;width:calc(var(--W) - 6px)!important;margin-left:3px}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Crect x='2' y='2' width='36' height='36' rx='9' fill='%23F1F2F4'/%3E%3C/svg%3E")!important;background-size:var(--W) var(--H)!important}
+  html:root[data-skin="host"] .sh.sq .bar{top:4px!important;height:calc(var(--H) - 8px)!important;border-radius:11px!important;padding:0 3px 0 7px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11px!important}
+  html:root[data-skin="host"] .sh.sq .bar .amt{font-size:10px!important;padding:2px 5px!important}
+  html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(7px + var(--stk))!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3795,8 +3915,8 @@ function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" ле
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
 const MON_C=["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
 // a stay that began before the visible days: its name slides along so it is never hidden under the unit names
-function calStick(){const el=$("c-body");if(!el)return;const x=el.scrollLeft;
-  el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(x-b.offsetLeft,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
+function calStick(){const el=$("c-body");if(!el)return;const nm=el.querySelector(".sh-row:not(.sh-sum) .sh-name");const edge=nm?nm.getBoundingClientRect().right:el.getBoundingClientRect().left;
+  el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(edge-b.getBoundingClientRect().left,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
 function calMon(){const el=$("c-body"),m=$("c-mon");if(!el||!m)return;const i=Math.round(el.scrollLeft/calW),a=new Date(calS0+i*DAY),b=new Date(calS0+(i+calP-1)*DAY);const ya=a.getUTCFullYear(),cy=new Date().getFullYear();
   // Fresha-style range in the top bar: 12-18 oct.
   const t=a.getUTCMonth()===b.getUTCMonth()
@@ -3808,7 +3928,7 @@ const CAL_I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke=
 function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfold")||"[]"))}catch(e){return new Set()}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
-  const LT=LIGHT(), sz=calSz(), days=innerWidth<600?({sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz(), days=innerWidth<600?(LT?{sm:10,md:7,lg:5}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
@@ -3824,7 +3944,7 @@ function renderCal(){
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=innerWidth<600?Math.max(cell,34):Math.min(cell,56);
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(cell,44):Math.max(Math.min(cell,52),46)):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>не оплачено</span>`}
   let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Сегодня" aria-label="Сегодня"><b id="c-arr">←</b><span class="ctoday-lbl">Сегодня</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Цены и правила по дням">Цены</button><button type="button" id="c-offer" class="cpm" title="Ссылка-предложение для гостя">Оферта</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
@@ -3874,8 +3994,10 @@ function renderCal(){
       const over=overlaps(b,bookings).length>0;
       const bd=b.source==="Airbnb"||b.pay==="Airbnb"?`<span class="bd A">A</span>`:b.source==="Booking"?`<span class="bd B">B</span>`:(b.source==="Прямой"||b.source==="Direct"||(!b.source&&b.tag!=="closed"&&b.tag!=="cancel"&&LIGHT()))?`<span class="bd D">D</span>`:"";
       const label=b.tag==="closed"?("Закрыто"+(b.note?" · "+b.note:"")):b.tag==="cancel"?("Отмена · "+(b.guest||"без имени")):LT?[b.guest||"без имени",b.note].filter(Boolean).join(" · "):[b.guest||"без имени",b.phone].filter(Boolean).join(" ");
-      const gap=LT?(innerWidth<600?1:2):4, barW=Math.max(8,(R-L)*W-gap*2);
-      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}" data-edit="${esc(b.id)}" style="${lz}left:${L*W+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
+      // coral look: a stay runs from the middle of the check-in day to the middle of the check-out day (afternoon in, morning out), like Airbnb/Booking
+      const hd=LIGHT()?.5:0, x0=st<0?0:(st+hd)*W, x1=en>n?n*W:Math.min(n*W,(en+hd)*W);
+      const gap=LT?(innerWidth<600?1:2):4, barW=Math.max(8,x1-x0-gap*2);
+      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
     }
     const cells=dayCells(a,s0,n,W,list);
     const uc=capOf(unitOf(a)),ul=unitLine(a),ug=unitOf(a).group;
