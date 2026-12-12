@@ -1890,6 +1890,13 @@ html:root[data-skin="host"] .tap-plus{top:3px!important;height:calc(var(--H) - 6
   html:root[data-skin="host"] .sh.sq .bar .bd{width:13px;height:13px;font-size:8px!important}
   html:root[data-skin="host"] .sh.sq .bar .nn{font-size:9px;padding:1px 3px}
 }
+
+/* new booking form (12.12): four short cards — stay, guest, payment, note */
+#add-b .fsec{margin-top:12px}#add-b .fsec:first-of-type{margin-top:0}
+.fsh{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}.fsh label{font:inherit;color:inherit}
+.fnrow{display:flex;align-items:center;gap:10px;margin-top:8px}.fnrow>.l{margin:0}.fnrow .stepper{width:132px;flex:none}.fnrow .hint{margin:0;flex:1 1 auto;min-width:0}
+#f-tin,#f-tout{width:100%;min-height:46px;box-sizing:border-box}
+#f-tarif{margin-top:4px;color:var(--ok,#008A05)}#f-tarif:empty{display:none}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -1982,25 +1989,42 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
 
     <div id="add-b">
       <h2 id="f-title" style="margin-top:4px">New booking</h2>
-      <div class="card">
+      <div class="card fsec">
+        <h4 class="fsh">Stay</h4>
         <label class="l">Apartment</label>
         <div class="apts" id="f-apts"></div>
         <div class="legend" id="f-aptleg"><span><i></i>free on the check-in date</span><span><i class="b"></i>taken</span></div>
-        <div class="grid2" style="margin-top:4px">
-          <div><label class="l" for="f-date">Check-in date</label><input type="date" id="f-date"></div>
-          <div><label class="l" for="f-nights">Nights</label>
-            <div class="stepper"><button type="button" id="f-minus" aria-label="Less">−</button><input id="f-nights" inputmode="numeric" value="1"><button type="button" id="f-plus" aria-label="More">+</button></div>
-          </div>
+                <div class="grid2" style="margin-top:4px">
+          <div><label class="l" for="f-date">Check-in</label><input type="date" id="f-date"></div>
+          <div><label class="l" for="f-dout">Check-out</label><input type="date" id="f-dout"></div>
         </div>
-        <div class="hint" id="f-out"></div>
+        <div class="grid2">
+            <div><label class="l" for="f-tin">Check-in time</label><input type="time" id="f-tin"></div>
+            <div><label class="l" for="f-tout">Check-out time</label><input type="time" id="f-tout"></div>
+          </div>
+          <div class="hint" id="f-times"></div>
+        <div class="fnrow"><label class="l" for="f-nights">Nights</label><div class="stepper"><button type="button" id="f-minus" aria-label="Less">−</button><input id="f-nights" inputmode="numeric" value="1"><button type="button" id="f-plus" aria-label="More">+</button></div><div class="hint" id="f-out"></div></div>
+        <div class="grid2">
+          <div><label class="l" for="f-pnight">Price per night</label><div class="cur"><input id="f-pnight" inputmode="decimal" placeholder="0" aria-label="Price per night"><span id="f-pnight-lbl">€</span></div></div>
+          <div><label class="l" for="f-price">Amount</label><div class="cur"><input id="f-price" inputmode="decimal" placeholder="0" aria-label="Booking price"><span id="f-price-lbl">€</span></div></div>
+        </div>
+        <div class="seg" id="f-pricecur"></div>
+        <div class="hint" id="f-tarif"></div>
+        <label class="l" for="f-srcsel">Booking source</label><select id="f-srcsel" class="fsel"></select><div id="f-src" hidden></div>
+      </div>
+      <div class="card fsec">
+        <h4 class="fsh">Guest</h4>
         <div class="grid2">
           <div><label class="l" for="f-guest">Guest</label><input type="text" id="f-guest" placeholder="Guest name" autocomplete="off"></div>
           <div><label class="l" for="f-phone">Phone <em>— optional</em></label><input type="tel" id="f-phone" placeholder="+373…" autocomplete="off"></div>
         </div>
         <div class="grid2 fpax"><div><label class="l" for="f-pax">Guests <em>— how many people</em></label><input id="f-pax" inputmode="numeric" placeholder="2" autocomplete="off"></div><div class="hint" id="f-cap"></div></div>
         <div class="fcontact" id="f-contact" hidden></div>
-        <label class="l" for="f-price">Booking price <em>— how much the guest should pay in total</em></label>
-        <div class="grid2"><div class="cur"><input id="f-price" inputmode="decimal" placeholder="0" aria-label="Booking price"><span id="f-price-lbl">€</span></div><div class="seg" id="f-pricecur"></div></div>
+        <label class="l" for="f-email">Guest email <em>— for automated messages</em></label>
+        <input type="email" id="f-email" placeholder="guest@email.com" autocomplete="off" maxlength="120">
+      </div>
+      <div class="card fsec">
+        <h4 class="fsh">Payment</h4>
         <label class="l">Booking payment</label><div class="seg" id="f-pst"></div>
         <div class="hint" id="f-pinfo"></div>
         <div id="f-paybox">
@@ -2019,21 +2043,15 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
           <div><label class="l">Who received</label><div class="seg" id="f-who"></div></div>
         </div>
         </div>
-        <label class="l" for="f-srcsel">Booking source</label><select id="f-srcsel" class="fsel"></select><div id="f-src" hidden></div>
-        <label class="l" for="f-note">Note</label>
+      </div>
+      <div class="card fsec">
+        <h4 class="fsh"><label for="f-note">Note</label></h4>
         <input type="text" id="f-note" placeholder="Optional. «ok» — hide the warning" autocomplete="off">
-        <details class="fmore" id="f-more"><summary>More details <em>email, kids, times, team note, deposit, commission</em></summary>
-        <label class="l" for="f-email">Guest email <em>— for automated messages</em></label>
-        <input type="email" id="f-email" placeholder="guest@email.com" autocomplete="off" maxlength="120">
+        <details class="fmore" id="f-more"><summary>More details <em>kids, language, team note, deposit, commission</em></summary>
           <div class="grid2">
             <div><label class="l" for="f-kids">Of them children</label><input id="f-kids" inputmode="numeric" placeholder="0" autocomplete="off"></div>
             <div><label class="l" for="f-lang">Guest language</label><select id="f-lang" class="fsel"><option value="">—</option><option value="ro">Română</option><option value="ru">Russian</option><option value="en">English</option><option value="uk">Ukrainian</option><option value="other">Other</option></select></div>
           </div>
-          <div class="grid2">
-            <div><label class="l" for="f-tin">Check-in time</label><input type="time" id="f-tin"></div>
-            <div><label class="l" for="f-tout">Check-out time</label><input type="time" id="f-tout"></div>
-          </div>
-          <div class="hint" id="f-times"></div>
           <label class="l" for="f-team">Team note <em>— separate from the note: what to prepare for arrival</em></label>
           <textarea id="f-team" maxlength="600" placeholder="For example: baby cot, late arrival, key with the neighbour"></textarea>
           <label class="l" for="f-dep">Deposit</label>
@@ -2466,12 +2484,30 @@ function phoneDigits(raw){let dg=String(raw||"").replace(/\D/g,"");if(dg.length=
 function contactHTML(raw){const dg=phoneDigits(raw);if(dg.length<8)return "";const plus="+"+dg;
   return `<a class="fc call" href="tel:${plus}">${svgPh}Call</a><a class="fc wa" href="https://wa.me/${dg}" target="_blank" rel="noopener">WhatsApp</a><a class="fc vb" href="viber://chat?number=%2B${dg}">Viber</a><a class="fc tg" href="https://t.me/${plus}" target="_blank" rel="noopener">Telegram</a>`}
 const svgPh='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+// new booking form: check-out date <-> nights, price per night <-> total, total filled from the tariff until the user types a price
+let fPriceTouched=false;
+function fStaySync(){const b=asB(),fo=$("f-dout"),pn=$("f-pnight"),pl=$("f-pnight-lbl");
+  if(fo&&document.activeElement!==fo)fo.value=b.date&&b.nights>0?fromT(toT(b.date)+b.nights*DAY):"";
+  if(pl)pl.textContent=$("f-price-lbl").textContent;
+  const t=$("f-tarif");
+  if(!form.id&&!fPriceTouched&&b.apt&&b.nights>0&&/^\d{4}-\d\d-\d\d$/.test(b.date)&&!b.tag){
+    const q=uQuote(b.apt,b.date,b.nights,Math.max(0,b.pax-(+(b.x||{}).kids||0)),+(b.x||{}).kids||0),u=unitOf(b.apt);
+    if(q&&q.base>0){form.price=String(Math.round(q.total*100)/100);$("f-price").value=form.price;const pc=u.pcur||"EUR";if(form.price_cur!==pc){form.price_cur=pc;renderChipsB()}
+      if(t)t.textContent="By rate"+(q.flat?"":" · average "+fmt(q.avg)+" "+CUR_L[pc]+" per night")+(q.losPct?" · discount "+q.losPct+"%":"")+(q.cfee?" · cleaning "+fmt(q.cfee):"")+" — can be changed"}
+    else if(t)t.textContent=""}
+  else if(t&&fPriceTouched)t.textContent="";
+  if(pn&&document.activeElement!==pn){const pr=+$("f-price").value;pn.value=pr>0&&b.nights>0?String(Math.round(pr/b.nights*100)/100):""}}
+document.addEventListener("input",e=>{const id=e.target.id;
+  if(id==="f-dout"){const d=e.target.value,a=$("f-date").value;if(!/^\d{4}-\d\d-\d\d$/.test(d)||!/^\d{4}-\d\d-\d\d$/.test(a))return;const n=Math.round((toT(d)-toT(a))/DAY);if(n<0)return;$("f-nights").value=n;readB();infoB();return}
+  if(id==="f-pnight"){fPriceTouched=true;readB();const n=+form.nights||0,v=+e.target.value;if(n>0&&v>=0){$("f-price").value=String(Math.round(v*n*100)/100);readB()}infoB();return}
+  if(id==="f-price"){fPriceTouched=true}});
 function infoB(){
+  fStaySync();
   const b=asB(), msgs=[];
   {const c=$("f-contact"),h=contactHTML(b.phone);c.innerHTML=h;c.hidden=!h}
   {const ps=payState({...b,id:form.id}),c=CUR_L[ps.cur],u=unitOf(b.apt||""),q=!b.price&&b.apt&&b.nights>0&&b.date&&!b.tag?uQuote(b.apt,b.date,b.nights,Math.max(0,b.pax-(+(b.x||{}).kids||0)),+(b.x||{}).kids||0):null,sug=q&&q.base>0?q.total:0,uc=CUR_L[u.pcur||"EUR"];
    $("f-pinfo").innerHTML=sug?`By rate: ${q.flat?`${fmt(q.nights[0].p)} ${uc} × ${b.nights}`:`${b.nights} ${plural(b.nights,"night","nights","nights")} ≈ ${fmt(q.avg)} ${uc}`}${q.xg?` + ${q.xgN} ${plural(q.xgN,"guest","of the guest","guests")} extra ${fmt(q.xg)}`:""}${q.losPct?` − discount ${q.losPct}%`:""}${q.cfee?` + cleaning ${fmt(q.cfee)}`:""} = <b>${fmt(sug)} ${uc}</b> <button type="button" class="btn sm" data-psug="${sug}" data-pcur="${esc(u.pcur||"EUR")}">Use it</button>`:b.price?`Received <b>${fmt0(fromEurC(ps.got,ps.cur))} ${c}</b> of ${fmt0(b.price)} ${c}${ps.left?` · left <b style="color:#f7a44c">${fmt0(ps.left)} ${c}</b>`:" · all paid"}`:(ps.got>0.5?"":"Nothing received yet");document.querySelectorAll("#f-pst [data-pst]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pst===ps.state))}
-  if(b.date&&b.nights>0){const e=toT(b.date)+b.nights*DAY;$("f-out").textContent="Check-out: "+dm(fromT(e))+" ("+WD[new Date(e).getUTCDay()]+") · "+b.nights+" "+plural(b.nights,"night","nights","nights");}
+  if(b.date&&b.nights>0){$("f-out").textContent=plural(b.nights,"night","nights","nights");}
   else $("f-out").textContent=b.nights===0?"0 nights — e.g. the balance for a booking already recorded":"";
   const tot=[b.mdl,b.eur,b.usd,b.oth,b.util].some(x=>isNaN(x))?null:eurOf(b)+utilEur(b);
   $("f-total").textContent=tot?("≈ "+fmt(tot)+" €"+(b.nights>0?" · "+fmt(tot/b.nights)+" € per night":"")):"";
@@ -2511,8 +2547,8 @@ function takenAsk(again){reload().then(()=>{if(view==="cal")renderCal()}).catch(
 let bpop=false;
 function openBForm(focus){closeSheet();setMode("b");if(view==="cal"){bpop=true;document.body.classList.add("bpop");$("v-add").hidden=false;fillB();$("v-add").scrollTop=0}else{show("add");fillB();window.scrollTo({top:0})}if(focus)setTimeout(()=>{const f=$("f-guest");if(f)f.focus({preventScroll:true})},60)}
 function closeBPop(){if(!bpop)return;bpop=false;document.body.classList.remove("bpop");$("v-add").hidden=view!=="add";if(view==="cal")renderCal()}
-function editB(id){const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};openBForm(false);loadBkFiles(id)}
-function newB(apt,date){form=blankB({apt,date});openBForm(true)}
+function editB(id){const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};fPriceTouched=true;openBForm(false);loadBkFiles(id)}
+function newB(apt,date){form=blankB({apt,date});fPriceTouched=false;openBForm(false)}
 
 /* expense form */
 let eform=blankE();

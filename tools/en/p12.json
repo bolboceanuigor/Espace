@@ -60,5 +60,17 @@
 "Записать всё равно": "Save anyway",
 "Заявки ждут ответа": "Requests waiting for an answer",
 "гост.": "guests",
-"Цена и настройки": "Price and settings"
+"Цена и настройки": "Price and settings",
+"дети, язык, заметка для команды, залог, комиссия": "kids, language, team note, deposit, commission",
+"можно изменить": "can be changed",
+"средняя": "average",
+"Проживание": "Stay",
+"Выезд": "Check-out",
+"Заезд": "Check-in",
+"Цена за ночь": "Price per night",
+"Сумма": "Total",
+"Гость": "Guest",
+"Оплата": "Payment",
+"Примечание": "Note",
+"По тарифу": "By rate"
 }
