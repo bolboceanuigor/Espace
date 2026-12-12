@@ -86,5 +86,22 @@
 "Проживает": "Cazat",
 "Заселился": "S-a cazat",
 "Выехал": "A plecat",
-"Оплачено": "Achitat"
+"Оплачено": "Achitat",
+"Квартиры одной группы стоят вместе.": "Apartamentele din aceeași grupă stau împreună.",
+"Название группы (здание или зона)": "Numele grupei (clădire sau zonă)",
+"Группа — здание или зона": "Grupa — clădire sau zonă",
+"Сохранить порядок": "Salvează ordinea",
+"Порядок и группы": "Ordine și grupe",
+"новая группа": "grupă nouă",
+"без группы": "fără grupă",
+"Перетащить": "Trage",
+"Без группы": "Fără grupă",
+"Парковки": "Parcări",
+"или жми": "sau apasă",
+"Тяни за": "Trage de",
+"Порядок и группы квартир": "Ordinea și grupele apartamentelor",
+"Порядок сохранён": "Ordinea a fost salvată",
+"Группа": "Grupa",
+"Группу выше": "Grupa mai sus",
+"Группу ниже": "Grupa mai jos"
 }

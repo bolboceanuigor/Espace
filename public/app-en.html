@@ -1994,6 +1994,20 @@ body.calmode:has(.subbar) #v-cal::before{display:none}
 .cgrps button em{font-style:normal;color:#9AA0A9;font-weight:600;margin-left:2px}
 html:root[data-skin="host"] .cgrps button[aria-pressed="true"]{background:#1F2430!important;border-color:#1F2430!important;color:#fff!important}
 html:root[data-skin="host"] .cgrps button[aria-pressed="true"] em{color:rgba(255,255,255,.7)!important}
+
+/* order & groups editor */
+.ordl{display:flex;flex-direction:column}
+.ordh{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#717680;margin:14px 0 4px}.ordh span{flex:1}.ordh .ordb{width:30px;height:28px;font-size:13px}
+.ordr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F0F1F3;background:#fff;transition:transform .12s}
+.ordr.drag{transition:none;z-index:5;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.15);border-radius:10px}
+.ordr b{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ordhd{flex:none;width:32px;height:36px;display:grid;place-items:center;font-size:20px;color:#9AA0A9;cursor:grab;touch-action:none;user-select:none}
+.ordg{flex:0 0 118px;width:118px!important;min-height:34px!important;font-size:12.5px!important;padding:4px 6px!important}
+.ordb{flex:none;width:32px;height:34px;border:1px solid #E4E7EB;border-radius:10px;background:#fff;font-size:15px}
+.ordb:disabled{opacity:.3}
+.ordsave{position:sticky;bottom:0;background:#fff;padding:10px 0 4px}
+.ordbtn{width:100%;margin:0 0 12px}
+.cgrps .cgord{font-size:15px;padding:6px 10px}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3673,6 +3687,7 @@ function aptsSection(){
       <button class="btn primary" id="add-apt">＋ Add apartment</button>
       <div class="aa-alt"><button type="button" class="btn" data-uhotel="1">Hotel / hostel rooms</button><button type="button" class="btn" data-wizagain="1">Step-by-step wizard</button></div></div>
     ${uHotel?hotelForm():""}
+    ${!RO&&cfg.apts.length>1?`<button type="button" class="btn ordbtn" data-uorder="1">⇅ Order and groups of flats</button>`:""}
     <div class="card" style="padding-top:6px">${groups.map(G=>`${multi?`<div class="ugrp"><b>${G.g?esc(G.g):"No building"}</b><small>${G.items.length}${G.g&&bldOf(G.g).kind?" · "+esc(BKIND[bldOf(G.g).kind]||""):""}</small>${G.g&&!RO?`<button type="button" class="ibtn" data-bedit="${esc(G.g)}" aria-label="Shared for building ${esc(G.g)}" style="margin-left:auto">${setIc("det")}</button>`:""}</div>${G.g&&bOpen===G.g?bldForm(G.g):""}`:""}${G.g?typeRates(G):""}${G.items.map(([a,i])=>unitCard(a,i)).join("")}`).join("")}
       <div class="actions"><button class="btn primary" id="save-addr">Save addresses</button></div></div>
     ${arch.length?`<div class="card"><b>Archive</b><p class="small" style="margin:4px 0 8px">Hidden from the calendar and new reports. Old bookings and expenses stay.</p>
@@ -4300,12 +4315,50 @@ function openCalMenu(){
       <button type="button" id="c-gotoday">Jump to today</button>
     </div>`,{type:"calmenu"});
 }
+// order & groups editor: drag the ≡ handle (or ↑ ↓) to change the order, pick a group for each unit; saved in one go
+let ORD=null;
+function ordOpen(){ORD={list:cfg.apts.map(a=>({a,g:unitOf(a).group||""}))};ordRender()}
+function ordGroups(){const gs=[];ORD.list.forEach(x=>{if(x.g&&!gs.includes(x.g))gs.push(x.g)});return gs}
+function ordRender(){const gs=ordGroups();
+  const opt=x=>`<select class="ordg" data-ordg="${esc(x.a)}" aria-label="Group ${esc(x.a)}"><option value="">— no group —</option>${gs.map(g=>`<option${g===x.g?" selected":""}>${esc(g)}</option>`).join("")}<option value="__new">＋ new group…</option></select>`;
+  let last=null,html="";
+  const gAll=[];ORD.list.forEach(x=>{if(!gAll.includes(x.g))gAll.push(x.g)});
+  ORD.list.forEach((x,i)=>{if(x.g!==last){last=x.g;const gi=gAll.indexOf(x.g);html+=`<div class="ordh"><span>${esc(x.g||"No group")}</span>${gAll.length>1?`<button type="button" class="ordb" data-ordgmv="${gi}" data-dir="-1" ${gi?"":"disabled"} aria-label="Group up">↑</button><button type="button" class="ordb" data-ordgmv="${gi}" data-dir="1" ${gi<gAll.length-1?"":"disabled"} aria-label="Group down">↓</button>`:""}</div>`}
+    html+=`<div class="ordr" data-ordi="${i}"><span class="ordhd" data-ordh="${i}" aria-label="Drag">≡</span><b>${esc(x.a)}</b>${opt(x)}<button type="button" class="ordb" data-ordmv="${i}" data-dir="-1" ${i?"":"disabled"} aria-label="Higher">↑</button><button type="button" class="ordb" data-ordmv="${i}" data-dir="1" ${i<ORD.list.length-1?"":"disabled"} aria-label="Lower">↓</button></div>`});
+  openSheet("Order and groups",`<p class="small" style="margin:0 0 8px">Drag by ≡ or tap ↑ ↓. Group — building or area (Doga, Ghica Vodă, Parking…). Flats of one group stay together.</p><div class="ordl" id="ordl">${html}</div><div class="actions ordsave"><button type="button" class="btn primary" data-ordsave="1">Save order</button></div>`,{type:"ord"})}
+// keep each group together, in the order the groups first appear
+function ordNorm(){const gs=[];ORD.list.forEach(x=>{if(!gs.includes(x.g))gs.push(x.g)});ORD.list=gs.flatMap(g=>ORD.list.filter(x=>x.g===g))}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-uorder],[data-ordmv],[data-ordgmv],[data-ordsave]");if(!t)return;
+  if(t.dataset.uorder){ordOpen();return}
+  if(t.dataset.ordgmv!=null){const gs=[];ORD.list.forEach(x=>{if(!gs.includes(x.g))gs.push(x.g)});const i=+t.dataset.ordgmv,j=i+(+t.dataset.dir);if(j<0||j>=gs.length)return;[gs[i],gs[j]]=[gs[j],gs[i]];
+    ORD.list=gs.flatMap(g=>ORD.list.filter(x=>x.g===g));ordRender();return}
+  if(t.dataset.ordmv!=null){const i=+t.dataset.ordmv,j=i+(+t.dataset.dir);if(j<0||j>=ORD.list.length)return;const L=ORD.list;
+    const it=L[i];[L[i],L[j]]=[L[j],L[i]];const nb=[L[j-1],L[j+1]].filter(Boolean);if(!nb.some(x=>x.g===it.g))it.g=L[i].g;ordRender();return}
+  if(t.dataset.ordsave){ordNorm();const units={...(cfg.units||{})};ORD.list.forEach(x=>{const u={...(units[x.a]||{})};if(x.g)u.group=x.g;else delete u.group;units[x.a]=u});
+    const next={...cfg,apts:ORD.list.map(x=>x.a),units};ORD=null;closeSheet();saveCfg(next,"Order saved")}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.ordg==null||!ORD)return;const x=ORD.list.find(y=>y.a===t.dataset.ordg);if(!x)return;
+  let g=t.value;if(g==="__new"){g=(prompt("Group name (building or area)")||"").trim().slice(0,40);if(!g){ordRender();return}}
+  x.g=g;ordNorm();ordRender()});
+// drag by the handle (touch and mouse)
+document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("[data-ordh]");if(!h||!ORD)return;e.preventDefault();
+  const row=h.closest(".ordr"),box=$("ordl"),from=+h.dataset.ordh,rows=[...box.querySelectorAll(".ordr")],r0=row.getBoundingClientRect(),y0=e.clientY;
+  row.classList.add("drag");h.setPointerCapture(e.pointerId);let to=from;
+  const mv=ev=>{const dy=ev.clientY-y0;row.style.transform=`translateY(${dy}px)`;const mid=r0.top+r0.height/2+dy;to=from;
+    rows.forEach((r,k)=>{if(k===from)return;const b=r.getBoundingClientRect(),c=b.top+b.height/2;if(k<from&&mid<=c+2)to=Math.min(to,k);if(k>from&&mid>=c-2)to=Math.max(to,k)});
+    rows.forEach((r,k)=>{if(k===from)return;r.style.transform=(k>=to&&k<from)?`translateY(${r0.height}px)`:(k<=to&&k>from)?`translateY(${-r0.height}px)`:""});
+    const p=box.closest(".panel")||box.parentElement;const pr=p.getBoundingClientRect();if(ev.clientY<pr.top+60)p.scrollTop-=8;else if(ev.clientY>pr.bottom-60)p.scrollTop+=8};
+  const up=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);
+    if(to!==from){const L=ORD.list,[it]=L.splice(from,1);const nb=L[Math.min(to,L.length-1)]||L[L.length-1];L.splice(to,0,it);
+      // dropped among another group's flats → it joins that group
+      const prev=L[to-1],next=L[to+1];if(prev&&next&&prev.g===next.g)it.g=prev.g;else if(!prev&&next)it.g=next.g;else if(prev&&!next)it.g=prev.g}
+    ordRender()};
+  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
 // building / zone chips above the calendar: one tap shows only that group (Doga, Ghica Vodă, Parcări…)
 function calGrps(){const el=$("c-grps");if(!el)return;const gs=[];cfg.apts.forEach(a=>{const g=unitOf(a).group||"";if(!gs.includes(g))gs.push(g)});
-  if(gs.length<2||!gs.some(Boolean)){el.hidden=true;return}
+  if(cfg.apts.length<2){el.hidden=true;return}
   const hid=calHidden(),vis=cfg.apts.filter(a=>!hid.has(a)),one=gs.find(g=>vis.length&&vis.every(a=>(unitOf(a).group||"")===g)&&cfg.apts.filter(a=>(unitOf(a).group||"")===g).every(a=>!hid.has(a)));
   const all=hid.size===0;el.hidden=false;
-  el.innerHTML=`<button type="button" data-cgrp="*" aria-pressed="${all}">All <em>${cfg.apts.length}</em></button>`+gs.map(g=>{const n=cfg.apts.filter(a=>(unitOf(a).group||"")===g).length;return `<button type="button" data-cgrp="${esc(g)}" aria-pressed="${!all&&one===g}">${esc(g||"Others")} <em>${n}</em></button>`}).join("")}
+  el.innerHTML=(RO?"":`<button type="button" class="cgord" data-uorder="1" aria-label="Order and groups">⇅</button>`)+`<button type="button" data-cgrp="*" aria-pressed="${all}">All <em>${cfg.apts.length}</em></button>`+gs.map(g=>{const n=cfg.apts.filter(a=>(unitOf(a).group||"")===g).length;return `<button type="button" data-cgrp="${esc(g)}" aria-pressed="${!all&&one===g}">${esc(g||"Others")} <em>${n}</em></button>`}).join("")}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cgrp]");if(!t)return;const g=t.dataset.cgrp;
   const hid=new Set(g==="*"?[]:cfg.apts.filter(a=>(unitOf(a).group||"")!==g));calHideSave(hid);renderCal();const b=$("c-body");if(b)b.scrollTop=0});
 function calHidden(){try{return new Set(JSON.parse(localStorage.getItem("kv_calhide")||"[]"))}catch(e){return new Set()}}

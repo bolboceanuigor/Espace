@@ -86,5 +86,22 @@
 "Проживает": "In house",
 "Заселился": "Checked in",
 "Выехал": "Checked out",
-"Оплачено": "Paid"
+"Оплачено": "Paid",
+"Квартиры одной группы стоят вместе.": "Flats of one group stay together.",
+"Название группы (здание или зона)": "Group name (building or area)",
+"Группа — здание или зона": "Group — building or area",
+"Сохранить порядок": "Save order",
+"Порядок и группы": "Order and groups",
+"новая группа": "new group",
+"без группы": "no group",
+"Перетащить": "Drag",
+"Без группы": "No group",
+"Парковки": "Parking",
+"или жми": "or tap",
+"Тяни за": "Drag by",
+"Порядок и группы квартир": "Order and groups of flats",
+"Порядок сохранён": "Order saved",
+"Группа": "Group",
+"Группу выше": "Group up",
+"Группу ниже": "Group down"
 }
