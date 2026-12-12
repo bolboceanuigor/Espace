@@ -1977,6 +1977,15 @@ html:root[data-skin="host"] .sh.sq .sh-day.m1{box-shadow:inset 1px 0 0 #D5D9DF!i
 html:root[data-skin="host"] .sh .fp{color:#CDD1D7!important}
 html:root[data-skin="host"] .sh.sq .bar.unp,html:root[data-skin="host"] .sh.sq .bar.half,html:root[data-skin="host"] .sh.sq .bar.over{box-shadow:inset 3px 0 0 var(--c)!important}
 html:root[data-skin="host"] .sh.sq .bar.cut-l.unp,html:root[data-skin="host"] .sh.sq .bar.cut-l.half{box-shadow:none!important}
+
+/* calendar holds still: horizontal stops land exactly on a day (mandatory snap) */
+html:root[data-skin="host"] body.calmode #c-body{scroll-snap-type:x mandatory!important;overscroll-behavior:none!important}
+
+/* banners above the app sit below the iPhone status bar (they were hidden under the white safe-area strip) */
+.subbar:first-child,#app>.subbar:first-of-type{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
+.subbar{position:relative;z-index:21}
+.subbar+.subbar{padding-top:8px!important}
+body.calmode:has(.subbar) #v-cal::before{display:none}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4130,6 +4139,15 @@ const MON_C=["Янв","Фев","Мар","Апр","Май","Июн","Июл","А�
 // a stay that began before the visible days: its name slides along so it is never hidden under the unit names
 function calStick(){const el=$("c-body");if(!el)return;const nm=el.querySelector(".sh-row:not(.sh-sum) .sh-name");const edge=nm?nm.getBoundingClientRect().right:el.getBoundingClientRect().left;
   el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(edge-b.getBoundingClientRect().left,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
+// one direction at a time: a vertical swipe never drags the days sideways (and the other way round)
+let calAx=null;
+function calAxisLock(el){if(el._ax)return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
+  el.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;calAx=null;clearTimeout(tm)},{passive:true});
+  el.addEventListener("touchmove",e=>{if(calAx)return;const t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);if(dx<6&&dy<6)return;calAx=dy>dx?"y":"x";
+    if(calAx==="y"){el.style.overflowX="hidden";el._l=l0}else{el.style.overflowY="hidden";el._t=t0}},{passive:true});
+  const free=()=>{clearTimeout(tm);tm=setTimeout(()=>{el.style.overflowX="";el.style.overflowY="";calAx=null},450)};
+  el.addEventListener("touchend",free,{passive:true});el.addEventListener("touchcancel",free,{passive:true});
+  el.addEventListener("scroll",()=>{if(calAx==="y"&&el.scrollLeft!==el._l)el.scrollLeft=el._l;else if(calAx==="x"&&el.scrollTop!==el._t)el.scrollTop=el._t;if(calAx)free()},{passive:true})}
 function calMon(){const el=$("c-body"),m=$("c-mon");if(!el||!m)return;const i=Math.round(el.scrollLeft/calW),a=new Date(calS0+i*DAY),b=new Date(calS0+(i+calP-1)*DAY);const ya=a.getUTCFullYear(),cy=new Date().getFullYear();
   // Fresha-style range in the top bar: 12-18 oct.
   const t=a.getUTCMonth()===b.getUTCMonth()
@@ -4233,7 +4251,7 @@ function renderCal(){
      // old LT offset (BACK-1) hid "today" under a 1-cell photo rail — nudge forward
      if(Lw<=W+1&&go<todayX&&go>=todayX-W-1)go=todayX;
      el.scrollLeft=go;el.scrollTop=t0;
-     calMon();calStick();el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
+     calMon();calStick();calAxisLock(el);el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
      // re-fit cell if real width differed from first paint (device chrome / keyboard)
      const CW2=el.clientWidth||CW,cell2=Math.max(28,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
      if(cell2!==cell&&!calRefit){calRefit=true;renderCal();calRefit=false}})}
