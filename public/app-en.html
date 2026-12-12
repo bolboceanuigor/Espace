@@ -1931,6 +1931,52 @@ html:root[data-skin="host"] .tap-plus{border-radius:8px!important;top:2px!import
   html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='8' fill='%23F1F2F4'/%3E%3C/svg%3E")!important;background-size:var(--W) var(--H)!important}
   html:root[data-skin="host"] .sh.sq .bar{top:2px!important;height:calc(var(--H) - 4px)!important;border-radius:8px!important}
 }
+
+/* ===== CALENDAR — final look (12.12 evening). Calm: white grid, hairlines, pastel stays with a coloured edge,
+   name only; unpaid = small red dot; arrives/leaves today = small dot; free nights show the price in light grey. ===== */
+html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl,html:root[data-skin="host"] .sh.sq .sh-tl{background-color:#fff!important;background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#EEF0F3 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important;background-repeat:repeat!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:1px solid #EEF0F3!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{background:#fff!important;border-right:1px solid #E4E7EB!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:12.5px!important;font-weight:600!important;color:#1F2430!important;letter-spacing:-.01em!important}
+html:root[data-skin="host"] .sh.sq .sh-head{background:#fff!important;border-bottom:1px solid #E4E7EB!important}
+html:root[data-skin="host"] .sh.sq .sh-days .sh-day,html:root[data-skin="host"] .sh.sq .sh-day.we,html:root[data-skin="host"] .sh.sq .sh-day.today{background:#fff!important;border-right:0!important}
+html:root[data-skin="host"] .sh.sq .sh-day small{font-size:9.5px!important;font-weight:600!important;letter-spacing:.05em!important;color:#9AA0A9!important}
+html:root[data-skin="host"] .sh.sq .sh-day b{font-size:13.5px!important;font-weight:700!important;color:#1F2430!important;width:26px!important;height:26px!important;line-height:26px!important;border-radius:50%!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we small{color:#C0C5CC!important}html:root[data-skin="host"] .sh.sq .sh-day.we b{color:#9AA0A9!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today b{background:#FF385C!important;color:#fff!important}html:root[data-skin="host"] .sh.sq .sh-day.today small{color:#FF385C!important}
+html:root[data-skin="host"] .sh-tl .td{background:rgba(255,56,92,.045)!important;box-shadow:none!important;opacity:1!important}
+html:root[data-skin="host"] .sh .fp{color:#C4C8CF!important;font-size:9.5px!important;font-weight:600!important;place-items:end end!important;padding:0 4px 3px 0!important}
+/* the stay */
+html:root[data-skin="host"] .sh.sq .bar{background:color-mix(in srgb,var(--c) 14%,#fff)!important;border:0!important;box-shadow:inset 3px 0 0 var(--c)!important;border-radius:6px!important;top:4px!important;height:calc(var(--H) - 8px)!important;padding:0 6px 0 9px!important;gap:5px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
+html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar *{color:color-mix(in srgb,var(--c) 78%,#111)!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:12px!important;font-weight:600!important;letter-spacing:-.01em}
+html:root[data-skin="host"] .sh.sq .bar .bd,html:root[data-skin="host"] .sh.sq .bar .vk,html:root[data-skin="host"] .sh.sq .bar .nn,html:root[data-skin="host"] .sh.sq .bar .amt{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-l{border-top-left-radius:0!important;border-bottom-left-radius:0!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-r{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
+html:root[data-skin="host"] .sh.sq .bar.unp::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#E5484D}
+html:root[data-skin="host"] .sh.sq .bar .sti{width:6px!important;height:6px!important;border-radius:50%;background:currentColor!important;font-size:0!important;flex:none}
+html:root[data-skin="host"] .sh.sq .bar .sti svg{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar .sti.arr{color:#16A34A!important;background:#16A34A!important}html:root[data-skin="host"] .sh.sq .bar .sti.out{background:#EA580C!important}html:root[data-skin="host"] .sh.sq .bar .sti.in{background:var(--c)!important}html:root[data-skin="host"] .sh.sq .bar .sti.ns{background:#E5484D!important}
+html:root[data-skin="host"] .sh.sq .bar.req{background:#fff!important;box-shadow:inset 0 0 0 1.5px #FF385C!important;border:0!important;background-image:repeating-linear-gradient(135deg,rgba(255,56,92,.08) 0 5px,transparent 5px 10px)!important}
+html:root[data-skin="host"] .sh.sq .bar.req .nm,html:root[data-skin="host"] .sh.sq .bar.req *{color:#E0234A!important}
+html:root[data-skin="host"] .sh.sq .bar.closed{background:repeating-linear-gradient(135deg,#F3F4F6 0 5px,#E9EBEE 5px 10px)!important;box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.closed *{color:#6B7280!important}
+html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(9px + var(--stk))!important}
+html:root[data-skin="host"] .tap-plus{border-radius:6px!important;top:4px!important;height:calc(var(--H) - 8px)!important;width:calc(var(--W) - 4px)!important;margin-left:2px;background:#FF385C!important}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#EEF0F3 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
+  html:root[data-skin="host"] .sh.sq .bar{top:3px!important;height:calc(var(--H) - 6px)!important;border-radius:5px!important;padding:0 4px 0 7px!important;gap:4px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11px!important}
+  html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(7px + var(--stk))!important}
+  html:root[data-skin="host"] .sh.sq .bar.unp::after{right:3px;top:3px;width:5px;height:5px}
+  html:root[data-skin="host"] .sh.sq .sh-day b{width:22px!important;height:22px!important;line-height:22px!important;font-size:12.5px!important}
+}
+
+html:root[data-skin="host"]{--ch-booking:#2563EB;--ch-airbnb:#FF385C;--ch-direct:#16A34A;--ch-other:#64748B}
+html:root[data-skin="host"] .sh.sq .sh-day.m1{box-shadow:inset 1px 0 0 #D5D9DF!important}
+html:root[data-skin="host"] .sh .fp{color:#CDD1D7!important}
+html:root[data-skin="host"] .sh.sq .bar.unp,html:root[data-skin="host"] .sh.sq .bar.half,html:root[data-skin="host"] .sh.sq .bar.over{box-shadow:inset 3px 0 0 var(--c)!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-l.unp,html:root[data-skin="host"] .sh.sq .bar.cut-l.half{box-shadow:none!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4095,7 +4141,7 @@ const CAL_I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke=
 function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfold")||"[]"))}catch(e){return new Set()}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
-  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:12,md:10,lg:7}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:10,md:8,lg:6}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
