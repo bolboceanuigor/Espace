@@ -1897,6 +1897,40 @@ html:root[data-skin="host"] .tap-plus{top:3px!important;height:calc(var(--H) - 6
 .fnrow{display:flex;align-items:center;gap:10px;margin-top:8px}.fnrow>.l{margin:0}.fnrow .stepper{width:132px;flex:none}.fnrow .hint{margin:0;flex:1 1 auto;min-width:0}
 #f-tin,#f-tout{width:100%;min-height:46px;box-sizing:border-box}
 #f-tarif{margin-top:4px;color:var(--ok,#008A05)}#f-tarif:empty{display:none}
+
+/* quick booking card (12.12) + stay state on the calendar bars */
+.qk{padding:2px 0 10px}.qk-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qk-ch,.qk-src,.qk-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--raised,#F7F7F7);color:var(--ink)}
+.qk-ch i{width:9px;height:9px;border-radius:3px}.qk-st.in{background:#E6F6EE;color:#0E7A4F}.qk-st.out{background:#EEF0F3;color:#4B5563}.qk-st.ns{background:#FDECEC;color:#C13515}
+.qk-apt{margin-top:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.qk-dates{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}.qk-dates b{font-size:22px;font-weight:800;letter-spacing:-.02em}.qk-dates span{color:var(--muted);font-weight:700}.qk-dates em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.qk-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.qk-acts .btn{min-height:46px;margin:0}.qk-acts .btn.ghost{background:transparent!important;border:1px solid var(--line)!important}
+.bv-more{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}.bv-more>summary{cursor:pointer;font-weight:700;padding:8px 0;list-style:none;color:var(--muted)}.bv-more>summary::after{content:" ›"}.bv-more[open]>summary::after{content:" ⌄"}
+.bv .bv-edit{width:100%;margin-top:10px}
+html:root[data-skin="host"] .sh.sq .bar .sti{flex:none;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#fff;font-style:normal;font-size:9px;font-weight:900}
+html:root[data-skin="host"] .sh.sq .bar .sti svg{width:10px;height:10px}
+html:root[data-skin="host"] .sh.sq .bar .sti.arr,html:root[data-skin="host"] .sh.sq .bar .sti.arr *{color:#0E7A4F!important}
+html:root[data-skin="host"] .sh.sq .bar .sti.out,html:root[data-skin="host"] .sh.sq .bar .sti.out *{color:#C2410C!important}
+html:root[data-skin="host"] .sh.sq .bar .sti.in,html:root[data-skin="host"] .sh.sq .bar .sti.in *{color:#2E6BE6!important}
+html:root[data-skin="host"] .sh.sq .bar .sti.ns,html:root[data-skin="host"] .sh.sq .bar .sti.ns *{color:#C13515!important}
+@media (max-width:599px){html:root[data-skin="host"] .sh.sq .bar .sti{width:13px;height:13px}html:root[data-skin="host"] .sh.sq .bar .sti svg{width:9px;height:9px}}
+
+/* ===== variant 3 (12.12, Igor's pick): every day a grey rounded tile, stays are solid coloured pills with white text ===== */
+html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl,html:root[data-skin="host"] .sh.sq .sh-tl{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='8' fill='%23F1F2F4'/%3E%3C/svg%3E")!important;background-size:var(--W) var(--H)!important;background-repeat:repeat-x!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:0!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{border-right:0!important;box-shadow:6px 0 10px -8px rgba(0,0,0,.16)!important}
+html:root[data-skin="host"] .sh.sq .sh-days .sh-day{border-right:0!important}
+html:root[data-skin="host"] .sh.sq .bar{border-radius:10px!important;top:2px!important;height:calc(var(--H) - 4px)!important;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 30%,transparent)!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-l{border-top-left-radius:3px!important;border-bottom-left-radius:3px!important}
+html:root[data-skin="host"] .sh.sq .bar.cut-r{border-top-right-radius:3px!important;border-bottom-right-radius:3px!important}
+html:root[data-skin="host"] .sh.sq .bar .nn{background:rgba(255,255,255,.24)!important;border-radius:6px}
+html:root[data-skin="host"] .sh.sq .bar.req{box-shadow:none!important}
+html:root[data-skin="host"] .sh-tl .td{background:rgba(255,56,92,.07)!important}
+html:root[data-skin="host"] .tap-plus{border-radius:8px!important;top:2px!important;height:calc(var(--H) - 4px)!important}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .sh-row .sh-tl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='8' fill='%23F1F2F4'/%3E%3C/svg%3E")!important;background-size:var(--W) var(--H)!important}
+  html:root[data-skin="host"] .sh.sq .bar{top:2px!important;height:calc(var(--H) - 4px)!important;border-radius:8px!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3940,6 +3974,29 @@ function bvTab(tab){const det=$("bv-det"),hist=$("bv-hist-wrap");
   document.querySelectorAll("[data-bvtab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bvtab===tab)));
   if(det)det.hidden=tab!=="det";if(hist)hist.hidden=tab!=="hist";
   if(tab==="hist"&&AUD&&!AUD.rows.length)bvHistLoad(false)}
+// the state of a stay at a glance, on the calendar bar: arrives today, leaves today, in the flat, did not come
+const IC_IN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h11M10 7l5 5-5 5M17 4h3v16h-3"/></svg>';
+const IC_OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h11M17 7l5 5-5 5M7 4H4v16h3"/></svg>';
+const IC_HOME='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>';
+function stStage(b){return (b.x||{}).st||""}
+function stIco(b){if(!(b.nights>0)||b.tag==="closed"||b.tag==="cancel"||b.tag==="req")return "";const td=todayStr(),st=stStage(b),out=endOf(b);
+  if(st==="ns")return `<i class="sti ns" title="Nu a venit">✕</i>`;
+  if(st==="out")return "";
+  if(out===td)return `<i class="sti out" title="Plecare azi">${IC_OUT}</i>`;
+  if(st==="in")return `<i class="sti in" title="Cazat">${IC_HOME}</i>`;
+  if(b.date===td)return `<i class="sti arr" title="Sosire azi">${IC_IN}</i>`;
+  return ""}
+// quick actions from the booking card: one tap, the rest of the booking stays as it is
+async function bkQuick(id,patch,px,msg){const b0=bookings.find(x=>x.id===id);if(!b0||RO)return;
+  try{await api("kv_save",{b:{...b0,...(patch||{}),x:{...(b0.x||{}),...(px||{})},id}});await reload();if(view==="cal")renderCal();toast(msg);bookView(id)}
+  catch(e){if(e.code==="taken")return toast("Aceste nopți sunt deja ocupate");toast(navigator.onLine?"Nu s-a salvat":"Fără internet")}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-bq]");if(!t)return;const id=t.dataset.id,b=bookings.find(x=>x.id===id);if(!b)return;const now=new Date().toISOString();
+  if(t.dataset.bq==="in")bkQuick(id,null,{st:"in",st_at:now},"Oaspetele s-a cazat: "+(b.guest||""));
+  else if(t.dataset.bq==="out")bkQuick(id,null,{st:"out",st_at:now},"Oaspetele a plecat: "+(b.guest||""));
+  else if(t.dataset.bq==="ns")bkQuick(id,null,{st:"ns",st_at:now},"Marcat: nu a venit");
+  else if(t.dataset.bq==="undo")bkQuick(id,null,{st:"",st_at:""},"Statut resetat");
+  else if(t.dataset.bq==="paid"){const ps=payState(b),k=({MDL:"mdl",USD:"usd"})[b.price_cur]||"eur";
+    const add=ps.left>0?Math.round(ps.left*100)/100:0;bkQuick(id,{[k]:(+b[k]||0)+add,pay_status:""},null,"Achitat: "+(b.guest||""))}});
 function bookView(id){const b=bookings.find(x=>x.id===id);if(!b)return;const tg=TAGS.find(x=>x[0]===tagOf(b));
   const nn=+b.nights||0,nw=nn%10===1&&nn%100!==11?"noapte":[2,3,4].includes(nn%10)&&![12,13,14].includes(nn%100)?"nopți":"nopți";
   const cs=v=>fmt0(v)+" "+(CUR_L[b.price_cur||"EUR"]||b.price_cur||"");
@@ -3956,16 +4013,30 @@ function bookView(id){const b=bookings.find(x=>x.id===id);if(!b)return;const tg=
      <button type="button" role="tab" data-bvtab="hist" aria-pressed="false">Istoric</button>
    </div>
    <div class="bv-pane" id="bv-det" role="tabpanel">
-   ${tg?`<div class="bv-tag"><i style="background:${tg[2]}"></i>${esc(tg[1])}</div>`:""}${pay}
+   <div class="qk">
+     <div class="qk-top">${tg?`<span class="qk-ch"><i style="background:${tg[2]}"></i>${esc(tg[1])}</span>`:""}${b.source&&(!tg||String(tg[1]).toLowerCase()!==String(b.source).toLowerCase())?`<span class="qk-src">${esc(b.source)}</span>`:""}${(()=>{const st=stStage(b);return st?`<span class="qk-st ${st}">${{in:"Cazat",out:"A plecat",ns:"Nu a venit"}[st]}</span>`:""})()}</div>
+     <div class="qk-apt">${esc(b.apt||"")}</div>
+     <div class="qk-dates"><b>${dm(b.date)}</b><span>→</span><b>${dm(endOf(b))}</b><em>${nn} ${nw}${b.pax?" · "+b.pax+" oasp.":""}</em></div>
+   </div>
+   ${pay}
+   ${(()=>{if(RO||b.tag==="closed"||b.tag==="cancel"||b.tag==="req"||!(b.nights>0))return "";const td=todayStr(),st=stStage(b),ps=payState(b),btn=[];
+     if(!st&&b.date<=td&&endOf(b)>=td)btn.push(`<button type="button" class="btn primary" data-bq="in" data-id="${esc(b.id)}">S-a cazat</button>`);
+     if(st==="in")btn.push(`<button type="button" class="btn primary" data-bq="out" data-id="${esc(b.id)}">A plecat</button>`);
+     if(b.price&&ps.state!=="paid")btn.push(`<button type="button" class="btn" data-bq="paid" data-id="${esc(b.id)}">Achitat integral</button>`);
+     if(!st&&b.date<=td&&endOf(b)>=td)btn.push(`<button type="button" class="btn ghost" data-bq="ns" data-id="${esc(b.id)}">Nu a venit</button>`);
+     if(st)btn.push(`<button type="button" class="btn ghost" data-bq="undo" data-id="${esc(b.id)}">Resetează statutul</button>`);
+     return btn.length?`<div class="qk-acts">${btn.join("")}</div>`:""})()}
    ${ct?`<div class="fcontact bv-ct">${ct}</div>`:b.tag==="closed"?"":`<div class="bv-nophone">Telefonul nu e indicat</div>`}
+   ${RO?"":`<button type="button" class="btn bv-edit" data-bedit="${esc(b.id)}">Modifică rezervarea</button>`}
+   <details class="bv-more"><summary>Toate detaliile</summary>
    <div class="bv-rows">${rows.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
    ${b.tag==="req"&&!RO?`<div class="bv-req"><p class="small">Cerere de pe pagina de rezervare${b.email?" · "+esc(b.email):""}${b.pax?" · oaspeți: "+b.pax:""}. Datele sunt ținute pentru ea deocamdată.</p><div class="actions"><button type="button" class="btn primary" data-reqok="${esc(b.id)}">✓ Confirmă</button><button type="button" class="btn danger" data-reqno="${esc(b.id)}">Respinge</button></div></div>`:""}
    ${!RO&&b.tag!=="closed"&&cfg.guestMaib&&cfg.guestMaib.on&&(cfg.guestMaib.clientId)?`<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-paylink="${esc(b.id)}">💳 Link de plată</button></div><p class="small" id="bv-payurl" hidden style="margin:6px 0 0;word-break:break-all"></p>`:""}
    ${!RO&&b.tag!=="closed"&&b.nights>0?`<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-gstay="${esc(b.id)}">🔑 Link spre ghid pentru oaspete</button></div><p class="small" id="bv-gurl" hidden style="margin:6px 0 0;word-break:break-all"></p>`:""}
-   ${RO?"":`<button type="button" class="btn${b.tag==="req"?"":" primary"} bv-edit" data-bedit="${esc(b.id)}">Modifică rezervarea</button>`}
    ${canCancel?`<button type="button" class="btn danger" data-bcancel="${esc(b.id)}" style="margin-top:8px">Anulează rezervarea</button>`:""}
    ${b.nights>0&&b.tag!=="closed"&&b.tag!=="cancel"?`<div class="bv-ct2" id="bv-ci" data-bid="${esc(b.id)}">${(setTimeout(()=>ciLoad(b.id),0),"")}</div><div class="bv-ct2" id="bv-k" data-bid="${esc(b.id)}">${(setTimeout(()=>kLoad(b.id),0),"")}</div>`:""}
    ${b.nights>0&&b.tag!=="closed"?`<div class="bv-ct2" id="bv-inv" data-bid="${esc(b.id)}">${(setTimeout(()=>invLoad(b.id),0),"")}</div>`:""}
+   </details>
    </div>
    <div class="bv-pane bv-hist" id="bv-hist-wrap" role="tabpanel" hidden>
      <div id="bv-hist"><div class="empty">Încarc…</div></div>
@@ -4095,7 +4166,7 @@ function renderCal(){
       // coral look: a stay runs from the middle of the check-in day to the middle of the check-out day (afternoon in, morning out), like Airbnb/Booking
       const hd=LIGHT()?.5:0, x0=st<0?0:(st+hd)*W, x1=en>n?n*W:Math.min(n*W,(en+hd)*W);
       const gap=LT?(innerWidth<600?1:2):4, barW=Math.max(8,x1-x0-gap*2);
-      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · luna aceasta "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" din "+b.nights+" nopți":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${LT&&b.nights>0&&b.tag!=="closed"&&b.tag!=="cancel"&&barW>=74?`<span class="nn">${b.nights} n.</span>`:""}${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"neach. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"neach."):(ps.left?"încă "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"avans");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="pe luna aceasta ${esc(shortAmt(b,k))} din ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
+      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · luna aceasta "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" din "+b.nights+" nopți":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}${LT?stIco(b):""}<span class="nm">${esc(label)}</span>${LT&&b.nights>0&&b.tag!=="closed"&&b.tag!=="cancel"&&barW>=74?`<span class="nn">${b.nights} n.</span>`:""}${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"neach. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"neach."):(ps.left?"încă "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"avans");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="pe luna aceasta ${esc(shortAmt(b,k))} din ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
     }
     const cells=dayCells(a,s0,n,W,list);
     const uc=capOf(unitOf(a)),ul=unitLine(a),ug=unitOf(a).group;

@@ -72,5 +72,19 @@
 "Гость": "Guest",
 "Оплата": "Payment",
 "Примечание": "Note",
-"По тарифу": "By rate"
+"По тарифу": "By rate",
+"Отмечено: не приехал": "Marked: no-show",
+"Оплачено полностью": "Paid in full",
+"Сбросить статус": "Reset status",
+"Гость заселился": "Guest checked in",
+"Статус сброшен": "Status reset",
+"Заезд сегодня": "Arrives today",
+"Выезд сегодня": "Leaves today",
+"Гость выехал": "Guest checked out",
+"Не приехал": "No-show",
+"Все детали": "All details",
+"Проживает": "In house",
+"Заселился": "Checked in",
+"Выехал": "Checked out",
+"Оплачено": "Paid"
 }

@@ -72,5 +72,19 @@
 "Гость": "Oaspete",
 "Оплата": "Plata",
 "Примечание": "Notă",
-"По тарифу": "După tarif"
+"По тарифу": "După tarif",
+"Отмечено: не приехал": "Marcat: nu a venit",
+"Оплачено полностью": "Achitat integral",
+"Сбросить статус": "Resetează statutul",
+"Гость заселился": "Oaspetele s-a cazat",
+"Статус сброшен": "Statut resetat",
+"Заезд сегодня": "Sosire azi",
+"Выезд сегодня": "Plecare azi",
+"Гость выехал": "Oaspetele a plecat",
+"Не приехал": "Nu a venit",
+"Все детали": "Toate detaliile",
+"Проживает": "Cazat",
+"Заселился": "S-a cazat",
+"Выехал": "A plecat",
+"Оплачено": "Achitat"
 }

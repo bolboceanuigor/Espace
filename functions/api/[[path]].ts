@@ -534,6 +534,7 @@ function extraOf(x: any) {
     dep: num(x.dep), dep_cur: cur(x.dep_cur), dep_st: ["held", "back", "kept"].includes(x.dep_st) ? x.dep_st : "", dep_kept: num(x.dep_kept), dep_note: str(x.dep_note, 200),
     com_pct: Math.min(100, num(x.com_pct)), com: num(x.com),
     cx: str(x.cx, 400), cx_keep: Math.max(0, num(x.cx_keep)), cx_at: str(x.cx_at, 40),
+    st: ["in", "out", "ns"].includes(x.st) ? x.st : "", st_at: str(x.st_at, 40), // stay stage: checked in / checked out / no-show
     disc_code: str(x.disc_code, 40), disc_off: num(x.disc_off), disc_kind: ["pct", "sum"].includes(x.disc_kind) ? x.disc_kind : "", disc_value: num(x.disc_value),
   };
   for (const k of Object.keys(o)) if (o[k] === "" || o[k] === 0) delete o[k];
