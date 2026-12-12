@@ -1871,6 +1871,25 @@ html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:12.5px!importan
   html:root[data-skin="host"] .sh.sq .bar .nn{font-size:9.5px;padding:2px 4px}
   html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(3px + var(--stk))!important}
 }
+
+/* ===== dense like RealtyCalendar (12.12): 10 days and ~20 units on a phone screen ===== */
+html:root[data-skin="host"] .sh.sq .sh-days .sh-day{padding:3px 0 4px!important}
+html:root[data-skin="host"] .sh.sq .sh-day b{font-size:13.5px!important;width:24px!important;height:24px!important;line-height:24px!important;border-radius:7px!important}
+html:root[data-skin="host"] .sh.sq .sh-day small{font-size:9.5px!important}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:12px!important;-webkit-line-clamp:1!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+html:root[data-skin="host"] .sh.sq .sh-name small,html:root[data-skin="host"] .sh.sq .sh-name em{display:none!important}
+html:root[data-skin="host"] .sh .fp{font-size:9.5px!important;padding:0 3px 2px 0!important}
+html:root[data-skin="host"] .sh.sq .bar{top:3px!important;height:calc(var(--H) - 6px)!important;border-radius:4px!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11px!important}
+html:root[data-skin="host"] .sh.sq .bar .bd{width:14px;height:14px;font-size:8.5px!important;border-radius:3px}
+html:root[data-skin="host"] .sh.sq .bar .nn{font-size:9.5px;padding:1px 4px}
+html:root[data-skin="host"] .tap-plus{top:3px!important;height:calc(var(--H) - 6px)!important}
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .bar{top:3px!important;height:calc(var(--H) - 6px)!important;padding:0 2px 0 2px!important;gap:3px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:10.5px!important}
+  html:root[data-skin="host"] .sh.sq .bar .bd{width:13px;height:13px;font-size:8px!important}
+  html:root[data-skin="host"] .sh.sq .bar .nn{font-size:9px;padding:1px 3px}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3969,7 +3988,7 @@ const CAL_I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke=
 function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfold")||"[]"))}catch(e){return new Set()}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
-  const LT=LIGHT(), sz=calSz(), days=innerWidth<600?(LT?{sm:10,md:7,lg:5}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz(), days=innerWidth<600?(LT?{sm:12,md:10,lg:7}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
@@ -3985,7 +4004,7 @@ function renderCal(){
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(cell,40):Math.max(Math.min(cell,46),42)):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(cell,32):Math.max(Math.min(cell,40),36)):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>не оплачено</span>`}
   let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Сегодня" aria-label="Сегодня"><b id="c-arr">←</b><span class="ctoday-lbl">Сегодня</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Цены и правила по дням">Цены</button><button type="button" id="c-offer" class="cpm" title="Ссылка-предложение для гостя">Оферта</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
