@@ -117,5 +117,22 @@
  "Суток": "Nights",
  "сут.": "nights",
  "Долг": "Debt",
- "г.": ""
+ "г.": "",
+ "Гости собираются сами из броней — по телефону и почте.": "Guests are collected from bookings automatically — by phone and email.",
+ "Адрес, лот, имя или телефон гостя": "Address, lot, guest name or phone",
+ "объект, имя или телефон гостя": "property, guest name or phone",
+ "Заездов и выездов нет": "No arrivals or departures",
+ "Открыть список гостей": "Open guest list",
+ "Заезды / Выезды": "Arrivals / Departures",
+ "Залог не создан": "No deposit",
+ "Гости и брони": "Guests and bookings",
+ "задолженность": "due",
+ "По объектам": "By property",
+ "По дням": "By day",
+ "Звонок": "Call",
+ "неделя": "week",
+ "недели": "weeks",
+ "сутки": "night",
+ "Сут.": "Nights",
+ "Чат": "Chat"
 }
