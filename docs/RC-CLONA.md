@@ -37,3 +37,17 @@
 - Залоги: cine nu a depus depozit (obiect, perioadă, sumă).
 - Настройки: Мой профиль, Цвета и размер; Агентство (Баланс, Контакты, Сотрудники, Интеграции, Категории и списки); Брони и объекты (Уведомления, Сезоны, Ограничения, Источники, Менеджер каналов, Шаблоны писем, Автосообщения, Правила проживания, Модуль бронирования).
 - „Цвета и размер”: culori implicite pe stare; Занятость (с начала дня), Размер клеток, Цвет фона, Левая граница (с сегодняшней даты), Объектов на странице 50; bife: linie roșie azi, linii verticale, prețuri în celule, prescurtare preț, datorie pe grafic, indicator plată, surse.
+
+## Stare clonă (15.12.2026, live pe espace.md)
+Făcut, în aspectul alb (implicit):
+- Carcasa RC: meniul din stânga, bara de sus (Корзина, + Добавить…, cont).
+- Calendarul: celule 29 px, rândul cu luna, prețuri, datorie, linia de plată, plic, căutare, 50/pagină, bara cu lunile, „Вид календаря”, selectare la hover (coloană + rând + celulă).
+- Fișa mică la click pe rezervare sau obiect; fereastra „Редактирование” (cu fișiere).
+- Pagini: Гости и брони (Заезды/Выезды, Гости, Брони), Партнеры + Черный список, Менеджер каналов (iCal), Статистика, Отчеты, Залоги, Настройки pe 2 coloane.
+- Fișa obiectului cu cele 9 file RC; „Добавление расхода”.
+
+Rămas diferit:
+- Channel manager doar prin iCal.
+- Corzina = anulări (ștergerea e definitivă).
+- Contractul se deschide în fișa detaliată.
+- Pe telefon, meniul se deschide cu ☰.
