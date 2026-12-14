@@ -105,5 +105,17 @@
  "Группу выше": "Group up",
  "Группу ниже": "Group down",
  "Авто — по источнику": "Auto — by source",
- "Цвет в календаре": "Calendar colour"
+ "Цвет в календаре": "Calendar colour",
+ "Размер клеток и другое": "Cell size and more",
+ "Брони и заявки": "Bookings and requests",
+ "Вид календаря": "Calendar view",
+ "Редактировать": "Edit",
+ "Базовая цена": "Base price",
+ "Мин. срок": "Min. stay",
+ "Поиск по": "Search by",
+ "названию": "name",
+ "Суток": "Nights",
+ "сут.": "nights",
+ "Долг": "Debt",
+ "г.": ""
 }

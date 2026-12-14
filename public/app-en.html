@@ -2177,6 +2177,27 @@ html:root[data-skin="host"] .seg button[aria-pressed="true"],html:root[data-skin
   html:root[data-skin="host"] #add-b > .fsec:nth-of-type(3) ~ *:not(.fsec){grid-column:1 / -1}
   html:root[data-skin="host"] #v-add{max-width:1100px!important}
 }
+
+/* RC toolbar + popovers */
+#c-bar{flex-wrap:wrap}.crc{display:flex;align-items:center;gap:18px;padding:6px 16px;background:#fff;width:100%;flex:0 0 100%;box-sizing:border-box;border-top:1px solid #eee}.crc-seg button{white-space:nowrap}
+.crc-t{font-size:15px;font-weight:700;color:#222;min-width:150px}
+.crc-seg{display:flex;align-items:stretch;border:1px solid #d0d7e2;border-radius:4px;overflow:hidden}
+.crc-seg button,.crc-cal{border:0;border-right:1px solid #d0d7e2;background:#fff;color:#1a73e8;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;position:relative}
+.crc-seg button.on{color:#222;background:#f1f5fb}
+.crc-cal{border-right:0}.crc-cal svg{width:16px;height:16px}.crc-cal input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.crc-r{margin-left:auto}.crc-btn{border:0;background:none;color:#1a73e8;font:inherit;font-size:13px;cursor:pointer}
+.rcq{display:flex;align-items:center;border:1px solid #ccc;border-radius:3px;margin:0 6px;height:28px;padding:0 6px;background:#fff;width:calc(100% - 12px);box-sizing:border-box}
+.rcq input{border:0!important;outline:0;flex:1;min-width:0;font:inherit;font-size:12px;padding:0!important;min-height:0!important;height:24px;background:transparent!important;box-shadow:none!important}.rcq svg{width:15px;height:15px;color:#333;flex:none}
+#rcpop{position:fixed;z-index:90;background:#fff;border:1px solid #ddd;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.18);width:240px;font-size:13px;color:#222}
+#rcpop[hidden]{display:none}
+.rcp-h{background:#f2f2f2;border-radius:6px 6px 0 0;padding:10px 14px;display:grid;gap:2px;border-bottom:1px solid #e3e3e3}.rcp-h small{color:#888;font-size:12px}.rcp-h b{font-size:13px}
+.rcp-debt{color:#e00;font-size:12px}
+.rcp-b{padding:10px 14px;display:grid;gap:4px}.rcp-n{color:#555;font-size:12px;white-space:pre-wrap;max-height:90px;overflow:auto}
+.rcp-a{display:flex;gap:8px;margin-top:6px}
+.rcbtn{border:1px solid #1a73e8;color:#1a73e8;background:#fff;border-radius:3px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.rcbtn:hover{background:#e8f0fe}
+.rclink{border:0;background:none;color:#1a73e8;padding:0;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.rcv-c{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:3px;background:var(--c);margin:2px 0;cursor:pointer}.rcv-sep{height:1px;background:#eee;margin:6px 0}
+html:root[data-skin="host"] .sh-corner .rcq ~ .ctoday{display:none!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4209,7 +4230,7 @@ function toggleCalPic(){const show=!calPicOn();try{localStorage.setItem("kv_calp
   // group row widths follow the stretched rail
   sh.querySelectorAll(".sh-grp").forEach(g=>{const dw=parseFloat(sh.style.getPropertyValue("--days-w"))||0;g.style.width=(nextL+dw)+"px"});
   if(show){sh.classList.remove("tn-anim");void sh.offsetWidth;sh.classList.add("tn-anim");clearTimeout(toggleCalPic._t);toggleCalPic._t=setTimeout(()=>sh.classList.remove("tn-anim"),600)}}
-function calStOk(b){const m=calSt(),tg=tagOf(b);if(m==="all")return true;if(m==="req")return tg==="req";if(m==="cancel")return tg==="cancel";if(m==="book")return tg!=="req"&&tg!=="cancel";return true}
+function calStOk(b){const ms=rcSt();if(ms){const tg=tagOf(b),k=tg==="req"?"req":tg==="cancel"?"cancel":tg==="closed"?"closed":"book";return ms.includes(k)}const m=calSt(),tg=tagOf(b);if(m==="all")return true;if(m==="req")return tg==="req";if(m==="cancel")return tg==="cancel";if(m==="book")return tg!=="req"&&tg!=="cancel";return true}
 const LANG_T={ro:"Română",ru:"Russian",en:"English",uk:"Ukrainian",other:"other"},DEP_T={held:"received",back:"returned",kept:"kept"};
 function xRows(b){const x=b.x||{},u=unitOf(b.apt),cs=(v,c)=>fmt0(v)+" "+(CUR_L[c]||c||"");
   return [["Children",x.kids?String(x.kids):""],["Language",LANG_T[x.lang]||""],["Time",x.tin||x.tout?"check-in "+(x.tin||u.cin||"14:00")+" · check-out "+(x.tout||u.cout||"12:00"):""],
@@ -4346,7 +4367,7 @@ function calAxisLock(el){if(el._ax)return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
   const free=()=>{clearTimeout(tm);tm=setTimeout(()=>{calAx=null},250)};
   el.addEventListener("touchend",free,{passive:true});el.addEventListener("touchcancel",free,{passive:true});
   el.addEventListener("scroll",()=>{if(calAx==="y"&&el.scrollLeft!==el._l)el.scrollLeft=el._l;else if(calAx==="x"&&el.scrollTop!==el._t)el.scrollTop=el._t;if(calAx)free()},{passive:true})}
-function calMon(){const el=$("c-body"),m=$("c-mon");if(!el||!m)return;const i=Math.round(el.scrollLeft/calW),a=new Date(calS0+i*DAY),b=new Date(calS0+(i+calP-1)*DAY);const ya=a.getUTCFullYear(),cy=new Date().getFullYear();
+function calMon(){rcMonDraw();const el=$("c-body"),m=$("c-mon");if(!el||!m)return;const i=Math.round(el.scrollLeft/calW),a=new Date(calS0+i*DAY),b=new Date(calS0+(i+calP-1)*DAY);const ya=a.getUTCFullYear(),cy=new Date().getFullYear();
   // Fresha-style range in the top bar: 12-18 oct.
   const t=a.getUTCMonth()===b.getUTCMonth()
     ?`${a.getUTCDate()}–${b.getUTCDate()} ${MON_S[a.getUTCMonth()]}`
@@ -4379,7 +4400,7 @@ function renderCal(){
   const W=calW=cell, H=LIGHT()?(innerWidth<600?32:{sm:27,md:32,lg:40}[sz]||32):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>unpaid</span>`}
-  let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Today" aria-label="Today"><b id="c-arr">←</b><span class="ctoday-lbl">Today</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Prices and rules by day">Prices</button><button type="button" id="c-offer" class="cpm" title="Offer link for the guest">Offer</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
+  let head=`<div class="sh-head"><div class="sh-corner">${LT&&innerWidth>=860?`<label class="rcq"><input type="search" id="c-q" value="${esc(calQ)}" placeholder="Search by ID, name" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>`:""}<button type="button" id="c-today" class="ctoday" title="Today" aria-label="Today"><b id="c-arr">←</b><span class="ctoday-lbl">Today</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Prices and rules by day">Prices</button><button type="button" id="c-offer" class="cpm" title="Offer link for the guest">Offer</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
   {const segs=[];for(let i=0;i<n;i++){const d=new Date(s0+i*DAY),k=d.getUTCFullYear()*12+d.getUTCMonth();if(!segs.length||segs[segs.length-1].k!==k)segs.push({k,m:d.getUTCMonth(),y:d.getUTCFullYear(),len:0,at:i});segs[segs.length-1].len++}
    head+=`<div class="sh-days">`;
    var mLine=segs.slice(1).map(g=>`<i class="mline" style="left:${g.at*W}px"></i>`).join(""),mStarts=new Set(segs.slice(1).map(g=>g.at))}
@@ -4406,8 +4427,10 @@ function renderCal(){
     nS++;const nar=Lw<90,sub=nar&&lvl===2?(nG++,`<div class="sh-grp sh-sub" style="width:${Lw+n*W}px"><b>${esc(label)} · ${list.length}</b></div>`):"";
     return sub+`<div class="sh-row sh-sum lv${lvl}"><button type="button" class="sh-name" data-calfold="${esc(key)}" aria-label="${esc(label)}" title="${esc(label)}"><span>${fold.has(key)?"▸":"▾"}${nar?"":" "+esc(label)+`<small class="cap">${list.length}</small>`}</span></button><div class="sh-tl" style="width:${n*W}px">${c}</div></div>`};
   let lastT=null,nS=0,nRow=0,exH=0;
+  const rq=calQ.trim().toLowerCase();
   for(const a of cfg.apts){
     if(hidU.has(a))continue;
+    if(rq&&!a.toLowerCase().includes(rq)&&!(byApt(bookings)[a]||[]).some(b=>String(b.id).toLowerCase()===rq||(b.guest||"").toLowerCase().includes(rq)||(b.phone||"").replace(/\D/g,"").includes(rq.replace(/\D/g,"")||"~")))continue;
     if(grouped){const g=unitOf(a).group||"";if(g!==lastG){lastG=g;lastT=null;nG++;rows+=`<div class="sh-grp" style="width:${Lw+n*W}px"><b>${esc(g||"Others")}${Lw<90&&g&&gUnits[g].length>1?`<span style="text-transform:none;letter-spacing:0;font-weight:500"> · free per day</span>`:""}</b></div>`;if(g&&gUnits[g].length>1)rows+=freeRow(gUnits[g],"Free",g,1)}
       if(g&&fold.has(g))continue;
       const k=tKey(a);if(k&&k!==lastT){lastT=k;if(tUnits[k].length>1)rows+=freeRow(tUnits[k],ROOMT[unitOf(a).rtype]?ROOMT[unitOf(a).rtype][0]:unitOf(a).rtype,k,2)}
@@ -4460,6 +4483,48 @@ const HAM_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const CHEV_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const BELL_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 function meIni(){return initialsOf((ME&&ME.user&&(ME.user.name||ME.user.email))||"?")}
+
+/* ===== RealtyCalendar toolbar, search, status filter and popovers (light look on a computer) ===== */
+let calQ="",calQT=null;
+const rcDesk=()=>LIGHT()&&innerWidth>=860;
+function rcSt(){try{const v=JSON.parse(localStorage.getItem("kv_rcst")||"null");return Array.isArray(v)?v:null}catch(e){return null}}
+function rcVisMonth(){const el=$("c-body");if(!el||!calW)return null;const i=Math.max(0,Math.round(el.scrollLeft/calW)),d=new Date(calS0+i*DAY);return {y:d.getUTCFullYear(),m:d.getUTCMonth()}}
+function rcMonDraw(){const box=$("c-rcmon");if(!box)return;const v=rcVisMonth();if(!v)return;const mk=(y,m)=>{const d=new Date(Date.UTC(y,m,1));return {y:d.getUTCFullYear(),m:d.getUTCMonth()}};
+  const a=mk(v.y,v.m-1),b=v,c=mk(v.y,v.m+1),lab=(x,full)=>MONTHS[x.m]+(full?", "+x.y:"");
+  const key=v.y+"-"+v.m;if(box.dataset.k===key)return;box.dataset.k=key;
+  box.innerHTML=`<button type="button" data-rcgo="today">Today</button><button type="button" data-rcgo="${a.y}-${a.m}">${esc(lab(a,a.y!==b.y))}</button><button type="button" class="on" data-rcgo="${b.y}-${b.m}">${esc(lab(b,true))}</button><button type="button" data-rcgo="${c.y}-${c.m}">${esc(lab(c,true))}</button><label class="crc-cal" title="Go to date">${CAL_I}<input type="date" id="c-rcjump" aria-label="Go to date"></label>`}
+function rcGoT(t){const el=$("c-body");if(!el)return;el.scrollLeft=Math.max(0,Math.round((t-calS0)/DAY)*calW)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcgo]");if(!t)return;const v=t.dataset.rcgo;
+  if(v==="today"){rcGoT(toT(todayStr()));return}const [y,m]=v.split("-").map(Number);rcGoT(Date.UTC(y,m,1))});
+document.addEventListener("change",e=>{if(e.target.id==="c-rcjump"&&e.target.value)rcGoT(toT(e.target.value))});
+document.addEventListener("input",e=>{if(e.target.id!=="c-q")return;calQ=e.target.value;clearTimeout(calQT);calQT=setTimeout(()=>{const pos=e.target.selectionStart;renderCal();const q=$("c-q");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},250)});
+function rcPop(html,anchor,wide){let p=$("rcpop");if(!p){p=document.createElement("div");p.id="rcpop";p.setAttribute("role","dialog");document.body.appendChild(p)}
+  p.className=wide?"wide":"";p.innerHTML=html;p.hidden=false;const r=anchor.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight;
+  let x=Math.min(innerWidth-pw-8,Math.max(8,r.left+Math.min(r.width,240)/2-pw/2)),y=r.top-ph-8;let up=true;if(y<8){y=r.bottom+8;up=false}
+  p.style.left=x+"px";p.style.top=y+"px";p.dataset.up=up?"1":"0"}
+function rcPopX(){const p=$("rcpop");if(p)p.hidden=true}
+document.addEventListener("pointerdown",e=>{const p=$("rcpop");if(p&&!p.hidden&&!p.contains(e.target)&&!e.target.closest(".bar,.sh-name,#c-rcview"))rcPopX()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")rcPopX()});
+document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="c-body")rcPopX()},true);
+const dLong=d=>{const x=new Date(d+"T00:00:00Z");return x.getUTCDate()+" "+MONTHS_G[x.getUTCMonth()]+" "+x.getUTCFullYear()+" "};
+function rcBookPop(id,el){const b=bookings.find(x=>x.id===id);if(!b)return;const tg=tagOf(b);
+  const kind=tg==="req"?"Request":tg==="cancel"?"Cancel":tg==="closed"?"Closed":"Booking";
+  const sum=b.price?fmt0(+b.price)+" "+(CUR_L[b.price_cur||"EUR"]||""):shortAmt(b);
+  const ps=payActive(b)?payState(b):null,debt=ps&&ps.state!=="paid"?(ps.left||(+b.price||0)):0;
+  rcPop(`<div class="rcp-h"><small>${kind}</small><b>${esc(dLong(b.date))} - ${esc(dLong(endOf(b)))}</b><small>Nights: ${b.nights}</small>${sum?`<b>${esc(sum)}</b>`:""}${debt?`<span class="rcp-debt">Debt ${esc(fmt0(debt))} ${esc(CUR_L[ps.cur]||"")}</span>`:""}</div>
+    <div class="rcp-b"><div>${esc(b.guest||"")}${b.phone?" · "+esc(b.phone):""}</div>${b.note?`<div class="rcp-n">${esc(b.note)}</div>`:""}
+    <div class="rcp-a">${RO?"":`<button type="button" class="rcbtn" data-rcedit="${esc(b.id)}">Edit</button>`}<button type="button" class="rcbtn" data-rcview="${esc(b.id)}">More details</button></div></div>`,el)}
+function rcAptPop(a,el){const u=unitOf(a),pc=CUR_L[u.pcur||"EUR"]||"";
+  rcPop(`<div class="rcp-b rcp-apt"><div><b>Address:</b> ${esc([u.group,a].filter(Boolean).join(", "))}</div>${u.bedrooms?`<div><b>Rooms:</b> ${esc(u.bedrooms)}</div>`:""}${capOf(u)?`<div><b>Guests:</b> ${capOf(u)}</div>`:""}${u.price?`<div><b>Prices:</b></div><div>Base price: ${esc(fmt0(+u.price))} ${esc(pc)}</div>`:""}${u.minn?`<div>Min. stay: ${esc(u.minn)} nights</div>`:""}${unitLine(a)?`<div class="rcp-n">${esc(unitLine(a))}</div>`:""}
+    <div class="rcp-a"><button type="button" class="rclink" data-rcapt="${esc(a)}">Edit</button></div></div>`,el)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcedit],[data-rcview],[data-rcapt]");if(!t)return;rcPopX();
+  if(t.dataset.rcedit)editB(t.dataset.rcedit);else if(t.dataset.rcview)bookView(t.dataset.rcview);else aptPage(t.dataset.rcapt)});
+const RC_ST=[["book","Booking","#fe7f7f"],["cancel","Cancel","#cfcfcf"],["req","Request","#99e599"],["closed","Closed","#7f7f7f"]];
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#c-rcview")))return;const cur=rcSt()||(calSt()==="all"?RC_ST.map(x=>x[0]):calSt()==="book"?["book","closed"]:[calSt()]);
+  rcPop(`<div class="rcp-b rcv">${RC_ST.map(([k,l,c])=>`<label class="rcv-c" style="--c:${c}"><input type="checkbox" data-rcst="${k}" ${cur.includes(k)?"checked":""}><span>${l}</span></label>`).join("")}
+    <div class="rcv-sep"></div><button type="button" class="rclink" id="c-menu2">Cell size and more…</button></div>`,e.target.closest("#c-rcview"))});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.rcst==null)return;const v=[...document.querySelectorAll("[data-rcst]")].filter(x=>x.checked).map(x=>x.dataset.rcst);try{localStorage.setItem("kv_rcst",JSON.stringify(v))}catch(x){}renderCal()});
+document.addEventListener("click",e=>{if(e.target.id==="c-menu2"){rcPopX();openCalMenu()}});
 function calBar(on){const el=$("c-bar");if(!el)return;el.hidden=!on;if(!on)return;
   const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length;
   el.innerHTML=`<div class="ctop">
@@ -4468,7 +4533,7 @@ function calBar(on){const el=$("c-bar");if(!el)return;el.hidden=!on;if(!on)retur
     <button type="button" class="ctop-ico" id="c-search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button type="button" class="ctop-ico" id="c-bell" aria-label="Notifications">${BELL_I}<span class="badge" id="c-bell-badge" ${bn?"":"hidden"}>${bn>9?"9+":bn||""}</span></button>
     <button type="button" class="ctop-ava" id="c-acct" aria-label="Account" title="${esc((ME&&ME.user&&ME.user.name)||"")}">${esc(meIni())}</button>
-  </div>`}
+  </div>${rcDesk()?`<div class="crc"><b class="crc-t">Bookings and requests</b><div class="crc-seg" id="c-rcmon"></div><div class="crc-r"><button type="button" class="crc-btn" id="c-rcview" aria-haspopup="dialog">⚙ Calendar view ▾</button></div></div>`:""}`}
 function openCalMenu(){
   const sz=calSz(), hid=calHidden(), nh=cfg.apts.filter(a=>hid.has(a)).length, st=calSt();
   const szRow=(k,l,sub)=>`<button type="button" data-calsz="${k}" aria-pressed="${sz===k}"><span class="qi"><i class="${k}"></i></span><span><b>${l}</b><small>${sub}</small></span></button>`;
@@ -6217,11 +6282,13 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".acts a,.az-card a")) return;
   if(e.target.closest("[data-calpic]")){e.preventDefault();e.stopPropagation();toggleCalPic();return}
   const ap=e.target.closest("[data-aptpage]");
+  if(ap&&rcDesk()&&ap.classList.contains("sh-name")){rcAptPop(ap.dataset.aptpage,ap);return}
   if(ap){
     // names mode: tap left edge where the photo was → restore circles (Hostfully)
     if(ap.classList.contains("sh-name")&&!calPicOn()){
       const x=e.clientX-ap.getBoundingClientRect().left;if(x<12){toggleCalPic();return}
     }
+    if(rcDesk()&&ap.classList.contains("sh-name")){rcAptPop(ap.dataset.aptpage,ap);return}
     aptPage(ap.dataset.aptpage);return
   }
   if(e.target.closest&&e.target.closest("#c-today")){const el=$("c-body");el.scrollTo({left:calB*calW,behavior:"smooth"});return}
@@ -6421,7 +6488,7 @@ document.addEventListener("click",e=>{
   if(ds.vm){mon.m+=+ds.vm;if(mon.m<0){mon.m=11;mon.y--}if(mon.m>11){mon.m=0;mon.y++}renderView();vBadge();return}
   if(t.id==="open-bell"){bellSheet(notifs,"bellseen","bell-badge");return}
   if(t.id==="open-verify"){vFilter="todo";verifyPage();return}
-  if(ds.edit){if(window._calDnDSkip){window._calDnDSkip=false;return}if(t.classList.contains("bar"))bookView(ds.edit);else editB(ds.edit);return}
+  if(ds.edit){if(window._calDnDSkip){window._calDnDSkip=false;return}if(t.classList.contains("bar")){if(rcDesk()){rcBookPop(ds.edit,t);return}bookView(ds.edit)}else editB(ds.edit);return}
   if(ds.bedit){closeSheet();editB(ds.bedit);return}
   if(ds.pricecur){form.price_cur=ds.pricecur;renderSegsB();infoB();return}
   if(ds.tagopen){fTagOpen=!fTagOpen;renderChipsB();return}
