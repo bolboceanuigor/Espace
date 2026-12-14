@@ -2405,7 +2405,7 @@ html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior
   /* whole row zebra like the RC app; faint vertical lines */
   html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-name{background-color:#eef0f3!important}
   html.rc:root[data-skin] .sh.sq .sh-row.z1 .sh-tl{background-color:#fff!important}
-  html.rc:root[data-skin] .sh.sq .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#e2e4e8 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
+  html.rc:root[data-skin] .sh.sq .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z1 .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#e2e4e8 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
   html.rc:root[data-skin] .sh.sq .sh-row{border-bottom:1px solid #e2e4e8!important}
   html.rc:root[data-skin] .sh.sq.names .sh-name span{font-size:13px!important;font-weight:700!important;color:#1aa3e8!important;letter-spacing:-.1px}
   html.rc:root[data-skin] .sh .fp{font-size:11.5px!important;font-weight:500!important;color:#222!important;padding-top:3px!important}
@@ -2418,6 +2418,13 @@ html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior
   html.rc:root[data-skin] .sh.sq .bar .amt{font-size:11px!important}
   html.rc .rc-mrow{font-size:15px!important}
   html.rc #c-body{-webkit-overflow-scrolling:touch}
+}
+@media (max-width:599px){
+  /* the page itself must never scroll sideways: only the grid does (names stay put) */
+  html.rc,html.rc body{overflow-x:hidden!important;max-width:100vw;overscroll-behavior:none}
+  html.rc #app,html.rc #app main,html.rc #app .wrap,html.rc #v-cal{max-width:100vw!important;overflow-x:hidden!important}
+  html.rc #c-body{width:100vw!important;max-width:100vw!important;overflow-x:auto!important;overflow-y:auto!important;touch-action:pan-x pan-y;overscroll-behavior:contain!important}
+  html.rc #rcpop{display:none!important}
 }
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
@@ -4617,7 +4624,7 @@ const RC_COL={req:"#99e599",airbnb:"#fe7f7f",booking:"#80a6ef",closed:"#7f7f7f",
 function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
-window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view==="cal")renderCal()},200)});
+let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
 function tinyAmt(b,k=1){const r=v=>String(Math.round(v*k));const parts=[b.mdl?r(b.mdl):"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+b.oth_cur[0]:""].filter(Boolean);return parts.join("+")}
 function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" лей":"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+" "+b.oth_cur:"",+b.util?"ком. "+r(+b.util)+(b.util_cur==="EUR"?"€":b.util_cur==="USD"?"$":" лей"):""].filter(Boolean);return parts.join(" + ")}
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
@@ -6948,7 +6955,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.ohist){auditPage("unit:"+OBJ.a,OBJ.a);return}
   if(t.dataset.oarch){const del=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);setSec="apts";show("settings");renderView();setTimeout(()=>{const d=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);if(d)d.scrollIntoView({block:"center"});toast("Нажмите корзину у объекта, чтобы отправить его в архив")},120)}},true);
 /* RealtyCalendar hover cross: column tint through all rows + blue cell under the cursor */
-document.addEventListener("mousemove",e=>{if(!LIGHT())return;const body=$("c-body");if(!body||!body.contains(e.target)){const c=$("rc-colh");if(c)c.hidden=true;return}
+document.addEventListener("mousemove",e=>{if(!LIGHT()||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;const body=$("c-body");if(!body||!body.contains(e.target)){const c=$("rc-colh");if(c)c.hidden=true;return}
   const sh=body.querySelector(".sh.sq"),tl=e.target.closest&&e.target.closest(".sh-tl");let col=$("rc-colh"),cell=$("rc-cellh");
   if(!sh||!tl||e.target.closest(".sh-name")){if(col)col.hidden=true;if(cell)cell.hidden=true;return}
   if(!col||col.parentNode!==sh){col=document.createElement("i");col.id="rc-colh";sh.appendChild(col);cell=document.createElement("i");cell.id="rc-cellh";sh.appendChild(cell)}
