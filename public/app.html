@@ -2398,6 +2398,7 @@ html.rc .subbar:first-child,html.rc #app>.subbar:first-of-type{padding:6px 10px!
 .rcm-msg{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}.rcm-btn{background:#1aa3e8;color:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;font-size:15px}
 .rcm-del{display:block;margin:14px auto;border:0;background:none;color:#e0262e;font:inherit;font-size:16px}
 #rcf.rcm .rcf-pay{display:flex;gap:6px;padding:6px 0;flex-wrap:wrap}#rcf.rcm .rcf-pay input,#rcf.rcm .rcf-pay select{border:1px solid #ddd;border-radius:6px;padding:6px;font-size:15px;width:96px}
+html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior:contain!important;scroll-behavior:auto!important}html.rc .sh.sq .sh-days .sh-day{scroll-snap-align:none!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4602,7 +4603,7 @@ function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" ле
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
 const MON_C=["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
 // a stay that began before the visible days: its name slides along so it is never hidden under the unit names
-function calStick(){const el=$("c-body");if(!el)return;const nm=el.querySelector(".sh-row:not(.sh-sum) .sh-name");const edge=nm?nm.getBoundingClientRect().right:el.getBoundingClientRect().left;
+function calStick(){if(LIGHT()){document.querySelectorAll("#c-body .bar.stk").forEach(b=>{b.classList.remove("stk");b.style.removeProperty("--stk")});return}const el=$("c-body");if(!el)return;const nm=el.querySelector(".sh-row:not(.sh-sum) .sh-name");const edge=nm?nm.getBoundingClientRect().right:el.getBoundingClientRect().left;
   el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(edge-b.getBoundingClientRect().left,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
 // one direction at a time: a vertical swipe never drags the days sideways (and the other way round)
 let calAx=null;
