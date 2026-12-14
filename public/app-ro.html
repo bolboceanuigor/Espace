@@ -2270,6 +2270,28 @@ html.rc .rc-pages{display:flex;gap:0;margin:10px 0}html.rc .rc-pages button{bord
   html.rc #app{padding-left:0!important}.cm-wrap{grid-template-columns:1fr}
 }
 html.rc .rc-mrow{display:flex;height:16px;font-size:10px;color:#666}html.rc .rc-mrow>div{flex:none;border-left:1px solid #ddd;box-sizing:border-box}html.rc .rc-mrow span{position:sticky;left:calc(var(--L) + 4px);padding-left:4px;white-space:nowrap;line-height:16px}
+
+/* RC booking modal */
+#rcf[hidden]{display:none}.rcf-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95}
+.rcf-w{position:fixed;z-index:96;left:50%;top:28px;transform:translateX(-50%);width:min(1120px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:#fff;border-radius:6px;display:flex;flex-direction:column;font-family:Ubuntu,Roboto,"Segoe UI",Arial,sans-serif;color:#212529;font-size:14px}
+.rcf-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #dee2e6}.rcf-h b{font-size:20px;font-weight:500}.rcf-x{border:0;background:none;font-size:28px;line-height:1;color:#555;cursor:pointer}
+.rcf-body{padding:14px 18px;overflow:auto}.rcf-f{display:flex;gap:8px;padding:12px 18px 16px 196px;border-top:1px solid #f0f0f0}
+.rcf-save{background:#1a73e8;color:#fff;border:0;border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer}.rcf-cancel{background:#fff;color:#555;border:1px solid #888;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}.rcf-del{margin-left:auto;background:#fff;color:#dc3545;border:1px solid #dc3545;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}
+.rcf-r{display:flex;align-items:center;gap:8px;margin:0 0 10px}.rcf-r>label{width:160px;flex:none;font-size:14px}.rcf-r label i,.rcf-r2 label i{color:#dc3545;font-style:normal}.rcf-top{align-items:flex-start}
+.rcf-obj{margin-bottom:14px}.rcf-obj select{flex:1}
+.rcf-r input,.rcf-r select,.rcf-r textarea,.rcf-r2 input,.rcf-r2 select,.rcf-pay input,.rcf-pay select{font:inherit;font-size:14px;border:1px solid #ced4da;border-radius:4px;padding:6px 8px;min-height:0;height:auto;background:#fff;box-sizing:border-box;width:auto}
+.rcf-r input[type=date]{width:150px}.rcf-r input[type=text],.rcf-r input[type=tel],.rcf-r input[type=email]{width:200px}.rcf-r select#rcf-st,.rcf-r select#rcf-src{width:200px}.rcf-r textarea{flex:1;resize:vertical}
+.rcf-t{width:62px!important}.rcf-tot{color:#555;margin-left:6px}
+.rcf-g{display:grid;grid-template-columns:1fr 440px;gap:22px;align-items:start}
+.rcf-box{background:#f4f5f7;border-radius:4px;margin-bottom:14px}.rcf-r2{display:grid;grid-template-columns:1fr 140px 28px;align-items:center;gap:8px;padding:6px 14px}.rcf-r2:first-child{padding-top:12px}.rcf-r2:last-child{padding-bottom:12px}.rcf-r2 input{width:100%;text-align:right}.rcf-cur{padding:4px!important}
+.rcf-bh{padding:10px 14px;font-weight:500;border-bottom:1px solid #e3e5e8}.rcf-bl{display:flex;gap:10px;justify-content:center;padding:10px 14px}.rcf-bl a{color:#1a73e8;text-decoration:none}.rcf-bl span{color:#ccc}
+.rcf-pay{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #e3e5e8}.rcf-pay input{width:110px}
+.rcf-cols{display:flex;flex-wrap:wrap;gap:5px}.rcf-cols button{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:10px;color:#666;cursor:pointer}.rcf-cols button[aria-pressed="true"]{outline:2px solid #1a73e8;outline-offset:1px}
+.rcf-add{border:1px dashed #bbb;background:#f4f5f7;color:#1a73e8;border-radius:4px;padding:6px 40px;font:inherit;cursor:pointer}
+.rcf-tabs{margin-bottom:16px}.rcf-tabs button[disabled]{color:#aaa;cursor:default}.rcf-hist,.rcf-msg{min-height:200px}.rcf-msg .rcbtn{text-decoration:none;display:inline-block;margin:4px 4px 0 0}
+body.rcf-on{overflow:hidden}
+@media (max-width:860px){.rcf-g{grid-template-columns:1fr}.rcf-r{flex-wrap:wrap}.rcf-r>label{width:100%}.rcf-f{padding-left:18px}.rcf-w{top:0;max-height:100vh;border-radius:0;width:100vw}}
+#rcf input,#rcf select,#rcf textarea{border-radius:4px!important;background-color:#fff!important;box-shadow:none!important;border:1px solid #ced4da!important;min-height:34px!important;height:34px!important;padding:4px 8px!important;font-size:14px!important;color:#212529!important}#rcf textarea{height:auto!important;min-height:90px!important}#rcf .rcf-cur{width:58px!important;padding:4px!important}#rcf .rcf-cols button[aria-pressed="true"]:not([style]){background:#fff!important;color:#1a73e8!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2967,8 +2989,8 @@ function takenAsk(again){reload().then(()=>{if(view==="cal")renderCal()}).catch(
 let bpop=false;
 function openBForm(focus){closeSheet();setMode("b");if(view==="cal"){bpop=true;document.body.classList.add("bpop");$("v-add").hidden=false;fillB();$("v-add").scrollTop=0}else{show("add");fillB();window.scrollTo({top:0})}if(focus)setTimeout(()=>{const f=$("f-guest");if(f)f.focus({preventScroll:true})},60)}
 function closeBPop(){if(!bpop)return;bpop=false;document.body.classList.remove("bpop");$("v-add").hidden=view!=="add";if(view==="cal")renderCal()}
-function editB(id){const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};fPriceTouched=true;openBForm(false);loadBkFiles(id)}
-function newB(apt,date){form=blankB({apt,date});fPriceTouched=false;openBForm(false)}
+function editB(id,legacy){if(LIGHT()&&!legacy){rcfOpen(id);return}const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};fPriceTouched=true;openBForm(false);loadBkFiles(id)}
+function newB(apt,date){if(LIGHT()){rcfOpen(null,apt,date);return}form=blankB({apt,date});fPriceTouched=false;openBForm(false)}
 
 /* expense form */
 let eform=blankE();
@@ -6549,6 +6571,92 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.cmtab){CM.tab=t.dataset.cmtab;CM.page=0;renderCM();return}if(t.dataset.cmpg){CM.page=+t.dataset.cmpg;renderCM();return}
   if(t.dataset.cmadd){CM.st=null;aptPage(t.dataset.cmadd)}});
 document.addEventListener("input",e=>{if(e.target.id!=="cm-q")return;CM.q=e.target.value;CM.page=0;clearTimeout(calQT);calQT=setTimeout(()=>{renderCM();const q=$("cm-q");if(q){q.focus();const n=q.value.length;q.setSelectionRange(n,n)}},250)});
+
+/* ===== RealtyCalendar booking modal ===== */
+let RF=null;
+function rcfOpen(id,apt,date){const b=id?bookings.find(x=>x.id===id):null;if(id&&!b)return;
+  const base=b?{...b,x:{...(b.x||{})}}:{...blankB({apt:apt||cfg.apts[0]||"",date:date||todayStr()}),tag:"",price_cur:(unitOf(apt||cfg.apts[0]||"").pcur||"EUR")};
+  if(!b){const q=base.apt?uQuote(base.apt,base.date,1,0,0):null;if(q&&q.base>0)base.price=String(Math.round(q.total))}
+  RF={b:base,tab:"i",pay:null,dep:false};rcfDraw()}
+function rcfSt(t){return t==="req"?"req":t==="closed"?"closed":t==="cancel"?"cancel":"book"}
+function rcfDraw(){if(!RF)return;let m=$("rcf");if(!m){m=document.createElement("div");m.id="rcf";document.body.appendChild(m)}
+  const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur;
+  const srcs=[...new Set([...(cfg.sources||[]),...(b.source?[b.source]:[])])],st=rcfSt(b.tag);
+  const hh=Array.from({length:24},(_,i)=>String(i).padStart(2,"0")),mm=["00","15","30","45"];
+  const tsel=(id,v)=>{const [h,mi]=(v||"").split(":");return `<select id="${id}-h" class="rcf-t"><option value="">--</option>${hh.map(x2=>`<option ${x2===h?"selected":""}>${x2}</option>`).join("")}</select><span>:</span><select id="${id}-m" class="rcf-t"><option value="">--</option>${mm.map(x2=>`<option ${x2===mi?"selected":""}>${x2}</option>`).join("")}</select>`};
+  const paid=amounts(b)||"0";
+  const info=`<div class="rcf-g"><div class="rcf-l">
+    <div class="rcf-r"><label>Stare <i>*</i></label><select id="rcf-st">${[["book","Rezervare"],["req","Cerere"],["closed","Închis"],["cancel","Anulare"]].map(([k,l])=>`<option value="${k}" ${st===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="rcf-r"><label>Sursa</label><select id="rcf-src"><option value="">Alege</option>${srcs.map(x2=>`<option ${x2===b.source?"selected":""}>${esc(x2)}</option>`).join("")}</select></div>
+    <div class="rcf-r"><label>Sosire <i>*</i></label><input type="date" id="rcf-in" value="${esc(b.date)}">${tsel("rcf-tin",x.tin)}</div>
+    <div class="rcf-r"><label>Plecare <i>*</i></label><input type="date" id="rcf-out" value="${esc(out)}">${tsel("rcf-tout",x.tout)}<span class="rcf-tot">Total: ${n} ${plural(n,"noapte","nopți","nopți")}</span></div>
+    <div class="rcf-r"><label>Culoare și iconiță</label><div class="rcf-cols">${RC_SW.map(c=>`<button type="button" data-rcfcol="${c}" aria-pressed="${(x.col||"")===c}" style="${c?"background:"+c:""}" title="${c?c:"Auto — după sursă"}">${c?"":"A"}</button>`).join("")}</div></div>
+    <div class="rcf-r rcf-top"><label>Notă la rezervare</label><textarea id="rcf-note" rows="4">${esc(b.note||"")}</textarea></div>
+    <div class="rcf-r"><label>Telefon</label><input type="tel" id="rcf-phone" value="${esc(b.phone||"")}"></div>
+    <div class="rcf-r"><label>Nume</label><input type="text" id="rcf-guest" value="${esc(b.guest||"")}"></div>
+    <div class="rcf-r"><label>Email</label><input type="email" id="rcf-email" value="${esc(b.email||"")}"></div>
+    <div class="rcf-r"><label>Telefon supl.</label><input type="tel" id="rcf-phone2" value="${esc(x.phone2||"")}"></div>
+    <div class="rcf-r"><label>Oaspeți</label><input type="number" min="0" id="rcf-pax" value="${esc(b.pax||"")}" style="width:80px"></div>
+    ${b.id?`<div class="rcf-r"><label>Fișiere</label><button type="button" class="rcf-add" data-rcffiles="1">+ Adaugă</button></div>`:""}
+  </div><div class="rcf-rt">
+    <div class="rcf-box"><div class="rcf-r2"><label>Preț pe noapte</label><input type="number" min="0" id="rcf-pn" value="${n&&+b.price?Math.round(+b.price/n*100)/100:""}"><select id="rcf-cur" class="rcf-cur">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===cur?"selected":""}>${{MDL:"L",EUR:"€",USD:"$"}[c]}</option>`).join("")}</select></div>
+      <div class="rcf-r2"><label>Suma pentru ${n} ${plural(n,"noapte","nopți","nopți")} <i>*</i></label><input type="number" min="0" id="rcf-price" value="${esc(b.price||"")}"><span>${CL}</span></div>
+      <div class="rcf-r2"><label>Comisionul platformei</label><input type="number" min="0" id="rcf-com" value="${esc(x.com||"")}" ${b.source?"":"disabled"}><span>${CL}</span></div></div>
+    <div class="rcf-box"><div class="rcf-bh">Achitat${eurOf(b)?`: <b>${esc(paid)}</b>`:""}</div>
+      ${RF.pay?`<div class="rcf-pay"><input type="number" min="0" id="rcf-pa" placeholder="Suma"><select id="rcf-pc"><option value="mdl">L</option><option value="eur">€</option><option value="usd">$</option></select><select id="rcf-pm">${(cfg.pays||[]).map(p2=>`<option ${p2===b.pay?"selected":""}>${esc(p2)}</option>`).join("")}</select><button type="button" class="rcbtn" data-rcfpayok="${RF.pay}">${RF.pay==="add"?"Adaugă":"Readu"}</button></div>`:""}
+      <div class="rcf-bl"><a href="#" data-rcfpay="add">Adaugă plată</a><span>|</span><a href="#" data-rcfpay="ret">Returnează plată</a></div></div>
+    <div class="rcf-box"><div class="rcf-bh">Garanție${+x.dep?`: <b>${esc(fmt0(+x.dep))} ${esc(CUR_L[x.dep_cur||"MDL"]||"")}</b> · ${x.dep_st==="held"?"primită":x.dep_st==="back"?"returnată":x.dep_st==="kept"?"reținut "+esc(fmt0(+x.dep_kept||0)):"neîncasat"}`:""}</div>
+      ${RF.dep?`<div class="rcf-pay"><input type="number" min="0" id="rcf-da" placeholder="Suma" value="${esc(x.dep||"")}"><select id="rcf-dc">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===(x.dep_cur||"MDL")?"selected":""}>${CUR_L[c]}</option>`).join("")}</select><button type="button" class="rcbtn" data-rcfdepok="1">Primită</button></div>`:""}
+      ${RF.kept?`<div class="rcf-pay"><input type="number" min="0" id="rcf-dk" placeholder="Cât reținem"><input type="text" id="rcf-dn" placeholder="Pentru ce"><button type="button" class="rcbtn" data-rcfkeptok="1">Amendează</button></div>`:""}
+      <div class="rcf-bl"><a href="#" data-rcfdep="1">Adaugă depozit</a><span>|</span><a href="#" data-rcfdepback="1">Returnează depozit</a><span>/</span><a href="#" data-rcfkept="1">Amendează</a></div></div>
+    <div class="rcf-box"><div class="rcf-bh">Contract online</div><div class="rcf-bl"><a href="#" data-rcfcontract="1">${b.id?"Deschide contractul":"Conectează contracte online"}</a></div></div>
+  </div></div>`;
+  m.innerHTML=`<div class="rcf-bg" data-rcfx="1"></div><div class="rcf-w" role="dialog" aria-modal="true" aria-label="${b.id?"Editare":"Rezervare nouă"}"><div class="rcf-h"><b>${b.id?"Editare":"Eveniment nou"}</b><button type="button" class="rcf-x" data-rcfx="1" aria-label="Închide">×</button></div>
+    <div class="rcf-body"><div class="rcf-r rcf-obj"><label>Obiect de cazare <i>*</i></label><select id="rcf-apt">${cfg.apts.map(a=>`<option ${a===b.apt?"selected":""}>${esc(a)}</option>`).join("")}</select></div>
+    <div class="gb-tabs rcf-tabs">${[["i","Informație"],["m","Mesaje"],["h","Istoricul rezervării"]].map(([k,l])=>`<button type="button" data-rcftab="${k}" aria-selected="${RF.tab===k}" ${!b.id&&k!=="i"?"disabled":""}>${l}</button>`).join("")}</div>
+    ${RF.tab==="i"?info:RF.tab==="h"?`<div id="bv-hist" class="rcf-hist"><div class="empty">Încarc…</div></div>`:`<div class="rcf-msg"><p>Trimite oaspetelui un mesaj:</p>${b.phone?`<a class="rcbtn" href="https://wa.me/${esc(String(b.phone).replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a> <a class="rcbtn" href="viber://chat?number=${esc(String(b.phone).replace(/\D/g,""))}">Viber</a> <a class="rcbtn" href="sms:${esc(b.phone)}">SMS</a>`:`<span class="mut">Telefonul nu e indicat</span>`}${b.email?` <a class="rcbtn" href="mailto:${esc(b.email)}">Email</a>`:""}<p style="margin-top:14px"><a href="#" data-rcfmore="1">Șabloane și mesaje automate…</a></p></div>`}
+    <div class="msgs" id="rcf-msgs"></div></div>
+    <div class="rcf-f">${RO?"":`<button type="button" class="rcf-save" id="rcf-save">${b.id?"Salvează modificările":"Creează"}</button>`}<button type="button" class="rcf-cancel" data-rcfx="1">Anulează</button>${b.id&&!RO?`<button type="button" class="rcf-del" id="rcf-del">Șterge</button>`:""}</div></div>`;
+  m.hidden=false;document.body.classList.add("rcf-on");
+  if(RF.tab==="h"&&b.id){AUD={kind:"booking",q:"",ref:b.id,rows:[],more:false};bvHistLoad(false)}}
+function rcfRead(){if(!RF||RF.tab!=="i")return;const g=id=>{const e=$(id);return e?e.value:null},b=RF.b,x={...(b.x||{})};
+  b.apt=g("rcf-apt")||b.apt;const st=g("rcf-st");b.tag=st==="book"?(["req","closed","cancel"].includes(b.tag)?"":b.tag):st;
+  b.source=g("rcf-src")||"";const din=g("rcf-in"),dout=g("rcf-out");if(din)b.date=din;if(din&&dout){const nn=Math.round((toT(dout)-toT(din))/DAY);b.nights=Math.max(0,nn)}
+  const t=k=>{const h=g(k+"-h"),mi=g(k+"-m");return h?h+":"+(mi||"00"):""};x.tin=t("rcf-tin");x.tout=t("rcf-tout");
+  b.note=g("rcf-note")||"";b.phone=g("rcf-phone")||"";b.guest=g("rcf-guest")||"";b.email=g("rcf-email")||"";x.phone2=g("rcf-phone2")||"";b.pax=g("rcf-pax")||"";
+  b.price_cur=g("rcf-cur")||b.price_cur;b.price=g("rcf-price")||"";x.com=+g("rcf-com")||0;b.x=x}
+async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push("Alegeți obiectul");if(!/^\d{4}-\d\d-\d\d$/.test(b.date))errs.push("Indicați data sosirii");if(!(b.nights>0)&&b.tag!=="req")errs.push("Plecarea trebuie să fie după sosire");
+  if(errs.length){$("rcf-msgs").innerHTML=errs.map(t=>`<div class="msg bad">${esc(t)}</div>`).join("");return}
+  const o={tag:b.tag||"",price:+b.price||0,price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",util:+b.util||0,util_cur:b.util_cur||"MDL",oth:+b.oth||0,oth_cur:b.oth_cur||"",id:b.id||null,apt:b.apt,date:b.date,nights:+b.nights||0,guest:String(b.guest||"").trim(),phone:String(b.phone||"").trim(),email:String(b.email||"").trim().toLowerCase(),pax:parseInt(b.pax,10)||0,mdl:+b.mdl||0,eur:+b.eur||0,usd:+b.usd||0,pay:b.pay||"",who:b.who||"",source:b.source||"",note:String(b.note||"").trim(),x:b.x};
+  const btn=$("rcf-save");if(btn)btn.disabled=true;
+  try{await api("kv_save",{b:o,force:force===true});await reload();toast("Salvat: "+(o.guest||"fără nume")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
+  catch(e){if(e.code==="taken")return takenAsk(()=>rcfSave(true));toast(navigator.onLine?"Nu s-a salvat":"Fără internet")}finally{const b2=$("rcf-save");if(b2)b2.disabled=false}}
+function rcfClose(){const m=$("rcf");if(m){m.hidden=true;m.innerHTML=""}document.body.classList.remove("rcf-on");RF=null}
+document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
+  const b=RF.b,ds=t.dataset;
+  if(ds.rcfx){rcfClose();return}
+  if(t.id==="rcf-save"){rcfSave();return}
+  if(t.id==="rcf-del"){askDel("Ștergi rezervarea?",esc(b.guest||"fără nume")+" · "+esc(b.apt)+" · "+dm(b.date),async()=>{try{await api("kv_delete",{p_id:b.id});await reload();rcfClose();toast("Șters");if(view==="cal")renderCal();else renderView()}catch(x){toast("Nu s-a reușit")}},"Șterge");return}
+  rcfRead();
+  if(ds.rcftab){RF.tab=ds.rcftab;rcfDraw();return}
+  if(ds.rcfcol!=null){b.x={...(b.x||{}),col:ds.rcfcol};rcfDraw();return}
+  if(ds.rcfpay){RF.pay=RF.pay===ds.rcfpay?null:ds.rcfpay;rcfDraw();return}
+  if(ds.rcfpayok){const v=+($("rcf-pa").value||0),k=$("rcf-pc").value;if(!(v>0)){toast("Indicați suma");return}b[k]=Math.max(0,(+b[k]||0)+(ds.rcfpayok==="add"?v:-v));b.pay=$("rcf-pm").value||b.pay;if(!b.who)b.who=ls.get("who")||(cfg.people||[])[0]||"";RF.pay=null;rcfDraw();return}
+  if(ds.rcfdep){RF.dep=!RF.dep;RF.kept=false;rcfDraw();return}
+  if(ds.rcfdepok){b.x={...(b.x||{}),dep:+($("rcf-da").value||0),dep_cur:$("rcf-dc").value,dep_st:"held"};RF.dep=false;rcfDraw();return}
+  if(ds.rcfdepback){if(!+(b.x||{}).dep){toast("Nu e depozit");return}b.x={...b.x,dep_st:"back"};rcfDraw();return}
+  if(ds.rcfkept){RF.kept=!RF.kept;RF.dep=false;rcfDraw();return}
+  if(ds.rcfkeptok){b.x={...(b.x||{}),dep_st:"kept",dep_kept:+($("rcf-dk").value||0),dep_note:$("rcf-dn").value||""};RF.kept=false;rcfDraw();return}
+  if(ds.rcfcontract||ds.rcffiles||ds.rcfmore){const id=b.id;rcfClose();if(id){editB(id,true)}else{setSec="contract";show("settings");renderView()}}});
+document.addEventListener("input",e=>{if(!RF||!e.target.id||!e.target.id.startsWith("rcf-"))return;const id=e.target.id;
+  if(id==="rcf-pn"){const n=Math.max(1,Math.round((toT($("rcf-out").value)-toT($("rcf-in").value))/DAY)||1);$("rcf-price").value=Math.round((+e.target.value||0)*n*100)/100}
+  if(id==="rcf-price"){const n=Math.max(1,Math.round((toT($("rcf-out").value)-toT($("rcf-in").value))/DAY)||1);$("rcf-pn").value=Math.round((+e.target.value||0)/n*100)/100}});
+document.addEventListener("change",e=>{if(!RF)return;const id=e.target.id;if(["rcf-in","rcf-out","rcf-apt","rcf-src","rcf-cur"].includes(id)){const was=RF.b.price;rcfRead();const b=RF.b;
+  if(id==="rcf-in"&&b.nights<1){b.nights=1}
+  if(!b.id&&(id!=="rcf-src")&&b.apt&&b.nights>0){const q=uQuote(b.apt,b.date,b.nights,0,0);if(q&&q.base>0)b.price=String(Math.round(q.total))}
+  if(id==="rcf-src"&&!b.id){const pc=comPct(b.source);if(pc&&+b.price)b.x={...b.x,com:Math.round(+b.price*pc)/100}}
+  rcfDraw()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&RF)rcfClose()});
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
