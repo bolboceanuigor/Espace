@@ -2291,7 +2291,7 @@ html.rc .rc-mrow{display:flex;height:16px;font-size:10px;color:#666}html.rc .rc-
 .rcf-tabs{margin-bottom:16px}.rcf-tabs button[disabled]{color:#aaa;cursor:default}.rcf-hist,.rcf-msg{min-height:200px}.rcf-msg .rcbtn{text-decoration:none;display:inline-block;margin:4px 4px 0 0}
 body.rcf-on{overflow:hidden}
 @media (max-width:860px){.rcf-g{grid-template-columns:1fr}.rcf-r{flex-wrap:wrap}.rcf-r>label{width:100%}.rcf-f{padding-left:18px}.rcf-w{top:0;max-height:100vh;border-radius:0;width:100vw}}
-#rcf input,#rcf select,#rcf textarea{border-radius:4px!important;background-color:#fff!important;box-shadow:none!important;border:1px solid #ced4da!important;min-height:34px!important;height:34px!important;padding:4px 8px!important;font-size:14px!important;color:#212529!important}#rcf textarea{height:auto!important;min-height:90px!important}#rcf .rcf-cur{width:58px!important;padding:4px!important}#rcf .rcf-cols button[aria-pressed="true"]:not([style]){background:#fff!important;color:#1a73e8!important}
+#rcf input,#rcf select,#rcf textarea,#rce input:not([type=checkbox]),#rce select,#rce textarea{border-radius:4px!important;background-color:#fff!important;box-shadow:none!important;border:1px solid #ced4da!important;min-height:34px!important;height:34px!important;padding:4px 8px!important;font-size:14px!important;color:#212529!important}#rcf textarea{height:auto!important;min-height:90px!important}#rcf .rcf-cur{width:58px!important;padding:4px!important}#rcf .rcf-cols button[aria-pressed="true"]:not([style]){background:#fff!important;color:#1a73e8!important}
 
 /* RC settings two-pane */
 html.rc #v-settings h2#set-title{display:none}
@@ -2334,6 +2334,7 @@ html.rc #app .rcq input{border:0!important;height:24px!important;min-height:0!im
 .rco .gb-tabs{margin-bottom:14px}.rco .gb-tabs button[data-rcoseason]{color:#1a73e8}
 @media (max-width:860px){.rco-r{grid-template-columns:1fr}.rco-2{grid-template-columns:1fr}.rco-act{padding-left:0}}
 #rcf .rcf-files .card{border:1px dashed #ccc!important;background:#f8f9fa!important;margin:0}#rcf .rcf-files label.l{display:none}#rcf .rcf-files .btn{min-height:30px!important}
+.rce-w{width:min(640px,calc(100vw - 24px))}.rce-list{max-height:220px;overflow:auto;border:1px solid #e3e3e3;border-radius:4px;padding:6px 10px;margin-top:6px}#rce[hidden]{display:none}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -6461,7 +6462,7 @@ function gbMatch(b){const q=GB.q.trim().toLowerCase();if(!q)return true;return [
 function renderGB(){const box=$("gb-body");if(!box)return;if(!GB.from)GB.from=todayStr();
   const tabs=[["ad","Заезды / Выезды"],["g","Гости"],["b","Брони"]];
   let h=`<h2 class="ptitle">Гости и брони</h2><div class="gb-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-gbtab="${k}" aria-selected="${GB.tab===k}">${l}</button>`).join("")}</div>`;
-  if(GB.tab==="g"){h+=`<div class="gb-bar"><p class="small" style="margin:0">Гости собираются сами из броней — по телефону и почте.</p><button type="button" class="btn primary" data-gbct="1">Открыть список гостей</button></div>`;box.innerHTML=h;return}
+  if(GB.tab==="g"){box.innerHTML=h;gbGuests(box);return}
   if(GB.tab==="b"){const q=GB.bq.trim().toLowerCase();let list=bookings.filter(b=>b.nights>0||b.tag==="req");
     if(GB.bst!=="all")list=list.filter(b=>{const tg=tagOf(b);return GB.bst==="req"?tg==="req":GB.bst==="cancel"?tg==="cancel":tg!=="req"&&tg!=="cancel"});
     if(q)list=list.filter(b=>[b.apt,b.guest,b.phone,b.note,b.id,b.source].some(v=>String(v||"").toLowerCase().includes(q)));
@@ -6492,7 +6493,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.gbe){e.preventDefault();if(RO)bookView(t.dataset.gbe);else editB(t.dataset.gbe);return}
   if(t.dataset.gbv&&!e.target.closest("a"))bookView(t.dataset.gbv)});
 document.addEventListener("change",e=>{if(e.target.id==="gb-from"&&e.target.value){GB.from=e.target.value;renderGB()}if(e.target.id==="gb-days"){GB.days=+e.target.value||7;renderGB()}});
-let gbQT=null;document.addEventListener("input",e=>{const id=e.target.id;if(id!=="gb-q"&&id!=="gb-bq")return;if(id==="gb-q")GB.q=e.target.value;else GB.bq=e.target.value;clearTimeout(gbQT);gbQT=setTimeout(()=>{renderGB();const q=$(id);if(q){q.focus();const n=q.value.length;try{q.setSelectionRange(n,n)}catch(x){}}},250)});
+let gbQT=null;document.addEventListener("input",e=>{const id=e.target.id;if(id!=="gb-q"&&id!=="gb-bq")return;if(GB.tab==="g")GBG=GBG;if(id==="gb-q")GB.q=e.target.value;else GB.bq=e.target.value;clearTimeout(gbQT);gbQT=setTimeout(()=>{renderGB();const q=$(id);if(q){q.focus();const n=q.value.length;try{q.setSelectionRange(n,n)}catch(x){}}},250)});
 
 /* ===== Statistics page (RealtyCalendar clone): income, expenses, commission, profit, occupancy, ADR per property ===== */
 const ST={mode:"rep",tab:"s",per:"month",from:"",to:"",by:"day",grp:"*",cur:"EUR"};
@@ -6561,7 +6562,7 @@ function renderST(){const box=$("st-body");if(!box)return;const C=stCalc(),k=stK
   box.innerHTML=h}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-sttab],[data-stcur],[data-stexp],[data-steedit]");if(!t)return;
   if(t.dataset.sttab){const k=t.dataset.sttab;if(k==="own"){show("fin");renderView();return}if(k==="inv"){setSec="invoice";show("settings");renderView();return}ST.tab=k;renderST();return}if(t.dataset.stcur){ST.cur=t.dataset.stcur;renderST();return}
-  if(t.dataset.stexp){show("add");setMode("e");renderView();return}
+  if(t.dataset.stexp){if(LIGHT())rceOpen();else{show("add");setMode("e");renderView()}return}
   if(t.dataset.steedit){const x=expenses.find(z=>z.id===t.dataset.steedit);if(x&&typeof editE==="function")editE(x.id)}});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="st-per"){ST.per=e.target.value;renderST()}else if(id==="st-by"){ST.by=e.target.value;renderST()}else if(id==="st-grp"){ST.grp=e.target.value;renderST()}else if(id==="st-from"){ST.from=e.target.value;renderST()}else if(id==="st-to"){ST.to=e.target.value;renderST()}});
 
@@ -6610,7 +6611,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.id==="rc-bell"){const ob=$("open-bell");if(ob)ob.click();return}
   if(t.id==="rc-trash"){GB.tab="b";GB.bst="cancel";show("gb");renderView();rcSync();return}
   if(t.dataset.rcout){logout();return}
-  if(t.dataset.rcadd){const k=t.dataset.rcadd;if(RO){toast("Только просмотр");return}if(k==="b"){newB(cfg.apts[0]||"",todayStr())}else if(k==="e"){show("add");setMode("e");renderView()}else{setSec="apts";show("settings");renderView()}rcSync();return}
+  if(t.dataset.rcadd){const k=t.dataset.rcadd;if(RO){toast("Только просмотр");return}if(k==="b"){newB(cfg.apts[0]||"",todayStr())}else if(k==="e"){rceOpen()}else{setSec="apts";show("settings");renderView()}rcSync();return}
   const v=t.dataset.rcnav;e.preventDefault();
   if(v==="kb"){window.open("https://espace.md/","_blank","noopener");return}
   if(v==="upd"){if(typeof openNews==="function")openNews();else toast("Все обновления приходят сами");return}
@@ -6823,6 +6824,32 @@ document.addEventListener("mousemove",e=>{if(!LIGHT())return;const body=$("c-bod
   const x=r.left-sr.left+i*calW,head=sh.querySelector(".sh-head"),top=head?head.offsetHeight:0;
   col.hidden=false;col.style.cssText=`left:${x}px;top:${top}px;width:${calW}px;height:${sh.scrollHeight-top}px`;
   const onBar=e.target.closest(".bar");cell.hidden=!!onBar;if(!onBar)cell.style.cssText=`left:${x}px;top:${r.top-sr.top}px;width:${calW}px;height:${r.height-1}px`});
+/* ===== RealtyCalendar expense modal + guests table ===== */
+let RCE=null;
+function rceOpen(){RCE={sel:new Set(),q:""};rceDraw()}
+function rceDraw(){let m=$("rce");if(!m){m=document.createElement("div");m.id="rce";document.body.appendChild(m)}const q=RCE.q.toLowerCase(),list=cfg.apts.filter(a=>!q||a.toLowerCase().includes(q));
+  m.innerHTML=`<div class="rcf-bg" data-rcex="1"></div><div class="rcf-w rce-w" role="dialog" aria-modal="true" aria-label="Добавление расхода"><div class="rcf-h"><b>Добавление расхода</b><button type="button" class="rcf-x" data-rcex="1" aria-label="Закрыть">×</button></div>
+   <div class="rcf-body"><div class="rcf-r"><label>Дата</label><input type="date" id="rce-date" value="${todayStr()}"></div>
+   <div class="rcf-r"><label>Сумма</label><input type="number" min="0" id="rce-sum" style="width:140px"><select id="rce-cur" style="width:70px"><option value="mdl">L</option><option value="eur">€</option><option value="usd">$</option></select></div>
+   <div class="rcf-r"><label>Статья расхода</label><select id="rce-cat" style="width:220px">${(cfg.categories||[]).map(c=>`<option>${esc(c)}</option>`).join("")}</select></div>
+   <div class="rcf-r"><label>Кто платил</label><select id="rce-who" style="width:220px">${(cfg.people||[]).map(p=>`<option ${p===ls.get("who")?"selected":""}>${esc(p)}</option>`).join("")}</select></div>
+   <div class="rcf-r rcf-top"><label>Комментарий</label><textarea id="rce-note" rows="2" style="flex:1"></textarea></div>
+   <div class="rcf-r rcf-top"><label>Объекты</label><div style="flex:1"><input type="search" id="rce-q" placeholder="Поиск по названию" value="${esc(RCE.q)}" style="width:100%;margin-bottom:6px"><label class="rcs-ck"><input type="checkbox" data-rceall="1" ${RCE.sel.size===0?"checked":""}> Общий расход (без объекта)</label><div class="rce-list">${list.map(a=>`<label class="rcs-ck"><input type="checkbox" data-rcea="${esc(a)}" ${RCE.sel.has(a)?"checked":""}> ${esc(a)}</label>`).join("")}</div><p class="small">Если выбрано несколько объектов, сумма делится между ними поровну.</p></div></div>
+   <div class="msgs" id="rce-msgs"></div></div><div class="rcf-f"><button type="button" class="rcf-cancel" data-rcex="1">Отменить</button><button type="button" class="rcf-save" id="rce-save">Добавить расход</button></div></div>`;m.hidden=false}
+document.addEventListener("change",e=>{if(!RCE)return;const t=e.target;if(t.dataset.rcea!=null){t.checked?RCE.sel.add(t.dataset.rcea):RCE.sel.delete(t.dataset.rcea);const al=document.querySelector("[data-rceall]");if(al)al.checked=!RCE.sel.size}else if(t.dataset.rceall!=null&&t.checked){RCE.sel.clear();document.querySelectorAll("[data-rcea]").forEach(x=>x.checked=false)}});
+document.addEventListener("input",e=>{if(!RCE||e.target.id!=="rce-q")return;const keep={d:$("rce-date").value,s:$("rce-sum").value,c:$("rce-cur").value,k:$("rce-cat").value,w:$("rce-who").value,n:$("rce-note").value};RCE.q=e.target.value;rceDraw();$("rce-date").value=keep.d;$("rce-sum").value=keep.s;$("rce-cur").value=keep.c;$("rce-cat").value=keep.k;$("rce-who").value=keep.w;$("rce-note").value=keep.n;const q=$("rce-q");q.focus();q.setSelectionRange(q.value.length,q.value.length)});
+document.addEventListener("click",async e=>{if(!RCE)return;const t=e.target.closest&&e.target.closest("[data-rcex],#rce-save");if(!t)return;if(t.dataset.rcex){$("rce").hidden=true;RCE=null;return}
+  const sum=+($("rce-sum").value||0),cur=$("rce-cur").value,date=$("rce-date").value,cat=$("rce-cat").value,who=$("rce-who").value,note=$("rce-note").value.trim();
+  if(!(sum>0)){$("rce-msgs").innerHTML=`<div class="msg bad">Укажите сумму</div>`;return}if(!cat){$("rce-msgs").innerHTML=`<div class="msg bad">Выберите статью</div>`;return}
+  const apts=RCE.sel.size?[...RCE.sel]:[""],part=Math.round(sum/apts.length*100)/100;t.disabled=true;
+  try{for(const a of apts){const x={id:null,date,apt:a,category:cat,mdl:0,eur:0,usd:0,oth:0,oth_cur:"",who,note,yearly:false};x[cur]=part;await api("kv_save_expense",{e:x})}await reload();if(who)ls.set("who",who);toast("Расход добавлен");$("rce").hidden=true;RCE=null;renderView()}
+  catch(x){t.disabled=false;toast(navigator.onLine?"Не сохранилось":"Нет интернета")}});
+let GBG=null;
+async function gbGuests(box){if(!GBG){box.innerHTML+=`<div class="empty">Загружаю…</div>`;try{const r=await api("kv_contacts",{q:"",sync:true});GBG=r.contacts||[]}catch(e){GBG=[]}if(view!=="gb"||GB.tab!=="g")return;return renderGB()}
+  const q=GB.q.trim().toLowerCase(),rows=GBG.filter(c=>!q||[c.name,c.phone,c.email].some(v=>String(v||"").toLowerCase().includes(q)));
+  box.innerHTML+=`<div class="gb-bar"><input type="search" id="gb-q" value="${esc(GB.q)}" placeholder="Имя, телефон или почта гостя" class="gb-q" style="margin-left:0">${RO?"":`<button type="button" class="rcbtn" data-gbct="1" style="margin-left:auto">Все контакты, объединение, CSV</button>`}</div>
+   <div class="gb-tw"><table class="gb-tb"><thead><tr><th>Гость</th><th>Телефон</th><th>Эл. почта</th><th class="r">Броней</th><th class="r">Оплачено</th><th>Последний заезд</th><th>Отметка</th></tr></thead><tbody>${rows.map(c=>`<tr data-gbcto="${esc(c.id)}"><td>${esc(c.name||"без имени")}</td><td>${esc(c.phone||"")}</td><td>${esc(c.email||"")}</td><td class="r">${c.n||0}</td><td class="r">${fmt0(c.paid||0)} €</td><td>${c.last?esc(fdy(c.last)):""}</td><td>${c.flag?`<span class="${c.flag==="block"?"red":""}">${esc(CT_FLAG[c.flag]||c.flag)}</span>`:""}</td></tr>`).join("")||`<tr><td colspan="7" class="mut">Гостей пока нет</td></tr>`}</tbody></table></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gbcto]");if(!t)return;contactsPage().then(()=>ctOpen(t.dataset.gbcto))});
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();

@@ -327,5 +327,17 @@
  "Районы": "Districts",
  "Город": "City",
  "с": "from",
- "Договор, счёт и ссылка гостю": "Contract, invoice and guest link"
+ "Договор, счёт и ссылка гостю": "Contract, invoice and guest link",
+ "Если выбрано несколько объектов, сумма делится между ними поровну.": "If several properties are chosen, the amount is split equally.",
+ "Имя, телефон или почта гостя": "Guest name, phone or email",
+ "Общий расход (без объекта)": "Shared expense (no property)",
+ "Все контакты, объединение": "All contacts, merge",
+ "Добавление расхода": "Add expense",
+ "Поиск по названию": "Search by name",
+ "Последний заезд": "Last stay",
+ "Гостей пока нет": "No guests yet",
+ "Выберите статью": "Choose a category",
+ "Расход добавлен": "Expense added",
+ "Статья расхода": "Expense category",
+ "Отметка": "Flag"
 }

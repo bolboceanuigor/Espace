@@ -327,5 +327,17 @@
  "Районы": "Sectoare",
  "Город": "Oraș",
  "с": "de la",
- "Договор, счёт и ссылка гостю": "Contract, factură și link pentru oaspete"
+ "Договор, счёт и ссылка гостю": "Contract, factură și link pentru oaspete",
+ "Если выбрано несколько объектов, сумма делится между ними поровну.": "Dacă sunt alese mai multe obiecte, suma se împarte egal.",
+ "Имя, телефон или почта гостя": "Numele, telefonul sau emailul oaspetelui",
+ "Общий расход (без объекта)": "Cheltuială comună (fără obiect)",
+ "Все контакты, объединение": "Toate contactele, unire",
+ "Добавление расхода": "Adăugarea cheltuielii",
+ "Поиск по названию": "Caută după denumire",
+ "Последний заезд": "Ultima sosire",
+ "Гостей пока нет": "Încă nu sunt oaspeți",
+ "Выберите статью": "Alegeți categoria",
+ "Расход добавлен": "Cheltuială adăugată",
+ "Статья расхода": "Categoria cheltuielii",
+ "Отметка": "Marcaj"
 }
