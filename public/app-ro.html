@@ -2335,6 +2335,69 @@ html.rc #app .rcq input{border:0!important;height:24px!important;min-height:0!im
 @media (max-width:860px){.rco-r{grid-template-columns:1fr}.rco-2{grid-template-columns:1fr}.rco-act{padding-left:0}}
 #rcf .rcf-files .card{border:1px dashed #ccc!important;background:#f8f9fa!important;margin:0}#rcf .rcf-files label.l{display:none}#rcf .rcf-files .btn{min-height:30px!important}
 .rce-w{width:min(640px,calc(100vw - 24px))}.rce-list{max-height:220px;overflow:auto;border:1px solid #e3e3e3;border-radius:4px;padding:6px 10px;margin-top:6px}#rce[hidden]{display:none}
+
+/* ===== RC phone app look (Calendar) ===== */
+.rc-ttl,.rc-ph{display:none}
+html.rc .subbar:first-child,html.rc #app>.subbar:first-of-type{padding:6px 10px!important;font-size:12.5px!important}
+@media (max-width:599px){
+  html.rc #rc-top{background:linear-gradient(180deg,#8fdaf6 0%,#3fb8ee 45%,#13a6e6 100%);height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 12px;color:#fff;gap:8px}
+  html.rc #rc-top .rc-tb{color:#fff}html.rc #rc-top .rc-tb svg{width:26px;height:26px}
+  html.rc #rc-top .rc-dd,html.rc #rc-trash,html.rc .rc-help{display:none!important}
+  html.rc .rc-ham{display:block;color:#fff;position:relative}html.rc .rc-ham svg{width:30px;height:30px}
+  html.rc .rc-ham::after{content:"";position:absolute;top:0;right:-4px;width:13px;height:13px;border-radius:50%;background:#f0784a;box-shadow:0 0 6px rgba(240,120,74,.7)}
+  html.rc .rc-ttl{display:block;position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:21px;font-weight:600;letter-spacing:.3px;color:rgba(255,255,255,.95);pointer-events:none}
+  html.rc .rc-ph{display:flex}html.rc .rc-sp{flex:1}
+  html.rc #rc-bell .rc-badge{background:#f0784a}
+  html.rc #app{padding-top:calc(64px + env(safe-area-inset-top,0px))!important}
+  html.rc #c-bar .crc{display:none!important}
+  /* names column: zebra grey/white, bold blue, no envelope */
+  html.rc .sh.sq .sh-name::after{display:none!important}
+  html.rc .sh.sq .sh-row .sh-name{box-shadow:2px 0 6px rgba(0,0,0,.08)!important;border-right:0!important;padding-left:8px!important}
+  html.rc .sh.sq .sh-row.z0 .sh-name{background:#f3f4f6!important}html.rc .sh.sq .sh-row.z1 .sh-name{background:#fff!important}
+  html.rc .sh.sq.names .sh-name span{font-size:11.5px!important;font-weight:700!important;color:#1aa3e8!important}
+  /* corner: ← Azi */
+  html.rc .sh-corner .ctoday{border:0!important;background:none!important;box-shadow:none!important;color:#1aa3e8!important;font-weight:700!important;font-size:13.5px!important;display:flex!important;align-items:center;gap:3px;padding:0 4px!important}
+  html.rc .sh-corner .ctoday-ico{display:none!important}html.rc .sh-corner #c-arr{display:inline!important;font-size:15px}html.rc .sh-corner .ctoday-lbl{display:inline!important}
+  html.rc .sh-corner{background:#f3f4f6!important;box-shadow:2px 0 6px rgba(0,0,0,.08)!important;border-right:0!important}
+  /* header: month centered with icon, number over weekday */
+  html.rc .rc-mrow{height:30px!important;font-size:13px!important;color:#222!important;font-weight:700}
+  html.rc .rc-mrow>div{border-left:0!important}html.rc .rc-mrow span{left:calc(var(--L) + 40px)!important;line-height:30px!important;padding-left:24px!important;background:no-repeat left center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333aaee' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2'/%3E%3C/svg%3E")}
+  html.rc:root[data-skin] .sh.sq .sh-day{flex-direction:column!important;justify-content:center!important;border-left:1px solid #e9e9e9!important;padding-top:0!important}
+  html.rc .sh.sq .sh-day b{font-size:12px!important;font-weight:700!important}html.rc .sh.sq .sh-day small{font-size:11px!important;font-weight:700!important;text-transform:none!important;color:#222!important}
+  html.rc .sh.sq .sh-day.we b,html.rc .sh.sq .sh-day.we small{color:#e0262e!important}
+  html.rc .sh.sq .sh-day.today{box-shadow:none!important}
+  /* grid + cells */
+  html.rc .sh.sq .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#ececec calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important}
+  html.rc .sh .fp{font-size:10.5px!important;color:#222!important;padding-top:4px!important}
+  html.rc .sh-tl .td{box-shadow:inset 1.5px 0 0 #e0262e!important}
+  html.rc .sh.sq .bar .nm{font-size:11px!important;line-height:14px!important}
+  html.rc .sh.sq .bar{padding:3px 4px 0!important}
+  html.rc .sh.sq .bar .amt{font-size:10px!important;line-height:12px!important}
+}
+
+/* RC phone booking pages */
+#rcf.rcm{position:fixed;inset:0;z-index:96;background:#eceef2;overflow:auto;font-family:-apple-system,"SF Pro Text",Roboto,sans-serif;color:#222}
+.rcm-top{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:96px 1fr 110px;align-items:center;background:linear-gradient(180deg,#8fdaf6 0%,#3fb8ee 45%,#13a6e6 100%);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 12px;min-height:44px}
+.rcm-top b{text-align:center;font-size:19px;font-weight:600}.rcm-top>span{display:flex;justify-content:flex-end;gap:10px}
+.rcm-back{border:0;background:none;color:#fff;font:inherit;font-size:19px;text-align:left;padding:0;cursor:pointer}.rcm-ic{border:0;background:none;padding:2px;cursor:pointer}
+.rcm-save{border:0;background:none;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer;padding:0}
+.rcm-tabs{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:2;display:grid;grid-template-columns:1fr 1.5fr 1.2fr;background:#13a6e6;padding:0 8px 8px}.rcm-tabs button{border:1.5px solid #fff;background:none;color:#fff;font:inherit;font-weight:600;font-size:14px;letter-spacing:.5px;padding:7px 0;cursor:pointer}.rcm-tabs button:first-child{border-radius:6px 0 0 6px}.rcm-tabs button:last-child{border-radius:0 6px 6px 0}.rcm-tabs button[aria-selected="true"]{background:#fff;color:#13a6e6}
+.rcm-body{padding:8px 0 40px}
+.rcm-card{background:#fff;border-radius:16px;margin:8px 0;padding:4px 16px}.rcm-card h4{font-size:17px;font-weight:700;margin:14px 0 6px}
+.rcm-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #eee;font-size:16px}.rcm-row:last-child{border-bottom:0}.rcm-row>span{color:#777}.rcm-row>b{font-weight:400;text-align:right}.rcm-row strong{font-weight:700}.rcm-row small{font-size:16px}.rcm-row .red{color:#e0262e}
+.rcm-calc{color:#1aa3e8;text-decoration:none;margin-right:8px}.rcm-calcb{font-size:14px;color:#555;padding:0 0 10px}
+.rcm-note{padding:10px 0;white-space:pre-wrap;color:#333;border-top:1px solid #eee}
+.rcm-files .card{border:0!important;padding:8px 0!important}.rcm-files label.l{font-size:16px!important}
+.rcm-f{display:grid;grid-template-columns:28px 128px 1fr;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eee;font-size:16px}.rcm-f>span{color:#222}
+#rcf.rcm .rcm-f input,#rcf.rcm .rcm-f select,#rcf.rcm .rcm-f textarea{width:100%;border:0!important;background:transparent!important;font:inherit!important;font-size:16px!important;color:#555!important;padding:4px 0!important;min-height:0!important;height:auto!important;box-shadow:none!important;outline:0}
+.rcm-f div:has(select + select){display:flex;align-items:center;gap:4px}.rcm-f select[id$="-h"],.rcm-f select[id$="-m"]{width:auto}
+.rcm-f div:has(.rcm-cur){display:flex;gap:6px}.rcm-cur{width:52px!important}
+.rcm-ta{align-items:start}#rcf.rcm .rcm-ta textarea{border:1px solid #e3e3e3!important;border-radius:8px;padding:6px!important}
+.rcm-cols{display:flex;flex-wrap:wrap;gap:6px}.rcm-cols button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:10px;color:#666}.rcm-cols button[aria-pressed="true"]{outline:2px solid #1aa3e8;outline-offset:2px}
+.rcm-links{display:flex;gap:18px;padding:8px 0 12px}.rcm-links a{color:#1aa3e8;text-decoration:none;font-size:15px}
+.rcm-msg{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}.rcm-btn{background:#1aa3e8;color:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;font-size:15px}
+.rcm-del{display:block;margin:14px auto;border:0;background:none;color:#e0262e;font:inherit;font-size:16px}
+#rcf.rcm .rcf-pay{display:flex;gap:6px;padding:6px 0;flex-wrap:wrap}#rcf.rcm .rcf-pay input,#rcf.rcm .rcf-pay select{border:1px solid #ddd;border-radius:6px;padding:6px;font-size:15px;width:96px}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2400,7 +2463,7 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
 <div id="rc-top">
   <button type="button" class="rc-ham" id="rc-ham" aria-label="Meniu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="rc-help"><a href="mailto:support@espace.md">support@espace.md</a><small>Scrie suportului</small></span>
-  <span class="rc-sp"></span>
+  <span class="rc-sp"></span><b class="rc-ttl" id="rc-ttl">Calendar</b><button type="button" class="rc-tb rc-ph" id="rc-flt" aria-label="Filtru"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><button type="button" class="rc-tb rc-ph" id="rc-new" aria-label="Rezervare nouă"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button>
   <button type="button" class="rc-tb" id="rc-bell" aria-label="Notificări"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-bell-n" hidden></i></button>
   <button type="button" class="rc-tb" id="rc-trash"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Coș</span></button>
   <div class="rc-dd"><button type="button" class="rc-tb" id="rc-add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg><span>Adaugă…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button>
@@ -4562,7 +4625,7 @@ function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfol
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
   calGrps();
-  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:11,md:9,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:10,md:9,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?80:sz==="sm"?66:74):(sz==="lg"?84:sz==="sm"?68:76);
@@ -4570,7 +4633,7 @@ function renderCal(){
   // fit exactly N days on this device: cell = f(viewport, rail); squares W===H
   const picOn=innerWidth<600?false:calPicOn();
   const MIN_CELL=LT?26:28;
-  let Lname=LT?(innerWidth<600?Math.max(96,Math.min(112,Math.round(CW*.27))):190)
+  let Lname=LT?(innerWidth<600?Math.max(92,Math.min(110,Math.round(CW*.245))):190)
     :(innerWidth<600?Math.max(104,Math.min(132,Math.round(CW*.31))):Math.max(150,Math.min(190,Math.round(CW*.2))));
   // names: shrink rail if needed so N day-columns always fit (narrow phones)
   // light look on a computer: square cells of a fixed size, as many days as fit (RealtyCalendar-like)
@@ -4580,7 +4643,7 @@ function renderCal(){
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=LIGHT()?(innerWidth<600?32:{sm:27,md:32,lg:40}[sz]||32):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?Math.max(30,cell):{sm:27,md:32,lg:40}[sz]||32):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>neachitat</span>`}
   let head=`<div class="sh-head"><div class="sh-corner">${LT&&innerWidth>=860?`<label class="rcq"><input type="search" id="c-q" value="${esc(calQ)}" placeholder="Caută după ID, denumire" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>`:""}<button type="button" id="c-today" class="ctoday" title="Azi" aria-label="Azi"><b id="c-arr">←</b><span class="ctoday-lbl">Azi</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Prețuri și reguli pe zile">Prețuri</button><button type="button" id="c-offer" class="cpm" title="Link-ofertă pentru oaspete">Ofertă</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
@@ -4890,7 +4953,7 @@ function dayCells(a,s0,n,W,list){const R=DR[a]||{},u=unitOf(a),out=[],td=todaySt
   const lkU=EsPrice.linked(cfg.units||{},a),lk=new Set();if(lkU.length)for(const b of lkU.flatMap(x=>byApt(bookings)[x]||[])){if(!occupies(b))continue;for(let i=0;i<b.nights;i++)lk.add(fromT(toT(b.date)+i*DAY))}
   for(let i=0;i<n&&lk.size;i++){const d=fromT(s0+i*DAY);if(lk.has(d))out.push(`<i class="dr lk" style="left:${i*W}px;width:${W}px"></i>`)}
   const booked=new Set();for(const b of list){if(b.tag==="cancel")continue;for(let i=0;i<b.nights;i++)booked.add(fromT(toT(b.date)+i*DAY))}
-  const cur=u.pcur||"EUR",short=v=>v>=10000?Math.round(v/1000)+"k":v>=1000&&W<40?(Math.round(v/100)/10)+"k":fmt0(v);
+  const cur=u.pcur||"EUR",short=v=>LIGHT()&&W>=26?String(Math.round(v)):v>=10000?Math.round(v/1000)+"k":v>=1000&&W<40?(Math.round(v/100)/10)+"k":fmt0(v);
   for(let i=0;i<n;i++){const d=fromT(s0+i*DAY),r=R[d];
     if(!calPM){if(r&&(r.x||r.cta||r.ctd))out.push(`<i class="dr${r.x?" x":""}${r.cta?" cta":""}${r.ctd?" ctd":""}" style="left:${i*W}px;width:${W}px"></i>`);
       // free future day → its night price, small and grey (RealtyCalendar-style), only when the unit has a price
@@ -6603,10 +6666,13 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"st",dp:"dp",settings:"settings"};
 function rcOn(){return LIGHT()}
 function rcSync(){document.documentElement.classList.toggle("rc",rcOn());const o=$("rc-org");if(o&&ME&&ME.org)o.textContent=ME.org.name||ME.org.code||"espace";const a=$("rc-accn");if(a&&ME&&ME.org)a.textContent=ME.org.code||"";
+  {const tt=$("rc-ttl");if(tt)tt.textContent=({cal:"Calendar",gb:"Oaspeți și rezervări",pr:"Parteneri",cm:"Channel manager",st:ST.mode==="rep"?"Rapoarte":"Statistică",dp:"Depozite",settings:"Setări",obj:"Obiect",tr:"Coș"})[view]||"Calendar"}
   const nav=view==="cln"?"":view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));
   const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell");
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell,#rc-flt,#rc-new");
   if(!t){document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);if(!(e.target.closest&&e.target.closest("#rc-side")))document.documentElement.classList.remove("rc-open");return}
+  if(t.id==="rc-flt"){const v=$("c-rcview");if(view!=="cal"){show("cal");renderView()}setTimeout(()=>{const b=$("c-rcview")||t;b===t?openCalMenu():b.click()},50);return}
+  if(t.id==="rc-new"){if(RO){toast("Doar vizualizare");return}newB(cfg.apts[0]||"",todayStr());return}
   if(t.id==="rc-ham"){document.documentElement.classList.toggle("rc-open");return}
   if(t.id==="rc-add"||t.id==="rc-acc"){const m=$(t.id+"m");const was=m.hidden;document.querySelectorAll(".rc-menu").forEach(x=>x.hidden=true);m.hidden=!was;return}
   document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);document.documentElement.classList.remove("rc-open");
@@ -6638,12 +6704,54 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.cmadd){CM.st=null;aptPage(t.dataset.cmadd)}});
 document.addEventListener("input",e=>{if(e.target.id!=="cm-q")return;CM.q=e.target.value;CM.page=0;clearTimeout(calQT);calQT=setTimeout(()=>{renderCM();const q=$("cm-q");if(q){q.focus();const n=q.value.length;q.setSelectionRange(n,n)}},250)});
 
+/* ===== RC phone app: booking screen and form ===== */
+const rcPhone=()=>LIGHT()&&innerWidth<600;
+const RMI=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1aa3e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const MIC={obj:RMI('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),st:RMI('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.3"/>'),col:RMI('<path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 20l2-2"/>'),in:RMI('<path d="M10 7V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-2M3 12h11M10 8l4 4-4 4"/>'),out:RMI('<path d="M14 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2M10 12h11M17 8l4 4-4 4"/>'),time:RMI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5h-4"/>'),wal:RMI('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l12-4 2 4M16 14h1"/>'),sum:RMI('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M6 15h3"/>'),com:RMI('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'),note:RMI('<path d="M3 19h18M4 15l11-11 3 3-11 11H4z"/>'),src:RMI('<path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/>'),usr:RMI('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),tel:RMI('<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/>'),mail:RMI('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),pax:RMI('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M17 13.5c2 .3 3.3 2 3.6 4.5"/>')};
+function rcmView(){const b=RF.b,x=b.x||{},n=+b.nights||0,cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur,ps=payState(b),paid=fromEurC(eurOf(b),cur),debt=ps.state==="paid"?0:(ps.left||(+b.price||0));
+  const row=(l,v)=>`<div class="rcm-row"><span>${l}</span><b>${v}</b></div>`;
+  let body="";
+  if(RF.tab==="i")body=`<div class="rcm-card">${row("Obiect",esc(b.apt))}${row("Sosire",esc(dLong(b.date).replace(" ",""))+(x.tin?" · "+esc(x.tin):""))}${row("Plecare",esc(dLong(endOf(b)).replace(" ",""))+(x.tout?" · "+esc(x.tout):"")+`<br><small>(nopți: ${n})</small>`)}</div>
+    <div class="rcm-card"><div class="rcm-row"><span>Suma</span><b>${b.price?`<a href="#" class="rcm-calc" data-rcmcalc="1">Calculul sumei ⌄</a> `:""}<strong>${esc(fmt0(+b.price||0))} ${CL}</strong></b></div>${RF.calc&&b.price?`<div class="rcm-calcb">${n} × ${esc(fmt0(Math.round((+b.price||0)/Math.max(1,n))))} ${CL}${+x.com?` · comision ${esc(fmt0(+x.com))} ${CL}`:""}</div>`:""}
+      ${row("Achitat",`<strong>${esc(fmt0(paid))} ${CL}</strong>`)}${row("Datorie",`<strong class="${debt?"red":""}">${esc(fmt0(debt))} ${CL}</strong>`)}${row("Depozit depus",`<strong>${esc(fmt0(x.dep_st==="held"?+x.dep||0:0))} ${esc(CUR_L[x.dep_cur||"MDL"]==="lei"?"L":CUR_L[x.dep_cur||"MDL"]||"L")}</strong>`)}</div>
+    <div class="rcm-card">${row("Nume",esc(b.guest||"—"))}${b.phone?row("Telefon",`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`):""}${b.email?row("Email",esc(b.email)):""}${b.source?row("Sursa",esc(b.source)):""}${b.note?`<div class="rcm-note">${esc(b.note)}</div>`:""}</div>
+    <div class="rcm-card"><div id="f-files" class="rcm-files"></div></div>`;
+  else if(RF.tab==="m")body=`<div class="rcm-card rcm-msg">${b.phone?`<a class="rcm-btn" href="https://wa.me/${esc(String(b.phone).replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a><a class="rcm-btn" href="viber://chat?number=${esc(String(b.phone).replace(/\D/g,""))}">Viber</a><a class="rcm-btn" href="sms:${esc(b.phone)}">SMS</a><a class="rcm-btn" href="tel:${esc(b.phone)}">Sună</a>`:`<p class="mut">Telefonul nu e indicat</p>`}</div>`;
+  else body=`<div class="rcm-card"><div id="bv-hist"><div class="empty">Încarc…</div></div></div>`;
+  return `<div class="rcm-top"><button type="button" class="rcm-back" data-rcfx="1">‹ Înapoi</button><b>#${esc(String(b.id||"").slice(0,8))}</b><span>${RO?"":`<button type="button" class="rcm-ic" id="rcf-del" aria-label="Șterge"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M9 6V4h6v2M6 6l1 15h10l1-15M10 10v8M14 10v8"/></svg></button><button type="button" class="rcm-ic" data-rcmedit="1" aria-label="Editează"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6"/><path d="M15 3l6 6-9 9H6v-6z"/></svg></button>`}</span></div>
+   <div class="rcm-tabs">${[["i","INFO"],["m","MESAJE"],["h","ISTORIC"]].map(([k,l])=>`<button type="button" data-rcftab="${k}" aria-selected="${RF.tab===k}">${l}</button>`).join("")}</div><div class="rcm-body">${body}</div>`}
+function rcmForm(){const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",st=rcfSt(b.tag),srcs=[...new Set([...(cfg.sources||[]),...(b.source?[b.source]:[])])];
+  const hh=Array.from({length:24},(_,i)=>String(i).padStart(2,"0")),mm=["00","15","30","45"],tsel=(id,v)=>{const [h,mi]=(v||"").split(":");return `<select id="${id}-h"><option value="">--</option>${hh.map(z=>`<option ${z===h?"selected":""}>${z}</option>`).join("")}</select>:<select id="${id}-m"><option value="">--</option>${mm.map(z=>`<option ${z===mi?"selected":""}>${z}</option>`).join("")}</select>`};
+  const R=(ic,l,inp)=>`<label class="rcm-f">${MIC[ic]}<span>${l}</span><div>${inp}</div></label>`;
+  return `<div class="rcm-top"><button type="button" class="rcm-back" data-rcmback="1">‹</button><b>${b.id?"Editare":"Eveniment nou"}</b><span>${RO?"":`<button type="button" class="rcm-save" id="rcf-save">Salvează</button>`}</span></div>
+  <div class="rcm-body"><div class="rcm-card"><h4>Cazare</h4>
+    ${R("obj","Obiect",`<select id="rcf-apt">${cfg.apts.map(a=>`<option ${a===b.apt?"selected":""}>${esc(a)}</option>`).join("")}</select>`)}
+    ${R("st","Stare",`<select id="rcf-st">${[["book","Rezervare"],["req","Cerere"],["closed","Închis"],["cancel","Anulare"]].map(([k,l])=>`<option value="${k}" ${st===k?"selected":""}>${l}</option>`).join("")}</select>`)}
+    <div class="rcm-f">${MIC.col}<span>Culoare</span><div class="rcm-cols">${RC_SW.map(c=>`<button type="button" data-rcfcol="${c}" aria-pressed="${(x.col||"")===c}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}</div></div>
+    ${R("in","Sosire",`<input type="date" id="rcf-in" value="${esc(b.date)}">`)}${R("time","Ora sosirii",tsel("rcf-tin",x.tin))}
+    ${R("out","Plecare",`<input type="date" id="rcf-out" value="${esc(out)}">`)}${R("time","Ora plecării",tsel("rcf-tout",x.tout))}
+    ${R("wal","Preț pe noapte",`<input type="number" inputmode="decimal" id="rcf-pn" value="${n&&+b.price?Math.round(+b.price/n*100)/100:""}">`)}
+    ${R("sum","Suma",`<input type="number" inputmode="decimal" id="rcf-price" value="${esc(b.price||"")}"><select id="rcf-cur" class="rcm-cur">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===cur?"selected":""}>${{MDL:"L",EUR:"€",USD:"$"}[c]}</option>`).join("")}</select>`)}
+    ${R("com","Comisionul platformei",`<input type="number" inputmode="decimal" id="rcf-com" value="${esc(x.com||"")}">`)}
+    <label class="rcm-f rcm-ta">${MIC.note}<span>Notă</span><div><textarea id="rcf-note" rows="3">${esc(b.note||"")}</textarea></div></label>
+    ${R("src","Sursa rezervării",`<select id="rcf-src"><option value="">Alege</option>${srcs.map(z=>`<option ${z===b.source?"selected":""}>${esc(z)}</option>`).join("")}</select>`)}</div>
+   <div class="rcm-card"><h4>Oaspete</h4>${R("usr","Nume",`<input type="text" id="rcf-guest" value="${esc(b.guest||"")}" placeholder="Introduceți numele">`)}${R("tel","Telefon",`<input type="tel" id="rcf-phone" value="${esc(b.phone||"")}" placeholder="+373">`)}${R("tel","Telefon supl.",`<input type="tel" id="rcf-phone2" value="${esc(x.phone2||"")}">`)}${R("mail","Email",`<input type="email" id="rcf-email" value="${esc(b.email||"")}">`)}${R("pax","Oaspeți",`<input type="number" inputmode="numeric" id="rcf-pax" value="${esc(b.pax||"")}">`)}</div>
+   <div class="rcm-card"><h4>Plată</h4><div class="rcm-row"><span>Achitat</span><b>${esc(amounts(b)||"0")}</b></div>
+    ${RF.pay?`<div class="rcf-pay"><input type="number" min="0" id="rcf-pa" placeholder="Suma"><select id="rcf-pc"><option value="mdl">L</option><option value="eur">€</option><option value="usd">$</option></select><select id="rcf-pm">${(cfg.pays||[]).map(p2=>`<option ${p2===b.pay?"selected":""}>${esc(p2)}</option>`).join("")}</select><button type="button" class="rcbtn" data-rcfpayok="${RF.pay}">OK</button></div>`:""}
+    <div class="rcm-links"><a href="#" data-rcfpay="add">Adaugă plată</a><a href="#" data-rcfpay="ret">Returnează plată</a></div>
+    <div class="rcm-row"><span>Garanție</span><b>${+x.dep?esc(fmt0(+x.dep)+" "+(CUR_L[x.dep_cur||"MDL"]||""))+" · "+(x.dep_st==="held"?"primită":x.dep_st==="back"?"returnată":x.dep_st==="kept"?"reținută":"neîncasat"):"—"}</b></div>
+    ${RF.dep?`<div class="rcf-pay"><input type="number" min="0" id="rcf-da" placeholder="Suma" value="${esc(x.dep||"")}"><select id="rcf-dc">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===(x.dep_cur||"MDL")?"selected":""}>${CUR_L[c]}</option>`).join("")}</select><button type="button" class="rcbtn" data-rcfdepok="1">Primită</button></div>`:""}
+    <div class="rcm-links"><a href="#" data-rcfdep="1">Adaugă depozit</a><a href="#" data-rcfdepback="1">Returnează depozit</a></div></div>
+   <div class="msgs" id="rcf-msgs"></div>${b.id&&!RO?`<button type="button" class="rcm-del" id="rcf-del">Șterge rezervarea</button>`:""}</div>`}
+document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcmedit],[data-rcmback],[data-rcmcalc]");if(!t)return;e.preventDefault();
+  if(t.dataset.rcmedit){RF.view=false;rcfDraw();return}if(t.dataset.rcmcalc){RF.calc=!RF.calc;rcfDraw();return}
+  if(t.dataset.rcmback){if(RF.b.id){RF.view=true;RF.tab="i";rcfDraw()}else rcfClose()}},true);
 /* ===== RealtyCalendar booking modal ===== */
 let RF=null;
 function rcfOpen(id,apt,date){const b=id?bookings.find(x=>x.id===id):null;if(id&&!b)return;
   const base=b?{...b,x:{...(b.x||{})}}:{...blankB({apt:apt||cfg.apts[0]||"",date:date||todayStr()}),tag:"",price_cur:(unitOf(apt||cfg.apts[0]||"").pcur||"EUR")};
   if(!b){const q=base.apt?uQuote(base.apt,base.date,1,0,0):null;if(q&&q.base>0)base.price=String(Math.round(q.total))}
-  RF={b:base,tab:"i",pay:null,dep:false};rcfDraw()}
+  RF={b:base,tab:"i",pay:null,dep:false,view:!!(b&&rcPhone())};rcfDraw()}
 function rcfSt(t){return t==="req"?"req":t==="closed"?"closed":t==="cancel"?"cancel":"book"}
 function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-files");if(lg)lg.id="f-files-off"}let m=$("rcf");if(!m){m=document.createElement("div");m.id="rcf";document.body.appendChild(m)}
   const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur;
@@ -6677,7 +6785,8 @@ function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-fil
       <div class="rcf-bl"><a href="#" data-rcfdep="1">Adaugă depozit</a><span>|</span><a href="#" data-rcfdepback="1">Returnează depozit</a><span>/</span><a href="#" data-rcfkept="1">Amendează</a></div></div>
     <div class="rcf-box"><div class="rcf-bh">Contract online</div><div class="rcf-bl">${b.id?`<a href="#" data-rcfview="1">Contract, factură și link pentru oaspete</a>`:`<a href="#" data-rcfcontract="1">Conectează contracte online</a>`}</div></div>
   </div></div>`;
-  m.innerHTML=`<div class="rcf-bg" data-rcfx="1"></div><div class="rcf-w" role="dialog" aria-modal="true" aria-label="${b.id?"Editare":"Rezervare nouă"}"><div class="rcf-h"><b>${b.id?"Editare":"Eveniment nou"}</b><button type="button" class="rcf-x" data-rcfx="1" aria-label="Închide">×</button></div>
+  if(rcPhone()){m.className="rcm";m.innerHTML=RF.view?rcmView():rcmForm();m.hidden=false;document.body.classList.add("rcf-on");if(RF.view&&RF.tab==="i"&&b.id){form={...form,id:b.id};if(BK_FILES[b.id])renderBkFiles();else loadBkFiles(b.id)}if(RF.view&&RF.tab==="h"&&b.id){AUD={kind:"booking",q:"",ref:b.id,rows:[],more:false};bvHistLoad(false)}return}
+  m.className="";m.innerHTML=`<div class="rcf-bg" data-rcfx="1"></div><div class="rcf-w" role="dialog" aria-modal="true" aria-label="${b.id?"Editare":"Rezervare nouă"}"><div class="rcf-h"><b>${b.id?"Editare":"Eveniment nou"}</b><button type="button" class="rcf-x" data-rcfx="1" aria-label="Închide">×</button></div>
     <div class="rcf-body"><div class="rcf-r rcf-obj"><label>Obiect de cazare <i>*</i></label><select id="rcf-apt">${cfg.apts.map(a=>`<option ${a===b.apt?"selected":""}>${esc(a)}</option>`).join("")}</select></div>
     <div class="gb-tabs rcf-tabs">${[["i","Informație"],["m","Mesaje"],["h","Istoricul rezervării"]].map(([k,l])=>`<button type="button" data-rcftab="${k}" aria-selected="${RF.tab===k}" ${!b.id&&k!=="i"?"disabled":""}>${l}</button>`).join("")}</div>
     ${RF.tab==="i"?info:RF.tab==="h"?`<div id="bv-hist" class="rcf-hist"><div class="empty">Încarc…</div></div>`:`<div class="rcf-msg"><p>Trimite oaspetelui un mesaj:</p>${b.phone?`<a class="rcbtn" href="https://wa.me/${esc(String(b.phone).replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a> <a class="rcbtn" href="viber://chat?number=${esc(String(b.phone).replace(/\D/g,""))}">Viber</a> <a class="rcbtn" href="sms:${esc(b.phone)}">SMS</a>`:`<span class="mut">Telefonul nu e indicat</span>`}${b.email?` <a class="rcbtn" href="mailto:${esc(b.email)}">Email</a>`:""}<p style="margin-top:14px"><a href="#" data-rcfmore="1">Șabloane și mesaje automate…</a></p></div>`}
@@ -6686,7 +6795,7 @@ function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-fil
   m.hidden=false;document.body.classList.add("rcf-on");
   if(RF.tab==="i"&&b.id){form={...form,id:b.id};if(BK_FILES[b.id])renderBkFiles();else loadBkFiles(b.id)}
   if(RF.tab==="h"&&b.id){AUD={kind:"booking",q:"",ref:b.id,rows:[],more:false};bvHistLoad(false)}}
-function rcfRead(){if(!RF||RF.tab!=="i")return;const g=id=>{const e=$(id);return e?e.value:null},b=RF.b,x={...(b.x||{})};
+function rcfRead(){if(!RF||RF.tab!=="i"||RF.view)return;const g=id=>{const e=$(id);return e?e.value:null},b=RF.b,x={...(b.x||{})};
   b.apt=g("rcf-apt")||b.apt;const st=g("rcf-st");b.tag=st==="book"?(["req","closed","cancel"].includes(b.tag)?"":b.tag):st;
   b.source=g("rcf-src")||"";const din=g("rcf-in"),dout=g("rcf-out");if(din)b.date=din;if(din&&dout){const nn=Math.round((toT(dout)-toT(din))/DAY);b.nights=Math.max(0,nn)}
   const t=k=>{const h=g(k+"-h"),mi=g(k+"-m");return h?h+":"+(mi||"00"):""};x.tin=t("rcf-tin");x.tout=t("rcf-tout");
@@ -7107,7 +7216,7 @@ document.addEventListener("click",e=>{
   if(ds.vm){mon.m+=+ds.vm;if(mon.m<0){mon.m=11;mon.y--}if(mon.m>11){mon.m=0;mon.y++}renderView();vBadge();return}
   if(t.id==="open-bell"){bellSheet(notifs,"bellseen","bell-badge");return}
   if(t.id==="open-verify"){vFilter="todo";verifyPage();return}
-  if(ds.edit){if(window._calDnDSkip){window._calDnDSkip=false;return}if(t.classList.contains("bar")){if(rcDesk()){rcBookPop(ds.edit,t);return}bookView(ds.edit)}else editB(ds.edit);return}
+  if(ds.edit){if(window._calDnDSkip){window._calDnDSkip=false;return}if(t.classList.contains("bar")){if(rcDesk()){rcBookPop(ds.edit,t);return}if(rcPhone()){rcfOpen(ds.edit);return}bookView(ds.edit)}else editB(ds.edit);return}
   if(ds.bedit){closeSheet();editB(ds.bedit);return}
   if(ds.pricecur){form.price_cur=ds.pricecur;renderSegsB();infoB();return}
   if(ds.tagopen){fTagOpen=!fTagOpen;renderChipsB();return}

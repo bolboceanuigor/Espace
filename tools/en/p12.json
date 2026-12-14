@@ -348,5 +348,17 @@
  "Бронь восстановлена": "Booking restored",
  "Корзина пуста": "Trash is empty",
  "Восстановить": "Restore",
- "Кто удалил": "Deleted by"
+ "Кто удалил": "Deleted by",
+ "Шахматка": "Calendar",
+ "Фильтр": "Filter",
+ "Источник брони": "Booking source",
+ "Задолженность": "Balance due",
+ "Удалить бронь": "Delete booking",
+ "Расчет суммы": "Price breakdown",
+ "Внесен залог": "Deposit paid",
+ "Введите имя": "Enter name",
+ "СООБЩЕНИЯ": "MESSAGES",
+ "ИСТОРИЯ": "HISTORY",
+ "ИНФО": "INFO",
+ "Цвет": "Colour"
 }
