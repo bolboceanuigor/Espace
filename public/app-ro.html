@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="espace.md">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>espace.md</title>
-<script>(function(){var a="",k="host";try{k=localStorage.getItem("kv_skin_pick")==="wow"?"wow":"host";localStorage.setItem("kv_skin",k);a=localStorage.getItem("kv_accent")||""}catch(e){}var d=document.documentElement;d.setAttribute("data-skin",k);if(a)d.setAttribute("data-accent",a);document.querySelector('meta[name="theme-color"]').content=k==="host"?"#e8f2fa":"#14171d"})()</script>
+<script>(function(){var a="",k="host";try{k=localStorage.getItem("kv_skin_pick")==="host"?"host":"wow";localStorage.setItem("kv_skin",k);a=localStorage.getItem("kv_accent")||""}catch(e){}var d=document.documentElement;d.setAttribute("data-skin",k);if(a)d.setAttribute("data-accent",a);document.querySelector('meta[name="theme-color"]').content=k==="host"?"#e8f2fa":"#151821"})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Onest:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -2046,6 +2046,71 @@ html:root[data-skin="host"] .tap-plus{border-radius:5px!important;top:3px!import
   html:root[data-skin="host"] .sh.sq .bar .nm{font-size:11.5px!important}
   html:root[data-skin="host"] .sh.sq .bar .amt{font-size:10px!important;right:2px!important;bottom:2px!important}
   html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(3px + var(--stk))!important}
+}
+
+/* ===== DARK = ApartRentals mini app (14.12): navy, indigo accent, blue→violet bars, gray closed, floating tab bar ===== */
+html:root[data-skin="wow"]{--d0:#151821;--d1:#1E222C;--d2:#2A2F3B;--dtx:#F3F4F8;--a1:#6C6CF6;--a1-rgb:108,108,246;--a-soft:rgba(108,108,246,.18);--hink:#fff;--hl:#6C6CF6;--muted:#9097A8;--line:#262A34;--bg:#151821;--surface:#1E222C;--raised:#2A2F3B;--accent:#6C6CF6;--accent-ink:#fff;--accent-soft:rgba(108,108,246,.18)}
+html:root[data-skin="wow"] body{background:#151821}
+html:root[data-skin="wow"] header.top{background:#151821!important}
+html:root[data-skin="wow"] #v-cal::before{background:#151821!important}
+html:root[data-skin="wow"] .cgrps button{background:#232733!important;color:#C9CCD6!important;border:0!important;border-radius:999px!important;font-weight:600!important}
+html:root[data-skin="wow"] .cgrps button[aria-pressed="true"]{background:#6C6CF6!important;color:#fff!important}
+html:root[data-skin="wow"] .cgrps button em{color:inherit!important;opacity:.6}
+html:root[data-skin="wow"] .sh.sq .sh-tl,html:root[data-skin="wow"] .sh.sq .sh-row .sh-tl{background-color:#151821!important;background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),#262A34 calc(var(--W) - 1px))!important;background-size:var(--W) 100%!important;background-repeat:repeat!important}
+html:root[data-skin="wow"] .sh.sq .sh-row{border-bottom:1px solid #262A34!important}
+html:root[data-skin="wow"] .sh.sq .sh-row .sh-name,html:root[data-skin="wow"] .sh.sq .sh-row.z1 .sh-name{background:#151821!important;border-right:1px solid #262A34!important;box-shadow:none!important}
+html:root[data-skin="wow"] .sh.sq.names .sh-name span{font-size:15px!important;font-weight:800!important;color:#A9AAFF!important;-webkit-line-clamp:2!important}
+html:root[data-skin="wow"] .sh.sq .sh-name small,html:root[data-skin="wow"] .sh.sq .sh-name .cap{color:#5E6474!important}
+html:root[data-skin="wow"] .sh-head,html:root[data-skin="wow"] .sh.sq .sh-head{background:#151821!important;border-bottom:1px solid #262A34!important}
+html:root[data-skin="wow"] .sh.sq .sh-day{border-left:1px solid #262A34!important}
+html:root[data-skin="wow"] .sh.sq .sh-day b{width:auto!important;height:auto!important;background:transparent!important;border-radius:0!important;font-size:19px!important;font-weight:800!important;color:#F3F4F8!important;line-height:1.1!important}
+html:root[data-skin="wow"] .sh.sq .sh-day small{font-size:12px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:#9097A8!important}
+html:root[data-skin="wow"] .sh.sq .sh-day.we b,html:root[data-skin="wow"] .sh.sq .sh-day.we small{color:#F2616E!important}
+html:root[data-skin="wow"] .sh.sq .sh-day.today{background:linear-gradient(180deg,#5B8CFF,#4C6EF5)!important}
+html:root[data-skin="wow"] .sh.sq .sh-day.today b,html:root[data-skin="wow"] .sh.sq .sh-day.today small{color:#fff!important}
+html:root[data-skin="wow"] .sh-tl .td{background:rgba(108,108,246,.10)!important;box-shadow:inset 2px 0 0 #6C6CF6,inset -2px 0 0 #6C6CF6!important}
+html:root[data-skin="wow"] .sh .wk{background:transparent!important}
+html:root[data-skin="wow"] .sh .fp{color:#4A5060!important}
+html:root[data-skin="wow"] .sh.sq .bar{background:linear-gradient(90deg,#4F86F7,#6366F1)!important;border:0!important;border-radius:9px!important;box-shadow:0 4px 12px -6px rgba(79,134,247,.7)!important;top:4px!important;height:calc(var(--H) - 8px)!important;padding:0 10px!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important}
+html:root[data-skin="wow"] .sh.sq .bar *,html:root[data-skin="wow"] .sh.sq .bar .nm{color:#fff!important}
+html:root[data-skin="wow"] .sh.sq .bar .nm{font-size:14px!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap!important}
+html:root[data-skin="wow"] .sh.sq .bar .bd{display:grid!important;flex:none;width:16px!important;height:16px!important;border-radius:50%!important;place-items:center;font-size:9px!important;font-weight:800!important;background:rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
+html:root[data-skin="wow"] .sh.sq .bar .amt{display:block!important;position:absolute!important;right:8px!important;bottom:3px!important;top:auto!important;left:auto!important;background:transparent!important;color:rgba(255,255,255,.8)!important;font-size:10.5px!important;font-weight:700!important;padding:0!important;opacity:1!important}
+html:root[data-skin="wow"] .sh.sq .bar.unp{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.14) 7px 11px),linear-gradient(90deg,#4F86F7,#6366F1)!important}
+html:root[data-skin="wow"] .sh.sq .bar.unp::after{display:none!important}
+html:root[data-skin="wow"] .sh.sq .bar.req{background:transparent!important;box-shadow:inset 0 0 0 2px #6C6CF6!important}
+html:root[data-skin="wow"] .sh.sq .bar.req *{color:#A9AAFF!important}
+html:root[data-skin="wow"] .sh.sq .bar.closed{background:#463F52!important;box-shadow:none!important;background-image:none!important}
+html:root[data-skin="wow"] .sh.sq .bar.closed *{color:#B9B3C6!important}
+html:root[data-skin="wow"] .sh.sq .bar.cut-l{border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+html:root[data-skin="wow"] .sh.sq .bar.cut-r{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
+html:root[data-skin="wow"] .sh.sq .bar .sti,html:root[data-skin="wow"] .sh.sq .bar .nn{display:none!important}
+html:root[data-skin="wow"] .sh.sq .bar.stk{padding-left:calc(10px + var(--stk))!important}
+html:root[data-skin="wow"] .tap-plus{border-radius:9px!important;top:4px!important;height:calc(var(--H) - 8px)!important;background:#6C6CF6!important}
+html:root[data-skin="wow"] .grph,html:root[data-skin="wow"] .sh .grph,html:root[data-skin="wow"] .sh-grp{background:#151821!important;color:#9097A8!important}
+html:root[data-skin="wow"] nav.tabs{background:rgba(30,34,44,.94)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 14px 34px rgba(0,0,0,.55)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html:root[data-skin="wow"] nav.tabs button{color:#C9CCD6!important}
+html:root[data-skin="wow"] nav.tabs button[aria-current="true"]{background:rgba(255,255,255,.08)!important;color:#8C8DFF!important}
+html:root[data-skin="wow"] #fab{background:#6C6CF6!important;color:#fff!important;box-shadow:0 10px 24px rgba(108,108,246,.45)!important}
+html:root[data-skin="wow"] .btn.primary{background:#6C6CF6!important;color:#fff!important}
+html:root[data-skin="wow"] .cgrps,html:root[data-skin="wow"] #c-grps{background:#151821!important;border-color:#262A34!important}
+html:root[data-skin="wow"] .sh-corner,html:root[data-skin="wow"] .sh.sq .sh-corner{background:#151821!important;border-right:1px solid #262A34!important}
+html:root[data-skin="wow"] .sh-corner *{color:#8C8DFF!important}
+html:root[data-skin="wow"] .sh.sq .bar .bd,html:root[data-skin="wow"] .sh.sq .bar .amt{display:none!important}
+html:root[data-skin="wow"] .sh .fp{color:#3A3F4C!important;font-size:10px!important}
+@media (min-width:860px){
+  html:root[data-skin="wow"] #app{padding-left:var(--side,220px)}
+  html:root[data-skin="wow"] #app header.top{left:var(--side,220px)}
+  html:root[data-skin="wow"] #app header.top .brand{display:flex!important;align-items:center;position:fixed;left:0;top:0;width:var(--side,220px);box-sizing:border-box;height:60px;padding:0 18px;margin:0;z-index:31;background:#151821;border-right:1px solid #262A34}
+  html:root[data-skin="wow"] nav.tabs{position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:var(--side,220px)!important;box-sizing:border-box;z-index:30;display:flex!important;flex-direction:column;gap:4px;padding:72px 12px 16px!important;background:#151821!important;border:0!important;border-right:1px solid #262A34!important;border-radius:0!important;box-shadow:none!important;transform:none!important;height:auto!important}
+  html:root[data-skin="wow"] nav.tabs button{justify-content:flex-start!important;width:100%;font-size:14px;font-weight:600;padding:10px 14px!important;border-radius:12px!important;gap:10px;flex-direction:row!important}
+  html:root[data-skin="wow"] nav.tabs button[aria-current="true"]{background:rgba(108,108,246,.16)!important;color:#A9AAFF!important}
+  html:root[data-skin="wow"] .wrap{max-width:1160px;padding-inline:28px}
+  html:root[data-skin="wow"] body.calmode .wrap{max-width:none;padding-bottom:0!important}
+}
+@media (max-width:599px){
+  html:root[data-skin="wow"] .sh.sq .bar .nm{font-size:13px!important}
+  html:root[data-skin="wow"] .sh.sq.names .sh-name span{font-size:14.5px!important}
 }
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
@@ -4223,7 +4288,7 @@ function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfol
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
   calGrps();
-  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:12,md:10,lg:7}:{sm:12,md:10,lg:8})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:12,md:10,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
@@ -4232,16 +4297,16 @@ function renderCal(){
   const picOn=innerWidth<600?false:calPicOn();
   const MIN_CELL=28;
   let Lname=LT?(innerWidth<600?Math.max(92,Math.min(104,Math.round(CW*.25))):Math.max(140,Math.min(180,Math.round(CW*.22))))
-    :Math.max(88,Math.min(innerWidth<600?112:150,Math.round(CW*.26)));
+    :(innerWidth<600?Math.max(104,Math.min(132,Math.round(CW*.31))):Math.max(150,Math.min(190,Math.round(CW*.2))));
   // names: shrink rail if needed so N day-columns always fit (narrow phones)
   // light look on a computer: square cells of a fixed size, as many days as fit (RealtyCalendar-like)
-  if(LT&&innerWidth>=600){const tgt={sm:64,md:86,lg:110}[sz]||86;days=Math.max(7,Math.floor((CW-(picOn?tgt:Lname))/tgt))}
+  if(innerWidth>=600){const tgt=(LT?{sm:64,md:86,lg:110}:{sm:60,md:76,lg:96})[sz]||80;days=Math.max(7,Math.floor((CW-(picOn?tgt:Lname))/tgt))}
   if(!picOn){const maxL=Math.max(64,CW-days*MIN_CELL);if(Lname>maxL)Lname=maxL}
   // pics rail = 1 cell → cell*(days+1)≈CW; names rail → cell*days≈CW-Lname
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=LIGHT()?(innerWidth<600?56:56):(innerWidth<600?Math.max(cell,34):Math.min(cell,56));
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?56:56):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>neachitat</span>`}
   let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Azi" aria-label="Azi"><b id="c-arr">←</b><span class="ctoday-lbl">Azi</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Prețuri și reguli pe zile">Prețuri</button><button type="button" id="c-offer" class="cpm" title="Link-ofertă pentru oaspete">Ofertă</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
