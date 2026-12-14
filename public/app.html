@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="espace.md">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>espace.md</title>
-<script>(function(){var a="",k="host";try{k=localStorage.getItem("kv_skin_pick")==="host"?"host":"wow";localStorage.setItem("kv_skin",k);a=localStorage.getItem("kv_accent")||""}catch(e){}var d=document.documentElement;d.setAttribute("data-skin",k);if(a)d.setAttribute("data-accent",a);document.querySelector('meta[name="theme-color"]').content=k==="host"?"#e8f2fa":"#151821"})()</script>
+<script>(function(){var a="",k="host";try{k=localStorage.getItem("kv_skin_pick")==="wow"?"wow":"host";localStorage.setItem("kv_skin",k);a=localStorage.getItem("kv_accent")||""}catch(e){}var d=document.documentElement;d.setAttribute("data-skin",k);if(a)d.setAttribute("data-accent",a);document.querySelector('meta[name="theme-color"]').content=k==="host"?"#e8f2fa":"#151821"})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Onest:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -2112,6 +2112,71 @@ html:root[data-skin="wow"] .sh .fp{color:#3A3F4C!important;font-size:10px!import
   html:root[data-skin="wow"] .sh.sq .bar .nm{font-size:13px!important}
   html:root[data-skin="wow"] .sh.sq.names .sh-name span{font-size:14.5px!important}
 }
+
+/* ===== RealtyCalendar clone (14.12): white grid, 29x27 cells, price in each free day, bars in the booking colour,
+   debt in a white tag with red digits, payment line at the bottom, weekday above the date, blue names ===== */
+html:root[data-skin="host"]{--accent:#1a73e8;--accent-h:#1558b0;--accent-ink:#fff;--accent-soft:#e8f0fe;--a1:#1a73e8;--a1-rgb:26,115,232;--a-soft:#e8f0fe;--hl:#1a73e8;--hl-rgb:26,115,232;--hink:#1a73e8;--hink-rgb:26,115,232;--goldd:#1a73e8;--occ:#e8f0fe;--occ-ink:#1558b0;--ch-req:#2e9e47;--ring:0 0 0 3px rgba(26,115,232,.18);--font:Ubuntu,Roboto,"Segoe UI",system-ui,-apple-system,sans-serif}
+html:root[data-skin="host"] .sh.sq .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl{background:#fff!important;background-image:none!important}
+html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:1px solid #e3e3e3!important}
+html:root[data-skin="host"] .sh.sq .sh-row:hover .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row:hover .sh-name{background:#fde9d6!important}
+html:root[data-skin="host"] .sh.sq .sh-row .sh-name,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-name{background:#fff!important;border-right:1px solid #e3e3e3!important;box-shadow:none!important;padding-left:8px!important}
+html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:11px!important;font-weight:700!important;color:#1a73e8!important;-webkit-line-clamp:1!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+html:root[data-skin="host"] .sh.sq .sh-name em,html:root[data-skin="host"] .sh.sq .sh-name .cap{display:none!important}
+html:root[data-skin="host"] .sh.sq .sh-head,html:root[data-skin="host"] .sh-head{background:#fff!important;border-bottom:1px solid #e3e3e3!important}
+html:root[data-skin="host"] .sh.sq .sh-day{display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;background:#fff!important;border:0!important;padding-top:4px!important}
+html:root[data-skin="host"] .sh.sq .sh-day b{width:auto!important;height:auto!important;background:transparent!important;border-radius:0!important;font-size:12px!important;font-weight:700!important;color:#111!important;line-height:1.15!important}
+html:root[data-skin="host"] .sh.sq .sh-day small{font-size:9.5px!important;font-weight:400!important;text-transform:lowercase!important;letter-spacing:0!important;color:#333!important;line-height:1.1!important}
+html:root[data-skin="host"] .sh.sq .sh-day.we b,html:root[data-skin="host"] .sh.sq .sh-day.we small{color:#d0021b!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today{background:#fff!important;box-shadow:inset 0 -2px 0 #d0021b!important}
+html:root[data-skin="host"] .sh.sq .sh-day.today b,html:root[data-skin="host"] .sh.sq .sh-day.today small{color:#111!important;background:transparent!important}
+html:root[data-skin="host"] .sh-tl .td{background:transparent!important;box-shadow:inset 1px 0 0 #d0021b!important;width:1px!important;z-index:3}
+html:root[data-skin="host"] .sh .wk{background:transparent!important}
+html:root[data-skin="host"] .sh .fp{color:#222!important;font-size:10px!important;font-weight:400!important;place-items:start center!important;padding:3px 0 0!important}
+html:root[data-skin="host"] .sh.sq .bar{border:0!important;border-left:2px solid rgba(0,0,0,.18)!important;border-radius:0!important;box-shadow:none!important;top:0!important;height:calc(var(--H) - 1px)!important;padding:2px 3px 0!important;display:block!important;overflow:hidden!important;background:var(--c)!important;background-image:none!important}
+html:root[data-skin="host"] .sh.sq .bar *,html:root[data-skin="host"] .sh.sq .bar .nm{color:#222!important}
+html:root[data-skin="host"] .sh.sq .bar .nm{font-size:10px!important;font-weight:400!important;line-height:12px!important;white-space:nowrap!important;display:inline!important}
+html:root[data-skin="host"] .sh.sq .bar .bd{display:inline-grid!important;vertical-align:top;width:11px!important;height:11px!important;margin-right:2px;border-radius:50%!important;place-items:center;font-size:7px!important;font-weight:700!important;background:#fff!important;color:#222!important;box-shadow:0 0 0 1px #888!important}
+html:root[data-skin="host"] .sh.sq .bar .bd.D,html:root[data-skin="host"] .sh.sq .bar .bd.B{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar .vk{display:inline-grid!important;place-items:center;width:11px;height:11px;background:#2e9e47!important;color:#fff!important;border-radius:2px;font-size:8px;margin-right:2px;vertical-align:top}
+html:root[data-skin="host"] .sh.sq .bar .amt{display:block!important;position:sticky!important;float:right;margin-top:1px;right:2px!important;bottom:auto!important;top:auto!important;left:auto!important;background:#fff!important;color:#e00!important;border-radius:0!important;padding:0 2px!important;font-size:8.5px!important;font-weight:400!important;line-height:10px!important;opacity:1!important;position:absolute!important;bottom:4px!important;top:auto!important}
+html:root[data-skin="host"] .sh.sq .bar .pg{position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:#fff;display:block}
+html:root[data-skin="host"] .sh.sq .bar .pg i{display:block;height:100%;background:#7ed321}
+html:root[data-skin="host"] .sh.sq .bar.unp,html:root[data-skin="host"] .sh.sq .bar.unp::after{background-image:none!important}
+html:root[data-skin="host"] .sh.sq .bar.unp::after{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar.req{box-shadow:none!important}
+html:root[data-skin="host"] .sh.sq .bar.closed *,html:root[data-skin="host"] .sh.sq .bar.closed .nm{color:#fff!important}
+html:root[data-skin="host"] .sh.sq .bar.cancel{opacity:.75}
+html:root[data-skin="host"] .sh.sq .bar.over{outline:2px solid #e00;outline-offset:-2px}
+html:root[data-skin="host"] .sh.sq .bar .sti,html:root[data-skin="host"] .sh.sq .bar .nn{display:none!important}
+html:root[data-skin="host"] .sh.sq .bar.stk{padding-left:calc(3px + var(--stk))!important}
+html:root[data-skin="host"] .tap-plus{border-radius:0!important;top:0!important;height:calc(var(--H) - 1px)!important;background:#e8f0fe!important;color:#1a73e8!important}
+html:root[data-skin="host"] .sh-grp{background:#f5f5f5!important;color:#555!important}
+html:root[data-skin="host"] .sh-grp b{font-size:10.5px!important}
+html:root[data-skin="host"] .sh-sum .sh-tl i{font-size:10px!important;color:#2e9e47!important}
+html:root[data-skin="host"] .sh-sum .sh-tl i.full{color:#d0021b!important}
+html:root[data-skin="host"] .cgrps button[aria-pressed="true"]{background:#1a73e8!important;color:#fff!important;border-color:#1a73e8!important}
+html:root[data-skin="host"] .sh.sq .bar .amt.pst,html:root[data-skin="host"] .sh.sq .bar .amt{color:#e00!important}
+html:root[data-skin="host"] .sh.sq .bar{white-space:nowrap!important}
+html:root[data-skin="host"] #c-grps button[aria-pressed="true"]{background:#1a73e8!important;color:#fff!important;border-color:#1a73e8!important}
+html:root[data-skin="host"] #fab,html:root[data-skin="host"] nav.tabs button.mid svg{background:#1a73e8!important;color:#fff!important;box-shadow:0 8px 18px rgba(26,115,232,.35)!important}
+html:root[data-skin="host"] .sh.sq .bar .nm,html:root[data-skin="host"] .sh.sq .bar.short .nm,html:root[data-skin="host"] .sh.sq .bar.narrow .nm{display:inline!important;position:static!important}
+html:root[data-skin="host"] .sh.sq .bar .bd,html:root[data-skin="host"] .sh.sq .bar .vk{float:left;margin-top:0!important;position:static!important}
+html:root[data-skin="host"] .seg button[aria-pressed="true"],html:root[data-skin="host"] .seg2 button[aria-pressed="true"],html:root[data-skin="host"] .hubnav button[aria-pressed="true"]{background:#1a73e8!important;color:#fff!important}
+@media (min-width:980px){ html:root[data-skin="host"] #add-b > .fsec:nth-of-type(3) .grid2{grid-template-columns:1fr!important} }
+@media (max-width:599px){
+  html:root[data-skin="host"] .sh.sq .bar .nm{font-size:10px!important}
+  html:root[data-skin="host"] .sh.sq.names .sh-name span{font-size:11.5px!important}
+}
+.fcols{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.fcols button{width:30px;height:30px;border-radius:6px;border:1px solid rgba(0,0,0,.15);background:#fff;font:600 11px/1 inherit;color:#666;cursor:pointer}.fcols button[aria-checked="true"]{outline:2px solid var(--accent);outline-offset:2px}
+/* RC booking form: two columns on a computer — stay/guest/note left, money right */
+@media (min-width:980px){
+  html:root[data-skin="host"] #add-b{display:grid;grid-template-columns:1.15fr 1fr;column-gap:18px;align-items:start}
+  html:root[data-skin="host"] #add-b > *{grid-column:1}
+  html:root[data-skin="host"] #add-b > h2{grid-column:1 / -1}
+  html:root[data-skin="host"] #add-b > .fsec:nth-of-type(3){grid-column:2;grid-row:2 / span 3;background:#f3f4f6;border-color:#e5e7eb}
+  html:root[data-skin="host"] #add-b > .fsec:nth-of-type(3) ~ *:not(.fsec){grid-column:1 / -1}
+  html:root[data-skin="host"] #v-add{max-width:1100px!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2227,6 +2292,7 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
         <div class="seg" id="f-pricecur"></div>
         <div class="hint" id="f-tarif"></div>
         <label class="l" for="f-srcsel">Откуда бронь</label><select id="f-srcsel" class="fsel"></select><div id="f-src" hidden></div>
+        <label class="l">Цвет в календаре</label><div class="fcols" id="f-cols" role="radiogroup" aria-label="Цвет в календаре"></div><input type="hidden" id="f-col">
       </div>
       <div class="card fsec">
         <h4 class="fsh">Гость</h4>
@@ -2655,11 +2721,14 @@ function asB(){return{tag:form.tag||"",price:num(form.price)||0,price_cur:form.p
 // the extra details of a booking (Подробнее): read from the form, or what is already in it
 function readX(){const g=id=>$(id)?$(id).value.trim():null;if(g("f-kids")===null)return {...(form.x||{})};
   const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)&&x>0?Math.round(x*100)/100:0};
-  const x={kids:parseInt(g("f-kids"),10)||0,lang:g("f-lang"),tin:g("f-tin"),tout:g("f-tout"),team:g("f-team"),dep:n(g("f-dep")),dep_cur:g("f-depcur")||"MDL",dep_st:g("f-depst"),dep_kept:n(g("f-depkept")),dep_note:g("f-depnote"),com_pct:Math.min(100,n(g("f-compct"))),com:n(g("f-com"))};
+  const x={...(form.x||{}),col:g("f-col")||"",kids:parseInt(g("f-kids"),10)||0,lang:g("f-lang"),tin:g("f-tin"),tout:g("f-tout"),team:g("f-team"),dep:n(g("f-dep")),dep_cur:g("f-depcur")||"MDL",dep_st:g("f-depst"),dep_kept:n(g("f-depkept")),dep_note:g("f-depnote"),com_pct:Math.min(100,n(g("f-compct"))),com:n(g("f-com"))};
   if(!x.dep&&!x.dep_st)delete x.dep_cur;for(const k in x)if(x[k]===""||x[k]===0)delete x[k];return x}
+const RC_SW=["","#fe7f7f","#99e599","#c5e9ff","#80a6ef","#bf7fbf","#ffff80","#ccb299","#fada98","#7f7f7f"];
+function fColsDraw(){const el=$("f-cols");if(!el)return;const v=($("f-col")||{}).value||"";el.innerHTML=RC_SW.map(c=>`<button type="button" role="radio" aria-checked="${c===v}" data-fcol="${c}" title="${c?c:"Авто — по источнику"}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fcol]");if(!t)return;$("f-col").value=t.dataset.fcol;fColsDraw()});
 function comPct(src){const c=cfg.com||{};return +c[src]||0}
 function fillX(){const x=form.x||{},set=(id,v)=>{if($(id))$(id).value=v??""};
-  set("f-kids",x.kids||"");set("f-lang",x.lang||"");set("f-tin",x.tin||"");set("f-tout",x.tout||"");set("f-team",x.team||"");
+  set("f-col",x.col||"");fColsDraw();set("f-kids",x.kids||"");set("f-lang",x.lang||"");set("f-tin",x.tin||"");set("f-tout",x.tout||"");set("f-team",x.team||"");
   set("f-dep",x.dep||"");set("f-depcur",x.dep_cur||"MDL");set("f-depst",x.dep_st||"");set("f-depkept",x.dep_kept||"");set("f-depnote",x.dep_note||"");
   set("f-compct",x.com_pct||(form.id?"":comPct(form.source)||""));set("f-com",x.com||"");
   if($("f-more"))$("f-more").open=!!Object.keys(x).length;xHints()}
@@ -4256,7 +4325,8 @@ const LIGHT=()=>document.documentElement.getAttribute("data-skin")==="host";
 const CH_VAR={"Airbnb":"--ch-airbnb","Booking":"--ch-booking","Прямой":"--ch-direct","Instagram":"--ch-insta","Viber/Telegram":"--ch-msg","Повторный":"--ch-repeat"};
 function barColLight(b){const tg=tagOf(b);if(tg==="cancel")return "var(--ch-closed)";if(tg==="closed")return "var(--ch-closed)";if(tg==="req")return "var(--ch-req)";if(tg==="airbnb"||b.source==="Airbnb"||b.pay==="Airbnb")return "var(--ch-airbnb)";if(tg==="booking")return "var(--ch-booking)";
   const v=CH_VAR[b.source];return v?`var(${v})`:b.source?"var(--ch-other)":"var(--ch-direct)"}
-function barCol(b){const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
+const RC_COL={req:"#99e599",airbnb:"#fe7f7f",booking:"#80a6ef",closed:"#7f7f7f",cancel:"#cfcfcf",direct:"#c5e9ff"};
+function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
 window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view==="cal")renderCal()},200)});
@@ -4288,25 +4358,25 @@ function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfol
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
   calGrps();
-  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:12,md:10,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:11,md:9,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
   const visN=cfg.apts.filter(a=>!calHidden().has(a)).length;
   // fit exactly N days on this device: cell = f(viewport, rail); squares W===H
   const picOn=innerWidth<600?false:calPicOn();
-  const MIN_CELL=28;
-  let Lname=LT?(innerWidth<600?Math.max(92,Math.min(104,Math.round(CW*.25))):Math.max(140,Math.min(180,Math.round(CW*.22))))
+  const MIN_CELL=LT?26:28;
+  let Lname=LT?(innerWidth<600?Math.max(96,Math.min(112,Math.round(CW*.27))):190)
     :(innerWidth<600?Math.max(104,Math.min(132,Math.round(CW*.31))):Math.max(150,Math.min(190,Math.round(CW*.2))));
   // names: shrink rail if needed so N day-columns always fit (narrow phones)
   // light look on a computer: square cells of a fixed size, as many days as fit (RealtyCalendar-like)
-  if(innerWidth>=600){const tgt=(LT?{sm:64,md:86,lg:110}:{sm:60,md:76,lg:96})[sz]||80;days=Math.max(7,Math.floor((CW-(picOn?tgt:Lname))/tgt))}
+  if(innerWidth>=600){const tgt=(LT?{sm:29,md:36,lg:46}:{sm:60,md:76,lg:96})[sz]||36;days=Math.max(7,Math.floor((CW-(picOn?tgt:Lname))/tgt))}
   if(!picOn){const maxL=Math.max(64,CW-days*MIN_CELL);if(Lname>maxL)Lname=maxL}
   // pics rail = 1 cell → cell*(days+1)≈CW; names rail → cell*days≈CW-Lname
   const cell=Math.max(MIN_CELL,picOn?Math.floor(CW/(days+1)):Math.floor((CW-Lname)/days));
   const Lpic=cell, Lw=picOn?Lpic:Lname;
   const P=calP=days;
-  const W=calW=cell, H=LIGHT()?(innerWidth<600?56:56):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
+  const W=calW=cell, H=LIGHT()?(innerWidth<600?32:{sm:27,md:32,lg:40}[sz]||32):(innerWidth<600?Math.max(cell,40):Math.min(cell,64));
   calBar(true);
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>не оплачено</span>`}
   let head=`<div class="sh-head"><div class="sh-corner"><button type="button" id="c-today" class="ctoday" title="Сегодня" aria-label="Сегодня"><b id="c-arr">←</b><span class="ctoday-lbl">Сегодня</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Цены и правила по дням">Цены</button><button type="button" id="c-offer" class="cpm" title="Ссылка-предложение для гостя">Оферта</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
@@ -4358,8 +4428,8 @@ function renderCal(){
       const label=b.tag==="closed"?("Закрыто"+(b.note?" · "+b.note:"")):b.tag==="cancel"?("Отмена · "+(b.guest||"без имени")):LT?[b.guest||"без имени",b.note].filter(Boolean).join(" · "):[b.guest||"без имени",b.phone].filter(Boolean).join(" ");
       // coral look: a stay runs from the middle of the check-in day to the middle of the check-out day (afternoon in, morning out), like Airbnb/Booking
       const hd=0, x0=st<0?0:(st+hd)*W, x1=en>n?n*W:Math.min(n*W,(en+hd)*W);
-      const gap=LT?(innerWidth<600?1:2):4, barW=Math.max(8,x1-x0-gap*2);
-      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${(()=>{if(b.tag==="cancel")return "";if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
+      const gap=LT?0:4, barW=Math.max(8,x1-x0-gap*2);
+      bars+=`<div class="bar${lz?" half":""}${barW<64?" narrow":""}${LT&&barW<120?" short":""}${st<0?" cut-l":""}${en>n?" cut-r":""}${over?" over":""}${b.tag==="closed"?" closed":""}${b.tag==="cancel"?" cancel":""}${payActive(b)&&payState(b).state==="unpaid"?" unp":""}${b.tag==="req"?" req":""}" data-edit="${esc(b.id)}" style="${lz}left:${x0+gap}px;width:${barW}px;background-color:${barCol(b)};--c:${barCol(b)}" title="${esc(label+" · "+dm(b.date)+" → "+dm(endOf(b))+" · "+amounts(b)+((st<0||en>n)?" · в этом месяце "+Math.round(shareOf(b,mon.y,mon.m)*b.nights)+" из "+b.nights+" ночей":""))}">${over?"‼ ":""}${b.verified?`<span class="vk">✓</span>`:""}${bd}<span class="nm">${esc(label)}</span>${(()=>{if(b.tag==="cancel")return "";if(LT){if(!payActive(b))return "";const ps=payState(b),pct=ps.state==="paid"?100:ps.pe?Math.max(0,Math.min(100,Math.round(ps.got/ps.pe*100))):0,sym=ps.cur==="EUR"?"€":ps.cur==="USD"?"$":"";const debt=ps.state==="paid"?0:(ps.left||(b.price?+b.price:0));return (debt?`<span class="amt pst">${esc(fmt0(debt)+sym)}</span>`:"")+(ps.pe||ps.state==="paid"?`<i class="pg"><i style="width:${pct}%"></i></i>`:"")}if(payActive(b)){const ps=payState(b);if(ps.state!=="paid"){const t=ps.state==="unpaid"?(b.price?"не опл. "+fmt0(+b.price)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"не опл."):(ps.left?"ещё "+fmt0(ps.left)+(ps.cur==="EUR"?"€":ps.cur==="USD"?"$":""):"аванс");return `<span class="amt pst">${esc(t)}</span>`}}const cut=false;if(!shortAmt(b))return "";if(barW<64){const k=cut?shareOf(b,mon.y,mon.m):1;return `<span class="amt tiny" title="${esc(shortAmt(b,k))}">${esc(tinyAmt(b,k))}</span>`}if(!cut)return `<span class="amt">${esc(shortAmt(b))}</span>`;const k=shareOf(b,mon.y,mon.m);return `<span class="amt" title="за этот месяц ${esc(shortAmt(b,k))} из ${esc(shortAmt(b))}">${esc(shortAmt(b,k))}</span>`})()}</div>`;
     }
     const cells=dayCells(a,s0,n,W,list);
     const uc=capOf(unitOf(a)),ul=unitLine(a),ug=unitOf(a).group;
@@ -4382,7 +4452,7 @@ function renderCal(){
      el.scrollLeft=go;el.scrollTop=t0;
      calMon();calStick();calAxisLock(el);el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
      // re-fit cell if real width differed from first paint (device chrome / keyboard)
-     const CW2=el.clientWidth||CW,cell2=Math.max(28,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
+     const CW2=el.clientWidth||CW,cell2=Math.max(MIN_CELL,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
      if(cell2!==cell&&!calRefit){calRefit=true;renderCal();calRefit=false}})}
 }
 // Fresha-inspired calendar top bar: ☰ size menu · date range ▾ · bell · account
