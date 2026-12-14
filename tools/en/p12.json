@@ -274,5 +274,16 @@
  "Доходы и расходы": "Income and expenses",
  "Доходы": "Income",
  "Чеки": "Receipts",
- "Оплаты": "Payments"
+ "Оплаты": "Payments",
+ "Объект уйдёт в архив: исчезнет из календаря и статистики, брони сохранятся. Вернуть можно в Настройки": "The property goes to the archive: it leaves the calendar and statistics, bookings stay. Restore it in Settings",
+ "Нажмите корзину у объекта, чтобы отправить его в архив": "Press the bin next to the property to archive it",
+ "Фото видят гости на странице бронирования.": "Guests see the photos on the booking page.",
+ "Открыть историю изменений": "Open change history",
+ "Редактирование объекта": "Edit property",
+ "Адрес и характеристики": "Address and details",
+ "Загрузить фото": "Upload photos",
+ "Архивировать": "Archive",
+ "К календарю": "To calendar",
+ "Фотографии": "Photos",
+ "Служебные": "Internal"
 }

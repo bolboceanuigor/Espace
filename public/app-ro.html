@@ -2316,6 +2316,9 @@ html.rc #app .btn.primary,html.rc .sheet .btn.primary{background:#1a73e8!importa
 html.rc #app .btn.danger,html.rc .sheet .btn.danger{color:#dc3545!important;border-color:#dc3545!important}
 html.rc #app label.l,html.rc .sheet label.l{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:#212529!important;font-weight:400!important}
 .st-big{font-size:30px!important;font-weight:500!important;margin:16px 0 10px!important}
+html.rc .rc-cpg{margin:10px 0 10px 22px}
+.obj-h{font-size:22px!important;margin-bottom:4px!important}.obj-sub{font-size:17px;font-weight:500;margin:0 0 14px;color:#333}.obj-ph img{max-width:320px;border-radius:4px;display:block;margin:8px 0}html.rc #v-obj details.usec{border:0!important;padding:0!important;background:none!important}html.rc #v-obj [data-osec]{margin-bottom:10px}
+html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select{height:34px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2436,6 +2439,8 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
   <section id="v-pr" hidden><div id="pr-body"></div></section>
 
   <section id="v-cm" hidden><div id="cm-body"></div></section>
+
+  <section id="v-obj" hidden><div id="obj-body"></div></section>
 
   <section id="v-cal" hidden>
     <div class="cbar ctopbar" id="c-bar" hidden></div>
@@ -4072,7 +4077,7 @@ function unitRead(a){const num0=id=>{const v=String(($(id)||{}).value||"").repla
   if(u.arr&&u.arr.length===7)u.arr=[];
   Object.keys(u).forEach(k=>{if(u[k]===""||u[k]===0&&["cmin","cpay","cfee","dep","minn","xg","xgFrom","xc","bufB","bufA","lead","maxn","ahead"].includes(k)||u[k]==null||(Array.isArray(u[k])&&!u[k].length)||(k==="beds"&&!Object.keys(u.beds).length))delete u[k]});
   return u}
-async function unitSave(a){const u=unitRead(a);uOpen="";await saveCfg({...cfg,units:{...(cfg.units||{}),[a]:u}},"Salvat");
+async function unitSave(a){const u=unitRead(a);uOpen="";await saveCfg({...cfg,units:{...(cfg.units||{}),[a]:u}},"Salvat");if(view==="obj"){renderObj()}
   // mirror how-to / map into the guest guide when those guide fields are still empty
   try{await gLoad();const g=gGet(a);if(!g)return;g.data=g.data||{};g.data.sec=g.data.sec||{};
     const how=u.how||{};let touch=false;
@@ -4588,10 +4593,11 @@ function renderCal(){
     nS++;const nar=Lw<90,sub=nar&&lvl===2?(nG++,`<div class="sh-grp sh-sub" style="width:${Lw+n*W}px"><b>${esc(label)} · ${list.length}</b></div>`):"";
     return sub+`<div class="sh-row sh-sum lv${lvl}"><button type="button" class="sh-name" data-calfold="${esc(key)}" aria-label="${esc(label)}" title="${esc(label)}"><span>${fold.has(key)?"▸":"▾"}${nar?"":" "+esc(label)+`<small class="cap">${list.length}</small>`}</span></button><div class="sh-tl" style="width:${n*W}px">${c}</div></div>`};
   let lastT=null,nS=0,nRow=0,exH=0;
-  const rq=calQ.trim().toLowerCase();
+  const rq=calQ.trim().toLowerCase();let rcIdx=-1,rcTot=0;const RCP=50;
   for(const a of cfg.apts){
     if(hidU.has(a))continue;
     if(rq&&!a.toLowerCase().includes(rq)&&!(byApt(bookings)[a]||[]).some(b=>String(b.id).toLowerCase()===rq||(b.guest||"").toLowerCase().includes(rq)||(b.phone||"").replace(/\D/g,"").includes(rq.replace(/\D/g,"")||"~")))continue;
+    if(LT){rcIdx++;rcTot++;if(rcIdx<calPg*RCP||rcIdx>=(calPg+1)*RCP)continue}
     if(grouped){const g=unitOf(a).group||"";if(g!==lastG){lastG=g;lastT=null;nG++;rows+=`<div class="sh-grp" style="width:${Lw+n*W}px"><b>${esc(g||"Altele")}${Lw<90&&g&&gUnits[g].length>1?`<span style="text-transform:none;letter-spacing:0;font-weight:500"> · libere pe zile</span>`:""}</b></div>`;if(g&&gUnits[g].length>1)rows+=freeRow(gUnits[g],"Libere",g,1)}
       if(g&&fold.has(g))continue;
       const k=tKey(a);if(k&&k!==lastT){lastT=k;if(tUnits[k].length>1)rows+=freeRow(tUnits[k],ROOMT[unitOf(a).rtype]?ROOMT[unitOf(a).rtype][0]:unitOf(a).rtype,k,2)}
@@ -4622,7 +4628,8 @@ function renderCal(){
     rows+=`<div class="sh-row${ug?" grp":""}${zebra}"${tall?` style="height:${tall}px"`:""}><div class="sh-name" data-aptpage="${esc(a)}" title="${esc([ug,ul].filter(Boolean).join(" · ")||a)}">${calThumb(a)}<span>${esc(LT?a:ug&&a.startsWith(ug+" · ")?a.slice(ug.length+3):ug&&a.startsWith(ug+" ")&&a.length>ug.length+1?a.slice(ug.length+1):a)}${uc?`<small class="cap">👤${uc}</small>`:""}</span><em>${nights}</em></div><div class="sh-tl" data-tl="${esc(a)}" style="width:${n*W}px">${wk}${mLine}${tdMark}${cells}${bars}</div></div>`;
   }
   document.body.classList.toggle("calpm",calPM);
-  $("c-body").innerHTML=`<div class="sh sq sz-${sz}${calPM?" pm":""}${picOn?" pics":" names"}" style="--W:${W}px;--L:${Lw}px;--L-pic:${Lpic}px;--L-name:${Lname}px;--H:${H}px;--cell:${cell}px;--days:${days};--days-w:${n*W}px">${head}${rows}</div>`;$("c-empty").innerHTML=`${!RO&&!bookings.length?`<div class="cal-empty"><b>Încă nicio rezervare</b><p>Apăsați pe un pătrățel liber din calendar — e o rezervare nouă pentru acel apartament și acea zi. Sau legați Airbnb și Booking — rezervările apar singure.</p><div class="cal-empty-a"><button type="button" class="btn primary" data-calnew="1">+ Rezervare nouă</button><button type="button" class="btn" data-setup="ical">Leagă calendarul</button></div></div>`:""}`;
+  $("c-body").innerHTML=`<div class="sh sq sz-${sz}${calPM?" pm":""}${picOn?" pics":" names"}" style="--W:${W}px;--L:${Lw}px;--L-pic:${Lpic}px;--L-name:${Lname}px;--H:${H}px;--cell:${cell}px;--days:${days};--days-w:${n*W}px">${head}${rows}</div>`;const rcPages=LT?Math.ceil(rcTot/RCP):1;if(calPg>=rcPages&&calPg){calPg=0;return renderCal()}
+  $("c-empty").innerHTML=(rcPages>1?`<div class="rc-pages rc-cpg">${Array.from({length:rcPages},(_,i)=>`<button type="button" data-calpg="${i}" class="${i===calPg?"on":""}">${i+1}</button>`).join("")}</div>`:"")+`${!RO&&!bookings.length?`<div class="cal-empty"><b>Încă nicio rezervare</b><p>Apăsați pe un pătrățel liber din calendar — e o rezervare nouă pentru acel apartament și acea zi. Sau legați Airbnb și Booking — rezervările apar singure.</p><div class="cal-empty-a"><button type="button" class="btn primary" data-calnew="1">+ Rezervare nouă</button><button type="button" class="btn" data-setup="ical">Leagă calendarul</button></div></div>`:""}`;
   {const el=$("c-body"),key=todayStr()+"|"+sz+"|"+W+"|"+P+"|"+CW+"|"+(picOn?"p":"n"),keep=calKey===key?el.scrollLeft:null,t0=el.scrollTop;calKey=el.clientWidth?key:null; // hidden (before login): scroll to today on the next paint
    el.style.height="auto";const bodyH=Math.max(HEADH+nRow*H+nG*22+nS*28+exH+2,el.scrollHeight+2);
    const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-navH-8);
@@ -4646,7 +4653,8 @@ const BELL_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function meIni(){return initialsOf((ME&&ME.user&&(ME.user.name||ME.user.email))||"?")}
 
 /* ===== RealtyCalendar toolbar, search, status filter and popovers (light look on a computer) ===== */
-let calQ="",calQT=null;
+let calQ="",calQT=null,calPg=0;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calpg]");if(!t)return;calPg=+t.dataset.calpg;const el=$("c-body"),x=el.scrollLeft;renderCal();el.scrollLeft=x;el.scrollTop=0});
 const rcDesk=()=>LIGHT()&&innerWidth>=860;
 function rcSt(){try{const v=JSON.parse(localStorage.getItem("kv_rcst")||"null");return Array.isArray(v)?v:null}catch(e){return null}}
 function rcVisMonth(){const el=$("c-body");if(!el||!calW)return null;const i=Math.max(0,Math.round(el.scrollLeft/calW)),d=new Date(calS0+i*DAY);return {y:d.getUTCFullYear(),m:d.getUTCMonth()}}
@@ -4658,7 +4666,7 @@ function rcGoT(t){const el=$("c-body");if(!el)return;el.scrollLeft=Math.max(0,Ma
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcgo]");if(!t)return;const v=t.dataset.rcgo;
   if(v==="today"){rcGoT(toT(todayStr()));return}const [y,m]=v.split("-").map(Number);rcGoT(Date.UTC(y,m,1))});
 document.addEventListener("change",e=>{if(e.target.id==="c-rcjump"&&e.target.value)rcGoT(toT(e.target.value))});
-document.addEventListener("input",e=>{if(e.target.id!=="c-q")return;calQ=e.target.value;clearTimeout(calQT);calQT=setTimeout(()=>{const pos=e.target.selectionStart;renderCal();const q=$("c-q");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},250)});
+document.addEventListener("input",e=>{if(e.target.id!=="c-q")return;calQ=e.target.value;calPg=0;clearTimeout(calQT);calQT=setTimeout(()=>{const pos=e.target.selectionStart;renderCal();const q=$("c-q");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},250)});
 function rcPop(html,anchor,wide){let p=$("rcpop");if(!p){p=document.createElement("div");p.id="rcpop";p.setAttribute("role","dialog");document.body.appendChild(p)}
   p.className=wide?"wide":"";p.innerHTML=html;p.hidden=false;const r=anchor.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight;
   let x=Math.min(innerWidth-pw-8,Math.max(8,r.left+Math.min(r.width,240)/2-pw/2)),y=r.top-ph-8;let up=true;if(y<8){y=r.bottom+8;up=false}
@@ -4679,7 +4687,7 @@ function rcAptPop(a,el){const u=unitOf(a),pc=CUR_L[u.pcur||"EUR"]||"";
   rcPop(`<div class="rcp-b rcp-apt"><div><b>Adresa:</b> ${esc([u.group,a].filter(Boolean).join(", "))}</div>${u.bedrooms?`<div><b>Camere:</b> ${esc(u.bedrooms)}</div>`:""}${capOf(u)?`<div><b>Oaspeți:</b> ${capOf(u)}</div>`:""}${u.price?`<div><b>Prețuri:</b></div><div>Preț de bază: ${esc(fmt0(+u.price))} ${esc(pc)}</div>`:""}${u.minn?`<div>Durată min.: ${esc(u.minn)} nopți</div>`:""}${unitLine(a)?`<div class="rcp-n">${esc(unitLine(a))}</div>`:""}
     <div class="rcp-a"><button type="button" class="rclink" data-rcapt="${esc(a)}">Editează</button></div></div>`,el)}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcedit],[data-rcview],[data-rcapt]");if(!t)return;rcPopX();
-  if(t.dataset.rcedit)editB(t.dataset.rcedit);else if(t.dataset.rcview)bookView(t.dataset.rcview);else aptPage(t.dataset.rcapt)});
+  if(t.dataset.rcedit)editB(t.dataset.rcedit);else if(t.dataset.rcview)bookView(t.dataset.rcview);else if(LIGHT()){rcObjOpen(t.dataset.rcapt)}else aptPage(t.dataset.rcapt)});
 const RC_ST=[["book","Rezervare","#fe7f7f"],["cancel","Anulare","#cfcfcf"],["req","Cerere","#99e599"],["closed","Închis","#7f7f7f"]];
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#c-rcview")))return;const cur=rcSt()||(calSt()==="all"?RC_ST.map(x=>x[0]):calSt()==="book"?["book","closed"]:[calSt()]);
   rcPop(`<div class="rcp-b rcv">${RC_ST.map(([k,l,c])=>`<label class="rcv-c" style="--c:${c}"><input type="checkbox" data-rcst="${k}" ${cur.includes(k)?"checked":""}><span>${l}</span></label>`).join("")}
@@ -6400,7 +6408,7 @@ function show(v){document.body.classList.toggle("nofab",RO||!["cal","azi","cln"]
   else if(v==="tasks"){hubMode="tasks";if(clnTab==="cln"||clnTab==="rep")clnTab=ls.get("hubtab2")||"todo";v="cln";navV="tasks"}
   else if(v==="cln"){hubMode="clean";clnTab="cln"}
   view=v;
-  for(const id of ["azi","today","cal","gb","st","dp","pr","cm","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
+  for(const id of ["azi","today","cal","gb","st","dp","pr","cm","obj","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
   document.body.classList.toggle("calmode",v==="cal"); if(v==="cal") window.scrollTo(0,0);
   document.querySelectorAll("#tabs button").forEach(b=>{
     const dv=b.dataset.view;
@@ -6719,6 +6727,30 @@ document.addEventListener("change",e=>{const id=e.target.id;
   if(id==="rcc-sz"){try{localStorage.setItem("kv_calsz3",e.target.value)}catch(x){}toast("Mărimea celulelor salvată");return}
   if(id==="rcc-skin"&&e.target.value==="wow"){try{localStorage.setItem("kv_skin_pick","wow");localStorage.setItem("kv_skin","wow")}catch(x){}location.reload();return}
   if(id==="rcc-pm"){calPM=e.target.checked;try{localStorage.setItem("kv_calpm",calPM?"1":"0")}catch(x){}toast(calPM?"Modul prețuri pornit":"Modul prețuri oprit")}});
+/* ===== RealtyCalendar object editor: left submenu, one section at a time ===== */
+let OBJ={a:"",sec:"main"};
+function rcObjOpen(a){if(!cfg.apts.includes(a))return;OBJ={a,sec:OBJ.a===a?OBJ.sec:"main"};show("obj");renderObj()}
+function renderObj(){const box=$("obj-body");if(!box||!OBJ.a)return;const a=OBJ.a;uOpen=a;
+  box.innerHTML=`<div class="rcs"><nav class="rcs-m" id="obj-m"></nav><div class="rcs-c"><h3 class="rcs-h obj-h">Editarea obiectului "${esc(a)}"</h3><div class="obj-sub" id="obj-sub"></div><div id="obj-f">${unitForm(a)}</div></div></div>`;
+  const f=$("obj-f"),root=f.firstElementChild||f,kids=[...root.children],secs=[];let main=document.createElement("div");main.dataset.osec="main";
+  const firstD=kids.findIndex(k=>k.matches("details.usec"));kids.slice(0,firstD<0?kids.length:firstD).forEach(k=>main.appendChild(k));root.insertBefore(main,root.firstChild);
+  secs.push(["main","Adresă și caracteristici"]);
+  root.querySelectorAll("details.usec").forEach((d,i)=>{d.open=true;const sm=d.querySelector("summary");const l=sm?(sm.childNodes[0]||{}).textContent||sm.textContent:"";d.dataset.osec="d"+i;secs.push(["d"+i,String(l).trim()]);if(sm)sm.hidden=true});
+  const rest=[...root.children].filter(k=>!k.dataset.osec&&!k.classList.contains("actions")&&!k.matches(".ucopy,.cpanel"));const srv=document.createElement("div");srv.dataset.osec="srv";rest.forEach(k=>srv.appendChild(k));const act=root.querySelector(":scope > .actions");root.insertBefore(srv,act||null);secs.push(["srv","De serviciu"]);
+  secs.push(["pho","Fotografii"],["hist","Istoricul modificărilor"],["arch","Arhivează"]);
+  if(!secs.some(x=>x[0]===OBJ.sec))OBJ.sec="main";
+  $("obj-m").innerHTML=`<b class="rcs-t" style="font-size:14px;color:#222">${esc(a)}</b>`+secs.map(([k,l])=>`<button type="button" data-osec="${k}" class="${OBJ.sec===k?"on":""}">${esc(l)}</button>`).join("")+`<button type="button" data-rcnav="cal" style="margin-top:14px">← La calendar</button>`;
+  root.querySelectorAll("[data-osec]").forEach(el=>{if(el.tagName!=="BUTTON")el.hidden=el.dataset.osec!==OBJ.sec});
+  const cur=secs.find(x=>x[0]===OBJ.sec);$("obj-sub").textContent=cur?cur[1]:"";
+  if(OBJ.sec==="pho"){$("obj-sub").innerHTML=`<div class="card"><p class="small" style="margin-top:0">Pozele le văd oaspeții pe pagina de rezervare.</p><div class="obj-ph">${photos[a]?`<img src="${esc(photos[a])}" alt="">`:`<div class="empty">Fără poză</div>`}</div><button type="button" class="rcbtn" data-ophoto="1">Încarcă poze</button></div>`;if(act)act.hidden=true}
+  else if(OBJ.sec==="hist"){$("obj-sub").innerHTML=`<div class="card"><button type="button" class="rcbtn" data-ohist="1">Deschide istoricul modificărilor</button></div>`;if(act)act.hidden=true}
+  else if(OBJ.sec==="arch"){$("obj-sub").innerHTML=`<div class="card"><p style="margin-top:0">Obiectul trece în arhivă: dispare din calendar și statistică, rezervările rămân. Îl puteți readuce în Setări → Obiecte.</p>${RO?"":`<button type="button" class="rcbtn" data-oarch="1" style="color:#dc3545;border-color:#dc3545">Arhivează</button>`}</div>`;if(act)act.hidden=true}
+  if(root.querySelector("#uf-ical-body"))icalLoad(a)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-osec],[data-ophoto],[data-ohist],[data-oarch]");if(!t||!OBJ.a)return;
+  if(t.dataset.osec){OBJ.sec=t.dataset.osec;renderObj();return}
+  if(t.dataset.ophoto){const b=document.querySelector(`[data-uphoto="${CSS.escape(OBJ.a)}"],[data-photo="${CSS.escape(OBJ.a)}"]`);if(b)b.click();else{setSec="apts";show("settings");renderView()}return}
+  if(t.dataset.ohist){auditPage("unit:"+OBJ.a,OBJ.a);return}
+  if(t.dataset.oarch){const del=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);setSec="apts";show("settings");renderView();setTimeout(()=>{const d=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);if(d)d.scrollIntoView({block:"center"});toast("Apăsați coșul de lângă obiect ca să-l arhivați")},120)}},true);
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
@@ -6728,6 +6760,7 @@ function renderView(){try{rcSync()}catch(e){}
   else if(view==="st") renderST();
   else if(view==="dp") renderDP();
   else if(view==="cm") renderCM();
+  else if(view==="obj") renderObj();
   else if(view==="pr") renderPR();
   else if(view==="add"){
     if(addMode==="b"){renderChipsB();renderSegsB();infoB();

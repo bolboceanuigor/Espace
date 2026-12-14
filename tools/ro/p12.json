@@ -274,5 +274,16 @@
  "Доходы и расходы": "Venituri și cheltuieli",
  "Доходы": "Venituri",
  "Чеки": "Bonuri",
- "Оплаты": "Plăți"
+ "Оплаты": "Plăți",
+ "Объект уйдёт в архив: исчезнет из календаря и статистики, брони сохранятся. Вернуть можно в Настройки": "Obiectul trece în arhivă: dispare din calendar și statistică, rezervările rămân. Îl puteți readuce în Setări",
+ "Нажмите корзину у объекта, чтобы отправить его в архив": "Apăsați coșul de lângă obiect ca să-l arhivați",
+ "Фото видят гости на странице бронирования.": "Pozele le văd oaspeții pe pagina de rezervare.",
+ "Открыть историю изменений": "Deschide istoricul modificărilor",
+ "Редактирование объекта": "Editarea obiectului",
+ "Адрес и характеристики": "Adresă și caracteristici",
+ "Загрузить фото": "Încarcă poze",
+ "Архивировать": "Arhivează",
+ "К календарю": "La calendar",
+ "Фотографии": "Fotografii",
+ "Служебные": "De serviciu"
 }
