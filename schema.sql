@@ -719,3 +719,13 @@ CREATE TABLE IF NOT EXISTS room_state (
   by_name TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (org_id, apt)
 );
+
+-- deleted bookings kept 60 days for «Корзина» (restore)
+CREATE TABLE IF NOT EXISTS bookings_trash (
+  id TEXT NOT NULL,
+  org_id TEXT NOT NULL,
+  data TEXT NOT NULL,
+  deleted_at TEXT NOT NULL,
+  deleted_by TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (org_id, id)
+);

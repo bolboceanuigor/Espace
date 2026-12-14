@@ -1660,10 +1660,32 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
       await run(db, "INSERT INTO verify_log(org_id, kind, ref_id, action, who, note, at) VALUES (?,'month',?,?,?,?,?)", O, ym, "open", str(body.who, 50) || c.user.name, note, nowIso()).catch(() => {});
       return json(ym);
     }
+    case "kv_trash_list": {
+      await run(db, "DELETE FROM bookings_trash WHERE org_id = ? AND deleted_at < ?", O, new Date(Date.now() - 60 * 864e5).toISOString()).catch(() => {});
+      const rows = await all(db, "SELECT id, data, deleted_at, deleted_by FROM bookings_trash WHERE org_id = ? ORDER BY deleted_at DESC LIMIT 300", O);
+      return json(rows.map((r: any) => { let d: any = {}; try { d = JSON.parse(r.data) } catch {} return { id: r.id, deleted_at: r.deleted_at, deleted_by: r.deleted_by, apt: d.apt, date: d.date, nights: d.nights, guest: d.guest, phone: d.phone, tag: d.tag, price: d.price, price_cur: d.price_cur, note: d.note, source: d.source }; }).filter((x: any) => allowsApt(c.rights, c.role, x.apt)));
+    }
+    case "kv_trash_restore": {
+      if (!isUuid(body.id)) return json({ message: "bad_id" }, 400);
+      const row = await one(db, "SELECT data FROM bookings_trash WHERE org_id = ? AND id = ?", O, body.id);
+      if (!row) return json({ message: "not_found" }, 404);
+      const d: any = JSON.parse(row.data);
+      if (!allowsApt(c.rights, c.role, d.apt)) return json({ message: "forbidden_apt" }, 403);
+      if (await monthClosed(db, O, d.date)) return CLOSED();
+      if (await one(db, "SELECT id FROM bookings WHERE org_id = ? AND id = ?", O, d.id)) { await run(db, "DELETE FROM bookings_trash WHERE org_id = ? AND id = ?", O, body.id); return json(d.id); }
+      const bcfg = (await getConfig(db, O)) || {};
+      const cols = Object.keys(d).filter((k) => /^[a-z_0-9]+$/.test(k));
+      const got = await insertIfFree(db, bcfg, O, { apt: d.apt, date: d.date, nights: +d.nights || 0, tag: d.tag }, cols, cols.map((k) => (k === "org_id" ? O : d[k])), body.force === true && (c.role === "owner" || c.role === "manager"));
+      if (!got) return json({ message: "taken" }, 409);
+      await run(db, "DELETE FROM bookings_trash WHERE org_id = ? AND id = ?", O, body.id);
+      await audit(db, O, c, "booking", "restore", d.id, bLabel(d), snapOf(d, B_F));
+      return json(d.id);
+    }
     case "kv_delete": {
       if (!isUuid(body.p_id)) return json({ message: "bad_id" }, 400);
       const old = await one(db, "SELECT * FROM bookings WHERE org_id = ? AND id = ?", O, body.p_id); if (await monthClosed(db, O, old?.date)) return CLOSED();
       if (old && !allowsApt(c.rights, c.role, old.apt)) return json({ message: "forbidden_apt" }, 403);
+      if (old) await run(db, "INSERT OR REPLACE INTO bookings_trash (id, org_id, data, deleted_at, deleted_by) VALUES (?, ?, ?, ?, ?)", old.id, O, JSON.stringify(old), nowIso(), String(c.user?.name || c.user?.email || "")).catch(() => {});
       await run(db, "DELETE FROM bookings WHERE org_id = ? AND id = ?", O, body.p_id);
       if (old) await dropStaleCleans(db, O, old.id, null);
       if (old) await audit(db, O, c, "booking", "delete", body.p_id, bLabel(old), snapOf(old, B_F));

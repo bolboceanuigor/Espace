@@ -2458,6 +2458,8 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
 
   <section id="v-obj" hidden><div id="obj-body"></div></section>
 
+  <section id="v-tr" hidden><div id="tr-body"></div></section>
+
   <section id="v-cal" hidden>
     <div class="cbar ctopbar" id="c-bar" hidden></div>
     <div class="cal-legend" id="c-legend" hidden></div>
@@ -2774,7 +2776,7 @@ const catIcon=c=>CAT_ICON[c]||"📌";
 const catCol=c=>CAT_COL[Math.max(0,cfg.categories.indexOf(c))%CAT_COL.length];
 const telDigits=p=>(p||"").replace(/[^\d+]/g,"");
 
-const RO_OK=["kv_load","kv_photos","kv_guides","kv_task_photo","kv_push_key","kv_push_sub","kv_native_sub","kv_native_unsub","billing","bill_invoice","bill_pay","bill_pay_status","auth_me","auth_logout","auth_switch","auth_password","auth_new_org","bk_file_list","bk_file_get","google_link","google_unlink","kv_msg_list","kv_msg_history","kv_msg_preview","kv_ical_list","kv_ical_org","kv_contacts","kv_contact_get","kv_contacts_export","kv_checkin_get","kv_ical_status","kv_guest_invoice_list","kv_discount_list","kv_clean_info","auth_sessions","auth_logout_session","auth_logout_all"];
+const RO_OK=["kv_load","kv_trash_list","kv_photos","kv_guides","kv_task_photo","kv_push_key","kv_push_sub","kv_native_sub","kv_native_unsub","billing","bill_invoice","bill_pay","bill_pay_status","auth_me","auth_logout","auth_switch","auth_password","auth_new_org","bk_file_list","bk_file_get","google_link","google_unlink","kv_msg_list","kv_msg_history","kv_msg_preview","kv_ical_list","kv_ical_org","kv_contacts","kv_contact_get","kv_contacts_export","kv_checkin_get","kv_ical_status","kv_guest_invoice_list","kv_discount_list","kv_clean_info","auth_sessions","auth_logout_session","auth_logout_all"];
 const CHECK_OK=["kv_verify","kv_month_close","kv_month_open"];
 let ME=null, ROLE="", EXPIRED=false;
 const SLUG=(()=>{const h=location.hostname;if(h.endsWith(".espace.md")&&h!=="app.espace.md")return h.slice(0,-".espace.md".length);const APPH=h==="app.espace.md";let c="";try{c=new URLSearchParams(location.search).get("c")||sessionStorage.getItem("es_c")||(APPH?localStorage.getItem("es_c"):"")||""}catch(e){}c=c.toLowerCase().replace(/[^a-z0-9-]/g,"");try{if(c){sessionStorage.setItem("es_c",c);if(APPH)localStorage.setItem("es_c",c)}}catch(e){}return c})();
@@ -6424,7 +6426,7 @@ function show(v){document.body.classList.toggle("nofab",RO||!["cal","azi","cln"]
   else if(v==="tasks"){hubMode="tasks";if(clnTab==="cln"||clnTab==="rep")clnTab=ls.get("hubtab2")||"todo";v="cln";navV="tasks"}
   else if(v==="cln"){hubMode="clean";clnTab="cln"}
   view=v;
-  for(const id of ["azi","today","cal","gb","st","dp","pr","cm","obj","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
+  for(const id of ["azi","today","cal","gb","st","dp","pr","cm","obj","tr","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
   document.body.classList.toggle("calmode",v==="cal"); if(v==="cal") window.scrollTo(0,0);
   document.querySelectorAll("#tabs button").forEach(b=>{
     const dv=b.dataset.view;
@@ -6609,7 +6611,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.id==="rc-add"||t.id==="rc-acc"){const m=$(t.id+"m");const was=m.hidden;document.querySelectorAll(".rc-menu").forEach(x=>x.hidden=true);m.hidden=!was;return}
   document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);document.documentElement.classList.remove("rc-open");
   if(t.id==="rc-bell"){const ob=$("open-bell");if(ob)ob.click();return}
-  if(t.id==="rc-trash"){GB.tab="b";GB.bst="cancel";show("gb");renderView();rcSync();return}
+  if(t.id==="rc-trash"){TR=null;show("tr");renderView();rcSync();return}
   if(t.dataset.rcout){logout();return}
   if(t.dataset.rcadd){const k=t.dataset.rcadd;if(RO){toast("View-only");return}if(k==="b"){newB(cfg.apts[0]||"",todayStr())}else if(k==="e"){rceOpen()}else{setSec="apts";show("settings");renderView()}rcSync();return}
   const v=t.dataset.rcnav;e.preventDefault();
@@ -6701,7 +6703,7 @@ document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.
   const b=RF.b,ds=t.dataset;
   if(ds.rcfx){rcfClose();return}
   if(t.id==="rcf-save"){rcfSave();return}
-  if(t.id==="rcf-del"){askDel("Delete booking?",esc(b.guest||"no name")+" · "+esc(b.apt)+" · "+dm(b.date),async()=>{try{await api("kv_delete",{p_id:b.id});await reload();rcfClose();toast("Deleted");if(view==="cal")renderCal();else renderView()}catch(x){toast("Failed")}},"Delete");return}
+  if(t.id==="rcf-del"){askDel("Delete booking?",esc(b.guest||"no name")+" · "+esc(b.apt)+" · "+dm(b.date),async()=>{try{await api("kv_delete",{p_id:b.id});await reload();rcfClose();toast("Booking moved to trash — restorable for 60 days");if(view==="cal")renderCal();else renderView()}catch(x){toast("Failed")}},"Delete");return}
   rcfRead();
   if(ds.rcftab){RF.tab=ds.rcftab;rcfDraw();return}
   if(ds.rcfcol!=null){b.x={...(b.x||{}),col:ds.rcfcol};rcfDraw();return}
@@ -6850,6 +6852,15 @@ async function gbGuests(box){if(!GBG){box.innerHTML+=`<div class="empty">Uploadi
   box.innerHTML+=`<div class="gb-bar"><input type="search" id="gb-q" value="${esc(GB.q)}" placeholder="Guest name, phone or email" class="gb-q" style="margin-left:0">${RO?"":`<button type="button" class="rcbtn" data-gbct="1" style="margin-left:auto">All contacts, merge, CSV</button>`}</div>
    <div class="gb-tw"><table class="gb-tb"><thead><tr><th>Guest</th><th>Phone</th><th>Email</th><th class="r">Bookings</th><th class="r">Paid</th><th>Last stay</th><th>Flag</th></tr></thead><tbody>${rows.map(c=>`<tr data-gbcto="${esc(c.id)}"><td>${esc(c.name||"no name")}</td><td>${esc(c.phone||"")}</td><td>${esc(c.email||"")}</td><td class="r">${c.n||0}</td><td class="r">${fmt0(c.paid||0)} €</td><td>${c.last?esc(fdy(c.last)):""}</td><td>${c.flag?`<span class="${c.flag==="block"?"red":""}">${esc(CT_FLAG[c.flag]||c.flag)}</span>`:""}</td></tr>`).join("")||`<tr><td colspan="7" class="mut">No guests yet</td></tr>`}</tbody></table></div>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gbcto]");if(!t)return;contactsPage().then(()=>ctOpen(t.dataset.gbcto))});
+
+/* ===== Trash: deleted bookings, restore within 60 days ===== */
+let TR=null;
+async function renderTR(){const box=$("tr-body");if(!box)return;if(!TR){box.innerHTML=`<h2 class="ptitle">Trash</h2><div class="empty">Uploading…</div>`;try{TR=await api("kv_trash_list")||[]}catch(e){TR=[]}if(view!=="tr")return}
+  box.innerHTML=`<h2 class="ptitle">Trash</h2><div class="gb-bar"><span style="font-size:13px">Deleted bookings are kept 60 days. They can be restored if the dates are still free.</span></div>
+  <div class="gb-tw"><table class="gb-tb"><thead><tr><th>Deleted</th><th>Deleted by</th><th>Unit</th><th>Check-in</th><th>Check-out</th><th>Guest</th><th>Phone</th><th class="r">Amount</th><th></th></tr></thead><tbody>${TR.map(b=>`<tr><td>${esc(fdtS(b.deleted_at))}</td><td>${esc(b.deleted_by||"")}</td><td>${esc(b.apt||"")}</td><td>${esc(dm(b.date))}</td><td>${b.nights?esc(dm(fromT(toT(b.date)+b.nights*DAY))):""}</td><td>${esc(b.tag==="closed"?"Closed":b.guest||"")}</td><td>${esc(b.phone||"")}</td><td class="r">${b.price?esc(fmt0(+b.price)+" "+(CUR_L[b.price_cur||"EUR"]||"")):""}</td><td>${RO?"":`<button type="button" class="rcbtn" data-trrest="${esc(b.id)}">Restore</button>`}</td></tr>`).join("")||`<tr><td colspan="9" class="mut">Trash is empty</td></tr>`}</tbody></table></div>`}
+async function trRestore(id,force){try{await api("kv_trash_restore",{id,force:!!force});await reload();TR=null;toast("Booking restored");renderTR()}
+  catch(e){if(e.code==="taken"){if(ROLE==="owner"||ROLE==="manager")askDel("These dates are already taken","This property already has another booking on these nights. Restore anyway (overbooking)?",()=>trRestore(id,true),"Restore");else toast("These dates are already taken");return}toast("Could not restore")}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-trrest]");if(t)trRestore(t.dataset.trrest)});
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
@@ -6860,6 +6871,7 @@ function renderView(){try{rcSync()}catch(e){}
   else if(view==="dp") renderDP();
   else if(view==="cm") renderCM();
   else if(view==="obj") renderObj();
+  else if(view==="tr") renderTR();
   else if(view==="pr") renderPR();
   else if(view==="add"){
     if(addMode==="b"){renderChipsB();renderSegsB();infoB();

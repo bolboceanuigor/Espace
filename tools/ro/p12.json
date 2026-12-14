@@ -339,5 +339,14 @@
  "Выберите статью": "Alegeți categoria",
  "Расход добавлен": "Cheltuială adăugată",
  "Статья расхода": "Categoria cheltuielii",
- "Отметка": "Marcaj"
+ "Отметка": "Marcaj",
+ "На эти ночи в объекте уже есть другая бронь. Восстановить всё равно (овербукинг)?": "Pe aceste nopți obiectul are deja altă rezervare. Restabilim oricum (overbooking)?",
+ "Удалённые брони хранятся 60 дней. Восстановить можно, если даты ещё свободны.": "Rezervările șterse se păstrează 60 de zile. Se pot restabili dacă datele sunt încă libere.",
+ "Бронь в корзине — восстановить можно 60 дней": "Rezervarea e în coș — se poate restabili 60 de zile",
+ "Не удалось восстановить": "Nu s-a putut restabili",
+ "Эти даты уже заняты": "Aceste date sunt deja ocupate",
+ "Бронь восстановлена": "Rezervare restabilită",
+ "Корзина пуста": "Coșul e gol",
+ "Восстановить": "Restabilește",
+ "Кто удалил": "Cine a șters"
 }

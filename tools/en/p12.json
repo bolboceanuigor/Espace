@@ -339,5 +339,14 @@
  "Выберите статью": "Choose a category",
  "Расход добавлен": "Expense added",
  "Статья расхода": "Expense category",
- "Отметка": "Flag"
+ "Отметка": "Flag",
+ "На эти ночи в объекте уже есть другая бронь. Восстановить всё равно (овербукинг)?": "This property already has another booking on these nights. Restore anyway (overbooking)?",
+ "Удалённые брони хранятся 60 дней. Восстановить можно, если даты ещё свободны.": "Deleted bookings are kept 60 days. They can be restored if the dates are still free.",
+ "Бронь в корзине — восстановить можно 60 дней": "Booking moved to trash — restorable for 60 days",
+ "Не удалось восстановить": "Could not restore",
+ "Эти даты уже заняты": "These dates are already taken",
+ "Бронь восстановлена": "Booking restored",
+ "Корзина пуста": "Trash is empty",
+ "Восстановить": "Restore",
+ "Кто удалил": "Deleted by"
 }

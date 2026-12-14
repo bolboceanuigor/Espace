@@ -105,5 +105,17 @@ ok((await call("kv_load", {}, { slug: A.slug, token: "x".repeat(64) })).status =
 // 10. a viewer cannot write
 ok((await call("kv_save", { b: B({ apt: "A2", date: "2027-06-01" }) }, { slug: A.slug, token: "" })).status === 401, "no session, no writing");
 
+// 11. trash: a deleted booking can be restored, and not over a new booking
+const tb = await call("kv_save", { b: B({ apt: "A2", date: "2027-08-01", nights: 2, guest: "TEST Trash" }) }, A);
+await call("kv_delete", { p_id: tb.j }, A);
+const tl = await call("kv_trash_list", {}, A);
+ok(tl.status === 200 && tl.j.some((x) => x.id === tb.j && x.guest === "TEST Trash"), "deleted booking is in the trash");
+ok((await call("kv_trash_list", {}, C)).j.every((x) => x.id !== tb.j), "company B does not see company A's trash");
+const blocker = await call("kv_save", { b: B({ apt: "A2", date: "2027-08-02", nights: 1, guest: "TEST Blocker" }) }, A);
+ok((await call("kv_trash_restore", { id: tb.j }, A)).status === 409, "restore refused when the nights are taken");
+await call("kv_delete", { p_id: blocker.j }, A);
+const rs = await call("kv_trash_restore", { id: tb.j }, A);
+ok(rs.status === 200 && sql(`SELECT guest FROM bookings WHERE id = '${tb.j}'`)[0]?.guest === "TEST Trash", "restored booking is back with the same id");
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
