@@ -2225,6 +2225,51 @@ html:root[data-skin="host"] .sh-corner .rcq ~ .ctoday{display:none!important}
 .st-bar{height:8px;background:#f1f3f5;border-radius:4px;overflow:hidden}.st-bar i{display:block;height:100%;background:#1a73e8}
 .st-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px}.st-cats div{font-size:13px}.st-cats span{color:#555;display:block}.st-cats b{display:block;margin:2px 0 4px}
 #v-st .gb-seg button[aria-pressed="true"],#v-gb .gb-seg button[aria-pressed="true"]{background:#fff!important;color:#222!important;box-shadow:inset 0 0 0 2px #1a73e8!important}
+
+.dp-row{display:grid;grid-template-columns:110px minmax(200px,1fr) minmax(160px,1.2fr) auto;gap:14px;padding:12px;border-top:1px solid #eee;font-size:13px;align-items:start;cursor:pointer}.dp-row:hover{background:#fafbfc}
+.dp-a{display:flex;align-items:center;gap:6px;color:#333}.dp-o b{display:block}.dp-o a{color:#1a73e8;text-decoration:none;display:block;margin:2px 0}.dp-n{color:#555;white-space:pre-wrap;max-height:54px;overflow:hidden}.dp-x{display:flex;gap:6px}
+.dp-sec{border:1px solid #e3e3e3;border-radius:4px;margin-bottom:14px;overflow:hidden}.dp-sec .gb-day{border-top:0;font-weight:600}
+@media (max-width:859px){.dp-row{grid-template-columns:1fr}}
+
+/* ================= RealtyCalendar SHELL (html.rc = light look) ================= */
+#rc-side,#rc-top{display:none}
+html.rc body{background:#fff;font-family:Ubuntu,Roboto,"Segoe UI",Arial,sans-serif;color:#212529}
+html.rc #app > header.top,html.rc #hdr-space,html.rc nav.tabs,html.rc #fab,html.rc #c-grps,html.rc #c-bar .ctop,html.rc #c-legend{display:none!important}
+html.rc #rc-side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:140px;background:#f8f9fb;z-index:40;padding:0 0 10px;box-sizing:border-box}
+html.rc .rc-logo{display:flex;align-items:center;gap:7px;height:56px;padding:0 12px;text-decoration:none;color:#222;font-weight:700;font-size:12.5px;line-height:1.1}html.rc .rc-logo img{width:30px;height:30px;border-radius:6px}html.rc .rc-logo span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html.rc .rc-nav{display:flex;flex-direction:column;gap:2px;padding:6px 0}html.rc .rc-nav2{margin-top:auto}
+html.rc .rc-nav button{display:flex;align-items:center;gap:9px;border:0;background:none;color:#1a73e8;font:inherit;font-size:14.5px;line-height:1.1;padding:8px 10px 8px 14px;text-align:left;cursor:pointer}html.rc .rc-nav button svg{flex:none;width:18px;height:18px}
+html.rc .rc-nav button.on{color:#222;font-weight:500}html.rc .rc-nav button:hover{background:#eef2f8}
+html.rc #rc-top{display:flex;align-items:center;gap:22px;position:fixed;top:0;left:140px;right:0;height:56px;background:#fff;z-index:39;padding:0 20px 0 16px;box-sizing:border-box}
+html.rc .rc-ham{display:none;border:0;background:none;padding:6px;color:#333}
+html.rc .rc-help{display:flex;flex-direction:column;font-size:12px;line-height:1.35}html.rc .rc-help a{color:#222;text-decoration:none}html.rc .rc-help small{color:#555;font-size:12px}
+html.rc .rc-sp{flex:1}
+html.rc .rc-tb{display:flex;align-items:center;gap:6px;border:0;background:none;color:#222;font:inherit;font-size:14.5px;cursor:pointer;padding:4px;position:relative}html.rc .rc-tb svg{width:20px;height:20px}
+html.rc .rc-badge{position:absolute;top:-2px;right:-4px;background:#f5a623;color:#fff;font-style:normal;font-size:10px;border-radius:8px;padding:0 4px;line-height:14px}
+html.rc .rc-dd{position:relative}html.rc .rc-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:180px;padding:4px 0;z-index:50}html.rc .rc-menu[hidden]{display:none}
+html.rc .rc-menu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:8px 14px;color:#1a73e8;cursor:pointer}html.rc .rc-menu button:hover{background:#f3f6fb}
+html.rc #app{padding-left:140px!important;padding-top:56px!important;box-sizing:border-box}
+html.rc #app .wrap,html.rc #app main{max-width:none!important;padding:0 20px 30px!important;margin:0!important}
+html.rc body.calmode #app .wrap,html.rc body.calmode #app main{padding:0!important}
+html.rc .ptitle{font-size:19px!important;font-weight:500!important;letter-spacing:0!important;margin:10px 0 14px!important;color:#212529}
+/* calendar in the shell: no Espace group rows / free rows, RC month line, envelope on names */
+html.rc .sh .sh-grp,html.rc .sh .sh-row.sh-sum{display:none!important}
+html.rc #c-bar{position:static!important;background:#fff;border:0!important;box-shadow:none!important;padding:0!important}
+html.rc .crc{border-top:0!important;padding:4px 16px 6px 26px!important}
+html.rc .sh.sq .sh-name::after{content:"";flex:none;width:16px;height:12px;margin-left:auto;margin-right:6px;background:no-repeat center/16px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%231a73e8' stroke-width='2'%3E%3Crect x='1.5' y='1.5' width='21' height='15' rx='2'/%3E%3Cpath d='m2 3 10 7 10-7'/%3E%3C/svg%3E")}
+html.rc .sh.sq .sh-name{display:flex!important;align-items:center!important}
+html.rc .rc-pages{display:flex;gap:0;margin:10px 0}html.rc .rc-pages button{border:1px solid #dee2e6;background:#fff;color:#1a73e8;font:inherit;font-size:14px;padding:6px 12px;margin-left:-1px;cursor:pointer}html.rc .rc-pages button.on{background:#1a73e8;color:#fff;border-color:#1a73e8}html.rc .rc-pages button:first-child{border-radius:3px 0 0 3px}html.rc .rc-pages button:last-child{border-radius:0 3px 3px 0}
+/* channel manager */
+.cm-wrap{display:grid;grid-template-columns:minmax(320px,560px) 1fr;gap:28px;align-items:start}.cm-h{display:grid;grid-template-columns:1fr 1fr;font-size:13px;padding:6px 4px;border-bottom:1px solid #eee}
+.cm-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 4px;border-bottom:1px solid #eee;font-size:13px;align-items:center}.cm-r a{color:#1a73e8;text-decoration:none}.cm-ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cm-b{background:#e8f5e9;color:#2e7d32;border-radius:3px;padding:1px 6px;font-size:12px}.cm-b.bad{background:#fdecea;color:#c62828}.cm-plus{border:1px solid #1a73e8;color:#1a73e8;background:#fff;border-radius:12px;font-size:11px;padding:1px 8px;cursor:pointer}.cm-n{background:#eee;border-radius:8px;padding:0 6px;font-size:11px;color:#555}
+.cm-ad{background:linear-gradient(120deg,#2b6cf0,#45a6ff);color:#fff;border-radius:6px;padding:22px;text-align:center}.cm-ad p{font-size:13px;opacity:.95}.cm-ad .rcbtn{border-color:#fff}
+@media (max-width:859px){
+  html.rc #rc-side{transform:translateX(-100%);transition:transform .2s;width:220px;box-shadow:0 0 30px rgba(0,0,0,.2)}html.rc.rc-open #rc-side{transform:none}
+  html.rc #rc-top{left:0;gap:12px}html.rc .rc-ham{display:block}html.rc .rc-help,html.rc .rc-tb span{display:none}
+  html.rc #app{padding-left:0!important}.cm-wrap{grid-template-columns:1fr}
+}
+html.rc .rc-mrow{display:flex;height:16px;font-size:10px;color:#666}html.rc .rc-mrow>div{flex:none;border-left:1px solid #ddd;box-sizing:border-box}html.rc .rc-mrow span{position:sticky;left:calc(var(--L) + 4px);padding-left:4px;white-space:nowrap;line-height:16px}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2270,6 +2315,35 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
 </div></section>
 
 <div id="app" hidden>
+<aside id="rc-side" aria-label="Меню">
+  <a class="rc-logo" href="#" data-rcnav="cal"><img src="/icon-192.png" alt=""><span id="rc-org">espace</span></a>
+  <nav class="rc-nav">
+    <button type="button" data-rcnav="cal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2"/></svg><span>Календарь</span></button>
+    <button type="button" data-rcnav="gb"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 9-9M16 6l2.5 2.5M14 8l2 2"/></svg><span>Гости и брони</span></button>
+    <button type="button" data-rcnav="pr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c.5-3.3 3-5.5 6-5.5s5.5 2.2 6 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M17.5 13.5c2 .3 3.3 2 3.6 4.5"/></svg><span>Партнеры</span></button>
+    <button type="button" data-rcnav="cm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6M4 12h6M4 18h6"/><circle cx="12" cy="12" r="1.5"/><path d="M13.5 12H20M17 9l3 3-3 3"/></svg><span>Менеджер каналов</span></button>
+    <button type="button" data-rcnav="st"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span>Статистика</span></button>
+    <button type="button" data-rcnav="fin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M9 5h10v10"/><path d="M5 9V5h4"/></svg><span>Отчеты</span></button>
+    <button type="button" data-rcnav="dp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span>Залоги</span></button>
+  </nav>
+  <nav class="rc-nav rc-nav2">
+    <button type="button" data-rcnav="settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Настройки</span></button>
+    <button type="button" data-rcnav="kb"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg><span>База знаний</span></button>
+    <button type="button" data-rcnav="upd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Обновления</span></button>
+  </nav>
+</aside>
+<div id="rc-top">
+  <button type="button" class="rc-ham" id="rc-ham" aria-label="Меню"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="rc-help"><a href="mailto:support@espace.md">support@espace.md</a><small>Написать в техподдержку</small></span>
+  <span class="rc-sp"></span>
+  <button type="button" class="rc-tb" id="rc-bell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-bell-n" hidden></i></button>
+  <button type="button" class="rc-tb" id="rc-trash"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Корзина</span></button>
+  <div class="rc-dd"><button type="button" class="rc-tb" id="rc-add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg><span>Добавить…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button>
+    <div class="rc-menu" id="rc-addm" hidden><button type="button" data-rcadd="b">Добавить бронь</button><button type="button" data-rcadd="o">Добавить объект</button><button type="button" data-rcadd="e">Добавить расход</button></div></div>
+  <div class="rc-dd"><button type="button" class="rc-tb" id="rc-acc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="rc-accn"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button>
+    <div class="rc-menu" id="rc-accm" hidden><button type="button" data-rcnav="settings">Настройки</button><button type="button" data-rcout="1">Выйти</button></div></div>
+</div>
+
 <header class="top"><div class="top-in">
   <div class="brand"><img src="/logo-64.png" alt=""><span id="org-name">espace.md</span></div>
   <div class="month" id="monthbox"><button id="mprev" aria-label="Предыдущий месяц">‹</button><span id="mlabel"></span><button id="mnext" aria-label="Следующий месяц">›</button></div>
@@ -2288,7 +2362,9 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
     <button data-view="azi" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Брони</button>
     <button data-view="cal" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календарь</button>
     <button data-view="gb" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>Гости и брони</button>
+    <button data-view="pr" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14c2.3.3 3.8 2.3 4.2 5"/></svg>Партнеры</button>
     <button data-view="st" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Статистика</button>
+    <button data-view="dp" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Залоги</button>
     <button data-view="cln" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 9 13"/><path d="M5 14h10l2 7H3z"/><path d="M8 17v4M12 17v4"/></svg>Уборки</button>
     <button data-view="today" class="tab-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 7v5l3 2"/></svg>Смена</button>
     <button data-view="tasks" class="tab-dk"><span class="tabic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><i id="tab-badge-dk" hidden></i></span>Дела</button>
@@ -2309,6 +2385,11 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
   <section id="v-gb" hidden><div id="gb-body"></div></section>
 
   <section id="v-st" hidden><div id="st-body"></div></section>
+
+  <section id="v-dp" hidden><div id="dp-body"></div></section>
+  <section id="v-pr" hidden><div id="pr-body"></div></section>
+
+  <section id="v-cm" hidden><div id="cm-body"></div></section>
 
   <section id="v-cal" hidden>
     <div class="cbar ctopbar" id="c-bar" hidden></div>
@@ -4241,7 +4322,7 @@ const CAL_ST=[["all","Все"],["book","Брони"],["req","Заявки"],["ca
 function calSt(){try{const v=localStorage.getItem("kv_calst")||"all";return CAL_ST.some(x=>x[0]===v)?v:"all"}catch(e){return"all"}}
 /* size = how many days fit on screen (Realty-style); cell side is derived from viewport */
 const CAL_SZ={sm:{days:10,label:"Маленький"},md:{days:9,label:"Обычный"},lg:{days:7,label:"Крупный"}};
-function calSz(){try{const v=localStorage.getItem("kv_calsz3")||"md";return CAL_SZ[v]?v:"md"}catch(e){return"md"}}
+function calSz(){try{const v=localStorage.getItem("kv_calsz3")||(LIGHT()?"sm":"md");return CAL_SZ[v]?v:"md"}catch(e){return"md"}}
 function calSzBtns(){const sz=calSz();return `<div class="cbsz" role="group" aria-label="Размер календаря">${[["sm","Маленький"],["md","Обычный"],["lg","Крупный"]].map(([k,l])=>`<button type="button" class="cbsz-b" data-calsz="${k}" aria-pressed="${sz===k}" title="${l} · ${CAL_SZ[k].days} дней"><i class="cbsz-i ${k}"></i><span>${l}</span></button>`).join("")}</div>`}
 /* Hostfully: photos in circles (default); tap → retract photo, expand name text */
 const mono=a=>{const u=(cfg.units||{})[a]||{};if((u.kind==="room"||u.kind==="bed"||u.kind==="dorm")&&/·|\s\d/.test(String(a))){const m=String(a).match(/(\S+)\s*$/);if(m)return m[1].slice(0,4).toUpperCase()}const tk=String(a).replace(/[^\p{L}\p{N} ]/gu," ").trim().split(/\s+/),w=tk.filter(x=>/^\p{L}/u.test(x)),nr=tk.find(x=>/^\d/.test(x));if(nr&&w.length)return (w[0][0]+nr).slice(0,3).toUpperCase();return ((w.length>1?w[0][0]+w[1][0]:(w[0]||String(a)).slice(0,2))||"?").toUpperCase()};
@@ -4415,7 +4496,7 @@ function renderCal(){
   const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?{sm:11,md:9,lg:7}:{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=box.clientWidth||innerWidth;
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
-  const HEADH=LT?(sz==="lg"?64:sz==="sm"?50:58):(sz==="lg"?84:sz==="sm"?68:76);
+  const HEADH=LT?(sz==="lg"?80:sz==="sm"?66:74):(sz==="lg"?84:sz==="sm"?68:76);
   const visN=cfg.apts.filter(a=>!calHidden().has(a)).length;
   // fit exactly N days on this device: cell = f(viewport, rail); squares W===H
   const picOn=innerWidth<600?false:calPicOn();
@@ -4435,6 +4516,7 @@ function renderCal(){
   const leg=$("c-legend");if(leg){leg.hidden=innerWidth<860;leg.innerHTML=TAGS.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")+`<span><i class="lg-unp"></i>не оплачено</span>`}
   let head=`<div class="sh-head"><div class="sh-corner">${LT&&innerWidth>=860?`<label class="rcq"><input type="search" id="c-q" value="${esc(calQ)}" placeholder="Поиск по ID, названию" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>`:""}<button type="button" id="c-today" class="ctoday" title="Сегодня" aria-label="Сегодня"><b id="c-arr">←</b><span class="ctoday-lbl">Сегодня</span><span class="ctoday-ico" aria-hidden="true">${CAL_I}</span></button>${RO||LT?"":`<button type="button" id="c-pm" class="cpm" aria-pressed="${calPM}" title="Цены и правила по дням">Цены</button><button type="button" id="c-offer" class="cpm" title="Ссылка-предложение для гостя">Оферта</button>`}</div><div class="sh-hcol">${LT?"":`<div class="sh-mons"><div class="cmonc" style="width:${P*W}px">${CAL_I}</div></div>`}`;
   {const segs=[];for(let i=0;i<n;i++){const d=new Date(s0+i*DAY),k=d.getUTCFullYear()*12+d.getUTCMonth();if(!segs.length||segs[segs.length-1].k!==k)segs.push({k,m:d.getUTCMonth(),y:d.getUTCFullYear(),len:0,at:i});segs[segs.length-1].len++}
+   if(LT)head+=`<div class="rc-mrow" style="width:${n*W}px">${segs.map(g=>`<div style="width:${g.len*W}px"><span>${MONTHS[g.m]}, ${g.y}</span></div>`).join("")}</div>`;
    head+=`<div class="sh-days">`;
    var mLine=segs.slice(1).map(g=>`<i class="mline" style="left:${g.at*W}px"></i>`).join(""),mStarts=new Set(segs.slice(1).map(g=>g.at))}
   let wk="";
@@ -4491,7 +4573,7 @@ function renderCal(){
     const uc=capOf(unitOf(a)),ul=unitLine(a),ug=unitOf(a).group;
     const zebra=rowI%2?" z1":" z0";rowI++;
     const tall=isD(a)&&lanes>2?Math.max(H,lanes*15+6):0;if(tall)exH+=tall-H;
-    rows+=`<div class="sh-row${ug?" grp":""}${zebra}"${tall?` style="height:${tall}px"`:""}><div class="sh-name" data-aptpage="${esc(a)}" title="${esc([ug,ul].filter(Boolean).join(" · ")||a)}">${calThumb(a)}<span>${esc(ug&&a.startsWith(ug+" · ")?a.slice(ug.length+3):ug&&a.startsWith(ug+" ")&&a.length>ug.length+1?a.slice(ug.length+1):a)}${uc?`<small class="cap">👤${uc}</small>`:""}</span><em>${nights}</em></div><div class="sh-tl" data-tl="${esc(a)}" style="width:${n*W}px">${wk}${mLine}${tdMark}${cells}${bars}</div></div>`;
+    rows+=`<div class="sh-row${ug?" grp":""}${zebra}"${tall?` style="height:${tall}px"`:""}><div class="sh-name" data-aptpage="${esc(a)}" title="${esc([ug,ul].filter(Boolean).join(" · ")||a)}">${calThumb(a)}<span>${esc(LT?a:ug&&a.startsWith(ug+" · ")?a.slice(ug.length+3):ug&&a.startsWith(ug+" ")&&a.length>ug.length+1?a.slice(ug.length+1):a)}${uc?`<small class="cap">👤${uc}</small>`:""}</span><em>${nights}</em></div><div class="sh-tl" data-tl="${esc(a)}" style="width:${n*W}px">${wk}${mLine}${tdMark}${cells}${bars}</div></div>`;
   }
   document.body.classList.toggle("calpm",calPM);
   $("c-body").innerHTML=`<div class="sh sq sz-${sz}${calPM?" pm":""}${picOn?" pics":" names"}" style="--W:${W}px;--L:${Lw}px;--L-pic:${Lpic}px;--L-name:${Lname}px;--H:${H}px;--cell:${cell}px;--days:${days};--days-w:${n*W}px">${head}${rows}</div>`;$("c-empty").innerHTML=`${!RO&&!bookings.length?`<div class="cal-empty"><b>Пока нет броней</b><p>Нажмите на свободный квадратик в календаре — это новая бронь на эту квартиру и дату. Или подключите Airbnb и Booking — брони появятся сами.</p><div class="cal-empty-a"><button type="button" class="btn primary" data-calnew="1">+ Новая бронь</button><button type="button" class="btn" data-setup="ical">Подключить календарь</button></div></div>`:""}`;
@@ -6264,7 +6346,7 @@ function show(v){document.body.classList.toggle("nofab",RO||!["cal","azi","cln"]
   else if(v==="tasks"){hubMode="tasks";if(clnTab==="cln"||clnTab==="rep")clnTab=ls.get("hubtab2")||"todo";v="cln";navV="tasks"}
   else if(v==="cln"){hubMode="clean";clnTab="cln"}
   view=v;
-  for(const id of ["azi","today","cal","gb","st","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
+  for(const id of ["azi","today","cal","gb","st","dp","pr","cm","add","cln","exp","fin","menu","shifts","settings","verify"]) $("v-"+id).hidden=id!==v;
   document.body.classList.toggle("calmode",v==="cal"); if(v==="cal") window.scrollTo(0,0);
   document.querySelectorAll("#tabs button").forEach(b=>{
     const dv=b.dataset.view;
@@ -6397,13 +6479,86 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.stexp){show("add");setMode("e");renderView();return}
   if(t.dataset.steedit){const x=expenses.find(z=>z.id===t.dataset.steedit);if(x&&typeof editE==="function")editE(x.id)}});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="st-per"){ST.per=e.target.value;renderST()}else if(id==="st-by"){ST.by=e.target.value;renderST()}else if(id==="st-grp"){ST.grp=e.target.value;renderST()}else if(id==="st-from"){ST.from=e.target.value;renderST()}else if(id==="st-to"){ST.to=e.target.value;renderST()}});
-function renderView(){
+
+/* ===== Deposits + Partners / blacklist pages (RealtyCalendar clone) ===== */
+function dpRow(b,act){const x=b.x||{},cur=CUR_L[x.dep_cur||"MDL"]||"";
+  return `<div class="dp-row" data-gbv="${esc(b.id)}"><div class="dp-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg> ${esc(fmt0(+x.dep||0))} ${esc(cur)}</div>
+    <div class="dp-o"><b>${esc(b.apt)}</b><a href="#" data-gbe="${esc(b.id)}">${esc(gbPer(b).replace(/ \(.*/,""))}</a><div>${esc(b.guest||"")}</div></div><div class="dp-n">${esc(b.note||"")}</div><div class="dp-x">${act}</div></div>`}
+function renderDP(){const box=$("dp-body");if(!box)return;const td=todayStr();
+  const live=bookings.filter(b=>soldStay(b)&&endOf(b)>=td).sort((a,b)=>a.date.localeCompare(b.date));
+  const none=live.filter(b=>!(+(b.x||{}).dep)),held=bookings.filter(b=>(b.x||{}).dep_st==="held"&&+(b.x||{}).dep).sort((a,b)=>a.date.localeCompare(b.date)),
+    asked=live.filter(b=>+(b.x||{}).dep&&!(b.x||{}).dep_st),hist=bookings.filter(b=>["back","kept"].includes((b.x||{}).dep_st)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  const A=b=>RO?"":`<button type="button" class="rcbtn" data-gbe="${esc(b.id)}">Добавить залог</button>`;
+  const Hd=b=>RO?"":`<button type="button" class="rcbtn" data-dpback="${esc(b.id)}">Вернуть</button><button type="button" class="rcbtn" data-gbe="${esc(b.id)}">Оштрафовать</button>`;
+  const tot=held.reduce((s,b)=>s+toEurC(+b.x.dep,b.x.dep_cur||"MDL"),0);
+  box.innerHTML=`<h2 class="ptitle">Залоги</h2><div class="gb-bar"><span>На руках сейчас: <b>${held.length}</b> ${plural(held.length,"залог","залога","залогов")} · ≈ <b>${fmt0(tot)} €</b></span></div>
+    <div class="dp-sec"><div class="gb-day">Не внесли залог · ${none.length}</div>${none.map(b=>dpRow(b,A(b))).join("")||`<div class="empty">Все внесли</div>`}</div>
+    ${asked.length?`<div class="dp-sec"><div class="gb-day">Залог указан, но не получен · ${asked.length}</div>${asked.map(b=>dpRow(b,A(b))).join("")}</div>`:""}
+    <div class="dp-sec"><div class="gb-day">Залог получен · ${held.length}</div>${held.map(b=>dpRow(b,Hd(b))).join("")||`<div class="empty">Нет залогов на руках</div>`}</div>
+    ${hist.length?`<div class="dp-sec"><div class="gb-day">История</div>${hist.map(b=>dpRow(b,`<span class="mut">${b.x.dep_st==="back"?"Возвращён":"Удержано "+esc(fmt0(+b.x.dep_kept||0))}</span>`)).join("")}</div>`:""}`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-dpback]");if(!t)return;e.stopPropagation();bkQuick(t.dataset.dpback,null,{dep_st:"back"},"Залог возвращён").then(()=>{if(view==="dp")renderDP()})},true);
+let PR={tab:"p",rows:null};
+async function renderPR(){const box=$("pr-body");if(!box)return;const url="https://"+ME.org.code+".espace.md/widget";
+  const tabs=`<h2 class="ptitle">Партнеры</h2><div class="gb-tabs" role="tablist"><button type="button" data-prtab="p" aria-selected="${PR.tab==="p"}">Партнеры</button><button type="button" data-prtab="b" aria-selected="${PR.tab==="b"}">Черный список</button></div>`;
+  if(PR.tab==="p"){box.innerHTML=tabs+`<div class="gb-bar" style="display:block"><p style="margin:0 0 6px;font-size:13px">Отправьте эту ссылку вашим партнерам, чтобы они могли видеть ваш график занятости:</p><div style="display:flex;gap:8px"><input type="text" readonly value="${esc(url)}" id="pr-url" class="gb-q" style="margin:0;max-width:520px;background:#e9ecef"><button type="button" class="rcbtn" id="pr-copy">Копировать</button><a class="rcbtn" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none">Открыть</a></div></div>
+    <div class="gb-tw"><table class="gb-tb"><thead><tr><th>Партнер</th><th>Сайт</th><th>Что видит</th></tr></thead><tbody><tr><td>Все, у кого есть ссылка</td><td>${esc(url.replace("https://",""))}</td><td>Свободные и занятые даты по объектам, без имён гостей</td></tr></tbody></table></div>`;return}
+  box.innerHTML=tabs+`<div class="gb-bar"><span style="font-size:13px">Гости с отметкой «не принимаем». При новой брони с их телефоном появится предупреждение.</span>${RO?"":`<button type="button" class="rcbtn" data-gbct="1" style="margin-left:auto">Добавить в список</button>`}</div><div id="pr-bl"><div class="empty">Загружаю…</div></div>`;
+  try{const r=await api("kv_contacts",{q:"",sync:false});const list=(r.contacts||[]).filter(c=>c.flag==="block");const el=$("pr-bl");if(!el)return;
+    el.innerHTML=list.length?`<div class="gb-tw"><table class="gb-tb"><thead><tr><th>Имя</th><th>Телефон</th><th>Email</th><th class="r">Броней</th><th>Последняя</th></tr></thead><tbody>${list.map(c=>`<tr data-prct="${esc(c.id)}"><td>${esc(c.name||"без имени")}</td><td>${esc(c.phone||"")}</td><td>${esc(c.email||"")}</td><td class="r">${c.n||0}</td><td>${c.last?esc(fdy(c.last)):""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Список пуст</div>`}
+  catch(e){const el=$("pr-bl");if(el)el.innerHTML=`<div class="empty">Не загрузилось</div>`}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-prtab],#pr-copy,[data-prct]");if(!t)return;
+  if(t.dataset.prtab){PR.tab=t.dataset.prtab;renderPR();return}
+  if(t.id==="pr-copy"){const v=$("pr-url").value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Ссылка скопирована")).catch(()=>{$("pr-url").select();document.execCommand("copy");toast("Ссылка скопирована")});return}
+  if(t.dataset.prct){contactsPage().then(()=>ctOpen(t.dataset.prct))}});
+
+/* ===== RealtyCalendar shell: sidebar + top bar (light look) ===== */
+const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"fin",dp:"dp",settings:"settings"};
+function rcOn(){return LIGHT()}
+function rcSync(){document.documentElement.classList.toggle("rc",rcOn());const o=$("rc-org");if(o&&ME&&ME.org)o.textContent=ME.org.name||ME.org.code||"espace";const a=$("rc-accn");if(a&&ME&&ME.org)a.textContent=ME.org.code||"";
+  const nav=view==="cln"?"":view;document.querySelectorAll("#rc-side [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));
+  const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell");
+  if(!t){document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);if(!(e.target.closest&&e.target.closest("#rc-side")))document.documentElement.classList.remove("rc-open");return}
+  if(t.id==="rc-ham"){document.documentElement.classList.toggle("rc-open");return}
+  if(t.id==="rc-add"||t.id==="rc-acc"){const m=$(t.id+"m");const was=m.hidden;document.querySelectorAll(".rc-menu").forEach(x=>x.hidden=true);m.hidden=!was;return}
+  document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);document.documentElement.classList.remove("rc-open");
+  if(t.id==="rc-bell"){const ob=$("open-bell");if(ob)ob.click();return}
+  if(t.id==="rc-trash"){GB.tab="b";GB.bst="cancel";show("gb");renderView();rcSync();return}
+  if(t.dataset.rcout){logout();return}
+  if(t.dataset.rcadd){const k=t.dataset.rcadd;if(RO){toast("Только просмотр");return}if(k==="b"){newB(cfg.apts[0]||"",todayStr())}else if(k==="e"){show("add");setMode("e");renderView()}else{setSec="apts";show("settings");renderView()}rcSync();return}
+  const v=t.dataset.rcnav;e.preventDefault();
+  if(v==="kb"){window.open("https://espace.md/","_blank","noopener");return}
+  if(v==="upd"){if(typeof openNews==="function")openNews();else toast("Все обновления приходят сами");return}
+  if(v==="settings")setSec="";
+  if(v==="st")ST.tab="s";
+  show(RCV[v]||"cal");renderView();rcSync()});
+
+/* ===== Channel manager page (RealtyCalendar clone) — channels are iCal feeds ===== */
+let CM={tab:"all",q:"",st:null,page:0};
+async function renderCM(){const box=$("cm-body");if(!box)return;if(!CM.st){box.innerHTML=`<h2 class="ptitle">Менеджер каналов</h2><div class="empty">Загружаю…</div>`;try{CM.st=await api("kv_ical_status")}catch(e){CM.st={feeds:[],bad:0}}if(view!=="cm")return}
+  const F=CM.st.feeds||[],by={};F.forEach(f=>{(by[f.apt]=by[f.apt]||[]).push(f)});const q=CM.q.trim().toLowerCase();
+  let list=cfg.apts.filter(a=>!q||a.toLowerCase().includes(q));if(CM.tab==="err")list=list.filter(a=>(by[a]||[]).some(f=>f.last_sync&&!f.last_ok));
+  const per=25,pages=Math.max(1,Math.ceil(list.length/per));if(CM.page>=pages)CM.page=0;const pg=list.slice(CM.page*per,CM.page*per+per);
+  const nm=f=>f.source||(/airbnb/i.test(f.url)?"Airbnb":/booking/i.test(f.url)?"Booking":/vrbo|homeaway/i.test(f.url)?"Vrbo":"iCal");
+  box.innerHTML=`<h2 class="ptitle">Менеджер каналов</h2><div class="gb-tabs"><button type="button" data-cmtab="all" aria-selected="${CM.tab==="all"}">Все каналы</button><button type="button" data-cmtab="err" aria-selected="${CM.tab==="err"}">С ошибками <span class="cm-n">${CM.st.bad||0}</span></button></div>
+  <div class="cm-wrap"><div class="cm-l"><label class="rcq" style="margin:0 0 8px;width:100%"><input type="search" id="cm-q" value="${esc(CM.q)}" placeholder="Поиск по ID, названию, адресу" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+    <div class="cm-h"><b>Объекты</b><b>Каналы</b></div>${pg.map(a=>{const fs=by[a]||[];return `<div class="cm-r"><div><a href="#" data-rcapt="${esc(a)}">${esc(a)}</a> <span class="mut">Лот ${esc(String(cfg.apts.indexOf(a)+1).padStart(3,"0"))}</span></div><div class="cm-ch">${fs.length?fs.map(f=>`<span class="cm-b ${f.last_sync&&!f.last_ok?"bad":""}" title="${esc(f.last_msg||"")}">${esc(nm(f))}</span>`).join(""):'<span class="mut">нет интеграций</span>'}<button type="button" class="cm-plus" data-cmadd="${esc(a)}" aria-label="Подключить канал">+ 🔗</button></div></div>`}).join("")||`<div class="empty">Ничего не найдено</div>`}
+    ${pages>1?`<div class="rc-pages">${Array.from({length:pages},(_,i)=>`<button type="button" data-cmpg="${i}" class="${i===CM.page?"on":""}">${i+1}</button>`).join("")}</div>`:""}</div>
+  <div class="cm-r2"><div class="cm-ad"><b>Airbnb, Booking и другие площадки</b><p>Подключите календарь площадки по ссылке iCal — брони будут появляться сами, а занятые даты уйдут на площадку.</p>${RO?"":`<button type="button" class="rcbtn" data-setup="ical">Подключить объекты</button>`}</div></div></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cmtab],[data-cmpg],[data-cmadd]");if(!t)return;
+  if(t.dataset.cmtab){CM.tab=t.dataset.cmtab;CM.page=0;renderCM();return}if(t.dataset.cmpg){CM.page=+t.dataset.cmpg;renderCM();return}
+  if(t.dataset.cmadd){CM.st=null;aptPage(t.dataset.cmadd)}});
+document.addEventListener("input",e=>{if(e.target.id!=="cm-q")return;CM.q=e.target.value;CM.page=0;clearTimeout(calQT);calQT=setTimeout(()=>{renderCM();const q=$("cm-q");if(q){q.focus();const n=q.value.length;q.setSelectionRange(n,n)}},250)});
+function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
   else if(view==="today") renderToday();
   else if(view==="cal") renderCal();
   else if(view==="gb") renderGB();
   else if(view==="st") renderST();
+  else if(view==="dp") renderDP();
+  else if(view==="cm") renderCM();
+  else if(view==="pr") renderPR();
   else if(view==="add"){
     if(addMode==="b"){renderChipsB();renderSegsB();infoB();
       const r=[...bookings].sort((a,b)=>(b.updatedAt||b.createdAt)-(a.updatedAt||a.createdAt)).slice(0,5);
@@ -6979,7 +7134,7 @@ async function enterApp(token,me){PIN=token;ls.set("tok",token);ls.set("cl","");
   // platform admin on the general address (phone app / app.espace.md): straight to the admin panel, same session
   if(me.super&&!SLUG){location.replace("https://admin.espace.md/#t="+encodeURIComponent(token));return}
   if(!me.org){$("gate").hidden=false;$("g-msg").innerHTML=`<div class="msg bad">У этого аккаунта нет доступа ни к одной компании.</div>`;return}
-  $("gate").hidden=true;$("app").hidden=false;fitHdr();await reload();loadPhotos();APPON=true;if(!PENDGO&&wizNeeded()&&view!=="today")show("today");goPending()}
+  $("gate").hidden=true;$("app").hidden=false;fitHdr();await reload();loadPhotos();APPON=true;if(LIGHT()){if(["azi","today","menu"].includes(view)&&!PENDGO){show("cal");renderView()}if(view==="cal")setTimeout(()=>{calKey="";renderCal()},250)}else if(!PENDGO&&wizNeeded()&&view!=="today")show("today");goPending()}
 // a tap on a notification opens what it is about: "b:<booking id>", "cln", "rep" (web push: /#go=…, sw message; phone apps: push data.go)
 let APPON=false,PENDGO=(()=>{const m=/#go=([^&]+)/.exec(location.hash);if(m){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return decodeURIComponent(m[1])}return ""})();
 function goPending(){if(!APPON||!PENDGO)return;const g=PENDGO;PENDGO="";goTarget(g)}
