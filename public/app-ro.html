@@ -2292,6 +2292,30 @@ html.rc .rc-mrow{display:flex;height:16px;font-size:10px;color:#666}html.rc .rc-
 body.rcf-on{overflow:hidden}
 @media (max-width:860px){.rcf-g{grid-template-columns:1fr}.rcf-r{flex-wrap:wrap}.rcf-r>label{width:100%}.rcf-f{padding-left:18px}.rcf-w{top:0;max-height:100vh;border-radius:0;width:100vw}}
 #rcf input,#rcf select,#rcf textarea{border-radius:4px!important;background-color:#fff!important;box-shadow:none!important;border:1px solid #ced4da!important;min-height:34px!important;height:34px!important;padding:4px 8px!important;font-size:14px!important;color:#212529!important}#rcf textarea{height:auto!important;min-height:90px!important}#rcf .rcf-cur{width:58px!important;padding:4px!important}#rcf .rcf-cols button[aria-pressed="true"]:not([style]){background:#fff!important;color:#1a73e8!important}
+
+/* RC settings two-pane */
+html.rc #v-settings h2#set-title{display:none}
+.rcs{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start;margin-top:10px}.rcs-m{display:flex;flex-direction:column;position:sticky;top:66px}
+.rcs-t{font-size:19px;font-weight:500;color:#777;margin:0 0 12px}.rcs-g{font-size:14.5px;font-weight:500;color:#777;margin:16px 0 4px}
+.rcs-m button{border:0;background:none;text-align:left;color:#1a73e8;font:inherit;font-size:12.5px;padding:3px 0;cursor:pointer}.rcs-m button.on{color:#222}
+.rcs-h{font-size:19px!important;font-weight:500!important;color:#212529!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 14px!important}
+.rcs-c{max-width:860px}.rcs-c .card{border:1px solid #e3e3e3!important;border-radius:4px!important;box-shadow:none!important}
+.rcc-sw{display:flex;gap:8px;margin:10px 0}.rcc-sw span{padding:6px 12px;border-radius:3px;font-size:13px}
+.rcs-row{display:grid;grid-template-columns:180px 260px;gap:10px;align-items:center;margin:10px 0}.rcs-row select{font:inherit;font-size:13px;padding:5px;border:1px solid #ced4da;border-radius:3px;min-height:0}
+.rcs-ck{display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0}
+.rcl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.rcl-i{display:inline-flex;align-items:center;gap:4px;border:1px solid #dee2e6;border-radius:3px;padding:3px 4px 3px 9px;font-size:13px}.rcl-i button{border:0;background:none;color:#999;font-size:16px;cursor:pointer;line-height:1}
+.rcl-add{display:flex;gap:6px}.rcl-add input{max-width:260px;font-size:13px;padding:6px 8px;border:1px solid #ced4da;border-radius:3px;min-height:0}
+@media (max-width:859px){.rcs{grid-template-columns:1fr}.rcs-m{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 12px}.rcs-g{width:100%}}
+
+/* RC: bootstrap-like controls everywhere in the shell */
+html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select,html.rc #app textarea,html.rc .sheet input:not([type=checkbox]):not([type=radio]),html.rc .sheet select,html.rc .sheet textarea{border-radius:4px!important;background-color:#fff!important;border:1px solid #ced4da!important;box-shadow:none!important;min-height:34px!important;font-size:14px!important;padding:5px 9px!important;color:#212529!important}
+html.rc #app textarea,html.rc .sheet textarea{min-height:70px!important}
+html.rc #app .card,html.rc .sheet .card{border-radius:4px!important;box-shadow:none!important;border:1px solid #e3e3e3!important;background:#fff!important}
+html.rc #app .btn,html.rc .sheet .btn{border-radius:4px!important;min-height:34px!important;font-size:14px!important;font-weight:400!important;box-shadow:none!important;border:1px solid #ced4da!important;background:#fff!important;color:#212529!important}
+html.rc #app .btn.primary,html.rc .sheet .btn.primary{background:#1a73e8!important;border-color:#1a73e8!important;color:#fff!important}
+html.rc #app .btn.danger,html.rc .sheet .btn.danger{color:#dc3545!important;border-color:#dc3545!important}
+html.rc #app label.l,html.rc .sheet label.l{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:#212529!important;font-weight:400!important}
+.st-big{font-size:30px!important;font-weight:500!important;margin:16px 0 10px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5781,6 +5805,7 @@ function renderSettings(){
       <div class="actions"><button class="btn primary" id="tm-add">Adaugă</button></div></div>`}]}:{}),
     bill:["chk","Abonament",billLine(),()=>{setTimeout(billLoad,0);return `<div class="card" id="bill-box"><span class="small">Încarc…</span></div>`}]};
   // without the settings section, only account + billing stay visible
+  if(LIGHT()){SEC.rccol=["rate","Culori și mărime","",rcColSec];SEC.lists=["chk","Categorii și liste","",rcListSec];if(SEC.apts)SEC.apts2=["home","Restricții de rezervare","",()=>`<p class="small">Minimul și maximul de nopți, rezervarea din timp și pauza între rezervări se setează la fiecare obiect — deschideți obiectul mai jos.</p>`+SEC.apts[3]()];SEC.lists2=["chk","Surse","",rcListSec];if(SEC.msgs)SEC.msgs2=["pen","Mesaje automate","",SEC.msgs[3]]}
   if(!canSec("settings")){for(const k of Object.keys(SEC))if(k!=="acct"&&k!=="bill")delete SEC[k]}
   let h;
   if(!SEC[setSec]){setSec="";
@@ -5790,7 +5815,14 @@ function renderSettings(){
     h=[...G,["Mai mult",rest]].map(([t,ks])=>{const its=ks.filter(k=>SEC[k]).map(k=>li([k,SEC[k]]));return its.length?`<div class="mgroup">${t}</div><div class="card setlist">${its.join("")}</div>`:""}).join("");
     $("set-title").textContent="Setări";$("set-back").hidden=true;
   }else{const [ic,t,,f]=SEC[setSec];h=f();$("set-title").textContent=t;$("set-back").hidden=false}
-  $("set-body").innerHTML=h;
+  if(LIGHT()){if(!setSec){setSec="push";return renderSettings()}
+    const cur=setSec,it=(k,l)=>SEC[k]?`<button type="button" data-setsec="${k}" class="${cur===k?"on":""}">${l}</button>`:"",gx=(k,l)=>`<button type="button" data-rcnavx="${k}">${l}</button>`;
+    const menu=`<b class="rcs-t">Setări</b>${it("push","Profilul meu")}${it("rccol","Culori și mărime")}<b class="rcs-g">Agenția</b>${it("bill","Sold")}${it("acct","Contacte")}${it("people","Angajați")}${it("staff","Menajere")}${it("fix","Meșteri")}${it("gcal","Integrări")}${it("import","Import din Excel")}${it("lists","Categorii și liste")}${it("rate","Cursul valutar")}
+      <b class="rcs-g">Rezervări și obiecte</b>${it("apts","Unități")}${it("orep","Notificări")}${it("pricing","Sezoane")}${it("apts2","Restricții")}${it("lists2","Surse")}${it("icals","Channel manager")}${it("msgs","Șabloane de email")}${it("msgs2","Mesaje automate")}${it("checkin","Reguli de cazare")}${it("contract","Contractul cu oaspetele")}${it("direct","Modul de rezervare")}${it("promo","Coduri promo")}${it("services","Servicii suplimentare")}${it("invoice","Facturi oaspeți")}${it("owners","Proprietari")}
+      <b class="rcs-g">Curățenii și echipă</b>${gx("cln","Curățenii")}${gx("today","Tura")}${gx("tasks","Sarcini")}${it("check","Lista de verificare a curățeniei")}${it("supplies","Consumabile")}${it("demo","Date demo")}`;
+    $("set-title").textContent="";$("set-back").hidden=true;
+    $("set-body").innerHTML=`<div class="rcs"><nav class="rcs-m">${menu}</nav><div class="rcs-c"><h3 class="rcs-h">${esc((SEC[cur]||[])[1]||"")}</h3>${h}</div></div>`}
+  else $("set-body").innerHTML=h;
   if(setSec==="push")refreshPushCard();
   if(setSec==="acct")sessLoad();
 }
@@ -6440,7 +6472,7 @@ document.addEventListener("change",e=>{if(e.target.id==="gb-from"&&e.target.valu
 let gbQT=null;document.addEventListener("input",e=>{const id=e.target.id;if(id!=="gb-q"&&id!=="gb-bq")return;if(id==="gb-q")GB.q=e.target.value;else GB.bq=e.target.value;clearTimeout(gbQT);gbQT=setTimeout(()=>{renderGB();const q=$(id);if(q){q.focus();const n=q.value.length;try{q.setSelectionRange(n,n)}catch(x){}}},250)});
 
 /* ===== Statistics page (RealtyCalendar clone): income, expenses, commission, profit, occupancy, ADR per property ===== */
-const ST={tab:"s",per:"month",from:"",to:"",by:"day",grp:"*",cur:"EUR"};
+const ST={mode:"rep",tab:"s",per:"month",from:"",to:"",by:"day",grp:"*",cur:"EUR"};
 function stRange(){const td=todayStr(),t=new Date(td+"T00:00:00Z"),y=t.getUTCFullYear(),m=t.getUTCMonth(),wd=(t.getUTCDay()+6)%7;
   const F=x=>fromT(x);
   if(ST.per==="week")return [F(toT(td)-wd*DAY),F(toT(td)+(7-wd)*DAY)];
@@ -6461,7 +6493,15 @@ function stCalc(){const [a,z]=stRange(),t0=toT(a),t1=toT(z),days=Math.max(1,Math
     if(hit&&st>=t0&&st<t1)R[b.apt].cnt++}
   let shared=0;for(const e of expenses){const t=toT(e.date);if(t<t0||t>=t1)continue;const v=eurOf(e);if(set.has(e.apt)){R[e.apt].exp+=v;bucket[bk(t)].exp+=v}else if(!e.apt||!cfg.apts.includes(e.apt)){if(ST.grp==="*"){shared+=v;bucket[bk(t)].exp+=v}}}
   return {a,z,days,A,R,bucket,shared}}
-function stSvg(bucket){const ks=Object.keys(bucket),k=stK(),max=Math.max(1,...ks.map(x=>Math.max(bucket[x].inc,bucket[x].exp)*k)),W=Math.max(600,ks.length*28),H=220,pl=46,pb=36,cw=(W-pl-10)/ks.length;
+function stLine(bucket){const ks=Object.keys(bucket),k=stK(),max=Math.max(1,...ks.map(x=>Math.max(bucket[x].inc,bucket[x].exp)*k)),W=Math.max(600,ks.length*28),H=240,pl=46,pb=56;const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/p)*p},top=nice(max),cw=(W-pl-10)/Math.max(1,ks.length-1);
+  const Y=v=>10+(H-pb-10)*(1-v*k/top);let g=`<svg viewBox="0 0 ${W} ${H}" class="st-svg" preserveAspectRatio="none" role="img" aria-label="Venituri și cheltuieli">`;
+  for(let i=0;i<=4;i++){const y=10+(H-pb-10)*i/4,v=top*(1-i/4);g+=`<line x1="${pl}" x2="${W-4}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#888">${v>=1000?Math.round(v/1000)+"k":Math.round(v)}</text>`}
+  const pts=key=>ks.map((x,i)=>`${pl+i*cw},${Y(bucket[x][key])}`).join(" ");
+  g+=`<polyline points="${pts("inc")}" fill="none" stroke="#7cb342" stroke-width="1.6"/><polyline points="${pts("exp")}" fill="none" stroke="#e53935" stroke-width="1.6"/>`;
+  ks.forEach((x,i)=>{g+=`<circle cx="${pl+i*cw}" cy="${Y(bucket[x].inc)}" r="2.2" fill="#7cb342"><title>${esc(x)}: ${fmt0(bucket[x].inc*k)}</title></circle><circle cx="${pl+i*cw}" cy="${Y(bucket[x].exp)}" r="2" fill="#e53935"/>`;
+    if(i%Math.max(1,Math.ceil(ks.length/31))===0){const lab=ST.by==="month"?MON_S[+x.slice(5,7)-1]+" "+x.slice(2,4):(+x.slice(8,10))+" "+MON_S[+x.slice(5,7)-1]+" "+x.slice(2,4);g+=`<text transform="translate(${pl+i*cw},${H-pb+12}) rotate(-45)" text-anchor="end" font-size="9.5" fill="#666">${esc(lab)}</text>`}});
+  return g+`</svg><div class="st-leg"><span><i style="background:#7cb342"></i>Venituri</span><span><i style="background:#e53935"></i>Cheltuieli</span></div>`}
+function stSvg(bucket){if(ST.mode==="stat")return stLine(bucket);const ks=Object.keys(bucket),k=stK(),max=Math.max(1,...ks.map(x=>Math.max(bucket[x].inc,bucket[x].exp)*k)),W=Math.max(600,ks.length*28),H=220,pl=46,pb=36,cw=(W-pl-10)/ks.length;
   const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/p)*p},top=nice(max);
   let g=`<svg viewBox="0 0 ${W} ${H}" class="st-svg" preserveAspectRatio="none" role="img" aria-label="Venit și cheltuieli">`;
   for(let i=0;i<=4;i++){const y=10+(H-pb-10)*i/4,v=top*(1-i/4);g+=`<line x1="${pl}" x2="${W-4}" y1="${y}" y2="${y}" stroke="#e9ecef"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#888">${v>=1000?Math.round(v/1000)+"k":Math.round(v)}</text>`}
@@ -6471,9 +6511,9 @@ function stSvg(bucket){const ks=Object.keys(bucket),k=stK(),max=Math.max(1,...ks
   return g+`</svg>`}
 function renderST(){const box=$("st-body");if(!box)return;const C=stCalc(),k=stK(),cu=stC(),f=v=>fmt0(v*k);
   const groups=[...new Set(cfg.apts.map(a=>unitOf(a).group||"").filter(Boolean))];
-  const tabs=[["s","Statistică"],["src","Surse"],["pay","Plăți"],["exp","Cheltuieli"]];
-  let h=`<div class="gb-tabs st-tabs" role="tablist">${tabs.map(([x,l])=>`<button type="button" role="tab" data-sttab="${x}" aria-selected="${ST.tab===x}">${l}</button>`).join("")}</div>
-  <h2 class="ptitle" style="margin-top:6px">${ST.tab==="s"?"Finanțe și încărcare":ST.tab==="src"?"Sursele rezervărilor":ST.tab==="pay"?"Plăți":"Cheltuieli"}</h2>
+  const tabs=ST.mode==="stat"?[["s","Finanțe"],["src","Surse"],["pay","Plăți"],["exp","Cheltuieli"]]:[["s","Statistică"],["src","Surse"],["pay","Plăți"],["exp","Cheltuieli"],["own","Rapoarte"],["inv","Bonuri"]];
+  let h=`${ST.mode==="stat"?`<h2 class="ptitle st-big">Statistică</h2>`:""}<div class="gb-tabs st-tabs" role="tablist">${tabs.map(([x,l])=>`<button type="button" role="tab" data-sttab="${x}" aria-selected="${ST.tab===x}">${l}</button>`).join("")}</div>
+  <h2 class="ptitle" style="margin-top:6px">${ST.tab==="s"?(ST.mode==="stat"?"Finanțe":"Finanțe și încărcare"):ST.tab==="src"?"Sursele rezervărilor":ST.tab==="pay"?"Plăți":"Cheltuieli"}</h2>
   <div class="gb-bar"><select id="st-per" class="st-sel">${[["week","Săptămâna aceasta"],["month","Luna aceasta"],["lmonth","Luna trecută"],["nmonth","Luna următoare"],["year","Anul acesta"],["custom","Perioadă proprie"]].map(([x,l])=>`<option value="${x}" ${ST.per===x?"selected":""}>${l}</option>`).join("")}</select>
     ${ST.per==="custom"?`<input type="date" id="st-from" value="${esc(C.a)}" class="st-sel"> – <input type="date" id="st-to" value="${esc(fromT(toT(C.z)-DAY))}" class="st-sel">`:`<span class="st-rng">${esc(dShort(C.a))} – ${esc(dShort(fromT(toT(C.z)-DAY)))} ${esc(fromT(toT(C.z)-DAY).slice(0,4))}</span>`}
     <select id="st-by" class="st-sel"><option value="day" ${ST.by==="day"?"selected":""}>Pe zile</option><option value="month" ${ST.by==="month"?"selected":""}>Pe luni</option></select>
@@ -6481,7 +6521,7 @@ function renderST(){const box=$("st-body");if(!box)return;const C=stCalc(),k=stK
     <div class="gb-seg" style="margin-left:auto">${[["EUR","€"],["MDL","lei"]].map(([x,l])=>`<button type="button" data-stcur="${x}" aria-pressed="${ST.cur===x}">${l}</button>`).join("")}</div></div>`;
   if(ST.tab==="s"){const T={inc:0,exp:C.shared,com:0,nights:0};for(const a of C.A){const r=C.R[a];T.inc+=r.inc;T.exp+=r.exp;T.com+=r.com;T.nights+=r.nights}
     const occ=T.nights/(C.days*C.A.length||1);
-    h+=`<div class="st-card"><div class="st-ch"><b>Indicatori generali</b></div>${stSvg(C.bucket)}<div class="st-leg"><span><i style="background:#1ab394"></i>Venit: ${f(T.inc)} ${cu}</span><span><i style="background:#f8ac59"></i>Cheltuială: ${f(T.exp)} ${cu}</span><span><i style="background:#ccc"></i>Ocupare: ${(occ*100).toFixed(1)}%</span></div></div>
+    h+=`<div class="st-card"><div class="st-ch"><b>Indicatori generali</b></div>${stSvg(C.bucket)}<div class="st-leg"${ST.mode==="stat"?" hidden":""}><span><i style="background:#1ab394"></i>Venit: ${f(T.inc)} ${cu}</span><span><i style="background:#f8ac59"></i>Cheltuială: ${f(T.exp)} ${cu}</span><span><i style="background:#ccc"></i>Ocupare: ${(occ*100).toFixed(1)}%</span></div></div>
     <div class="st-card"><div class="st-cur">Valuta raportului – ${cu}</div><div class="gb-tw"><table class="gb-tb st-tb"><thead><tr><th>Obiect</th><th class="r">Venit</th><th class="r">Cheltuială</th><th class="r">Comision</th><th class="r">Profit</th><th class="r">Ocupare</th><th class="r">ADR</th><th class="r">Venit mediu/zi</th></tr></thead><tbody>
     <tr class="st-tot"><td>Total și medii</td><td class="r">${f(T.inc)}</td><td class="r">${f(T.exp)}</td><td class="r">${f(T.com)}</td><td class="r">${f(T.inc-T.exp-T.com)}</td><td class="r">${(occ*100).toFixed(1)}%</td><td class="r">${T.nights?f(T.inc/T.nights):0}</td><td class="r">${f(T.inc/(C.days*C.A.length||1))}</td></tr>
     ${C.A.map(a=>{const r=C.R[a];return `<tr data-staprt="${esc(a)}"><td>${esc(a)}</td><td class="r">${f(r.inc)}</td><td class="r">${f(r.exp)}</td><td class="r">${f(r.com)}</td><td class="r ${r.inc-r.exp-r.com<0?"red":""}">${f(r.inc-r.exp-r.com)}</td><td class="r">${(r.nights/C.days*100).toFixed(1)}%</td><td class="r">${r.nights?f(r.inc/r.nights):0}</td><td class="r">${f(r.inc/C.days)}</td></tr>`}).join("")}
@@ -6497,7 +6537,7 @@ function renderST(){const box=$("st-body");if(!box)return;const C=stCalc(),k=stK
     <div class="gb-tw"><table class="gb-tb st-tb"><thead><tr><th>Data</th><th>Obiect</th><th>Categorie</th><th>Cine</th><th>Comentariu</th><th class="r">Suma</th></tr></thead><tbody>${list.map(e=>`<tr data-steedit="${esc(e.id)}"><td>${esc(dm(e.date))}</td><td>${esc(e.apt||"Comune")}</td><td>${esc(e.category||"")}</td><td>${esc(e.who||"")}</td><td>${esc(e.note||"")}</td><td class="r">${esc(amounts(e))}</td></tr>`).join("")||`<tr><td colspan="6" class="mut">Fără cheltuieli</td></tr>`}</tbody></table></div></div>`}
   box.innerHTML=h}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-sttab],[data-stcur],[data-stexp],[data-steedit]");if(!t)return;
-  if(t.dataset.sttab){ST.tab=t.dataset.sttab;renderST();return}if(t.dataset.stcur){ST.cur=t.dataset.stcur;renderST();return}
+  if(t.dataset.sttab){const k=t.dataset.sttab;if(k==="own"){show("fin");renderView();return}if(k==="inv"){setSec="invoice";show("settings");renderView();return}ST.tab=k;renderST();return}if(t.dataset.stcur){ST.cur=t.dataset.stcur;renderST();return}
   if(t.dataset.stexp){show("add");setMode("e");renderView();return}
   if(t.dataset.steedit){const x=expenses.find(z=>z.id===t.dataset.steedit);if(x&&typeof editE==="function")editE(x.id)}});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="st-per"){ST.per=e.target.value;renderST()}else if(id==="st-by"){ST.by=e.target.value;renderST()}else if(id==="st-grp"){ST.grp=e.target.value;renderST()}else if(id==="st-from"){ST.from=e.target.value;renderST()}else if(id==="st-to"){ST.to=e.target.value;renderST()}});
@@ -6534,10 +6574,10 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.prct){contactsPage().then(()=>ctOpen(t.dataset.prct))}});
 
 /* ===== RealtyCalendar shell: sidebar + top bar (light look) ===== */
-const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"fin",dp:"dp",settings:"settings"};
+const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"st",dp:"dp",settings:"settings"};
 function rcOn(){return LIGHT()}
 function rcSync(){document.documentElement.classList.toggle("rc",rcOn());const o=$("rc-org");if(o&&ME&&ME.org)o.textContent=ME.org.name||ME.org.code||"espace";const a=$("rc-accn");if(a&&ME&&ME.org)a.textContent=ME.org.code||"";
-  const nav=view==="cln"?"":view;document.querySelectorAll("#rc-side [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));
+  const nav=view==="cln"?"":view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));
   const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell");
   if(!t){document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);if(!(e.target.closest&&e.target.closest("#rc-side")))document.documentElement.classList.remove("rc-open");return}
@@ -6552,7 +6592,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(v==="kb"){window.open("https://espace.md/","_blank","noopener");return}
   if(v==="upd"){if(typeof openNews==="function")openNews();else toast("Toate actualizările vin singure");return}
   if(v==="settings")setSec="";
-  if(v==="st")ST.tab="s";
+  if(v==="st"){ST.mode="stat";ST.tab="s"}if(v==="fin"){ST.mode="rep";ST.tab="s"}
   show(RCV[v]||"cal");renderView();rcSync()});
 
 /* ===== Channel manager page (RealtyCalendar clone) — channels are iCal feeds ===== */
@@ -6657,6 +6697,28 @@ document.addEventListener("change",e=>{if(!RF)return;const id=e.target.id;if(["r
   if(id==="rcf-src"&&!b.id){const pc=comPct(b.source);if(pc&&+b.price)b.x={...b.x,com:Math.round(+b.price*pc)/100}}
   rcfDraw()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&RF)rcfClose()});
+
+/* RC settings: colours and size, lists */
+function rcColSec(){const sz=calSz(),st=rcSt()||["book","cancel","req","closed"],pm=calPM;
+  return `<div class="card"><b>Culori implicite pentru toți</b><div class="rcc-sw">${[["req","Cerere"],["book","Rezervare"],["cancel","Anulat"],["closed","Închis"]].map(([k,l])=>`<span style="background:${RC_COL[k==="book"?"airbnb":k]}">${l}</span>`).join("")}</div>
+    <p class="small">Fiecărei rezervări i se poate da culoarea ei — în fereastra rezervării, „Culoare și iconiță”.</p></div>
+  <div class="card"><b>Ce să vă arate calendarul personal</b>
+    <div class="rcs-row"><label>Mărimea celulelor</label><select id="rcc-sz">${[["sm","Celule mici"],["md","Celule medii"],["lg","Celule mari"]].map(([k,l])=>`<option value="${k}" ${sz===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="rcs-row"><label>Culoarea fundalului</label><select id="rcc-skin"><option value="host" selected>Alb</option><option value="wow">Întunecat</option></select></div>
+    <div class="rcs-row"><label>Arată rezervările</label><div>${RC_ST.map(([k,l])=>`<label class="rcs-ck"><input type="checkbox" data-rcst="${k}" ${st.includes(k)?"checked":""}> ${l}</label>`).join("")}</div></div>
+    <label class="rcs-ck"><input type="checkbox" id="rcc-pm" ${pm?"checked":""}> Prețuri și reguli pe zile (modul de editare a prețurilor)</label>
+  </div>`}
+function rcListSec(){const L=(id,title,arr,ph)=>`<div class="card"><b>${title}</b><div class="rcl">${arr.map((x,i)=>`<span class="rcl-i">${esc(x)}${RO?"":`<button type="button" data-rcldel="${id}|${i}" aria-label="Șterge">×</button>`}</span>`).join("")}</div>${RO?"":`<div class="rcl-add"><input type="text" id="rcl-${id}" placeholder="${ph}" maxlength="40"><button type="button" class="rcbtn" data-rcladd="${id}">Adaugă</button></div>`}</div>`;
+  return L("pays","Conturi (metode de plată)",cfg.pays||[],"De exemplu: Card maib")+L("sources","Sursele rezervărilor",cfg.sources||[],"De ex.: Avito")+L("categories","Categorii de cheltuieli",cfg.categories||[],"De exemplu: Chimicale")}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcladd],[data-rcldel],[data-rcnavx]");if(!t)return;
+  if(t.dataset.rcnavx){show(t.dataset.rcnavx);renderView();return}
+  if(t.dataset.rcladd){const k=t.dataset.rcladd,v=($("rcl-"+k).value||"").trim();if(!v)return;const arr=[...(cfg[k]||[])];if(arr.includes(v)){toast("Există deja");return}arr.push(v);saveCfg({...cfg,[k]:arr},"Salvat");return}
+  const [k,i]=t.dataset.rcldel.split("|");const arr=[...(cfg[k]||[])];const v=arr[+i];if(k==="categories"&&expenses.some(x=>x.category===v)){toast("Sunt cheltuieli cu această categorie — schimbați-le întâi");return}if(k==="sources"&&bookings.some(b=>b.source===v)&&!confirm2(v))return;arr.splice(+i,1);saveCfg({...cfg,[k]:arr},"Șters")});
+const confirm2=()=>true;
+document.addEventListener("change",e=>{const id=e.target.id;
+  if(id==="rcc-sz"){try{localStorage.setItem("kv_calsz3",e.target.value)}catch(x){}toast("Mărimea celulelor salvată");return}
+  if(id==="rcc-skin"&&e.target.value==="wow"){try{localStorage.setItem("kv_skin_pick","wow");localStorage.setItem("kv_skin","wow")}catch(x){}location.reload();return}
+  if(id==="rcc-pm"){calPM=e.target.checked;try{localStorage.setItem("kv_calpm",calPM?"1":"0")}catch(x){}toast(calPM?"Modul prețuri pornit":"Modul prețuri oprit")}});
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
