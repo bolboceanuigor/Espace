@@ -2283,7 +2283,7 @@ html.rc .rc-mrow{display:flex;height:16px;font-size:10px;color:#666}html.rc .rc-
 .rcf-r input[type=date]{width:150px}.rcf-r input[type=text],.rcf-r input[type=tel],.rcf-r input[type=email]{width:200px}.rcf-r select#rcf-st,.rcf-r select#rcf-src{width:200px}.rcf-r textarea{flex:1;resize:vertical}
 .rcf-t{width:62px!important}.rcf-tot{color:#555;margin-left:6px}
 .rcf-g{display:grid;grid-template-columns:1fr 440px;gap:22px;align-items:start}
-.rcf-box{background:#f4f5f7;border-radius:4px;margin-bottom:14px}.rcf-r2{display:grid;grid-template-columns:1fr 140px 28px;align-items:center;gap:8px;padding:6px 14px}.rcf-r2:first-child{padding-top:12px}.rcf-r2:last-child{padding-bottom:12px}.rcf-r2 input{width:100%;text-align:right}.rcf-cur{padding:4px!important}
+.rcf-box{background:#f4f5f7;border-radius:4px;margin-bottom:14px}.rcf-r2{display:grid;grid-template-columns:1fr 140px 58px;align-items:center;gap:8px;padding:6px 14px}.rcf-r2:first-child{padding-top:12px}.rcf-r2:last-child{padding-bottom:12px}.rcf-r2 input{width:100%;text-align:right}.rcf-cur{padding:4px!important}
 .rcf-bh{padding:10px 14px;font-weight:500;border-bottom:1px solid #e3e5e8}.rcf-bl{display:flex;gap:10px;justify-content:center;padding:10px 14px}.rcf-bl a{color:#1a73e8;text-decoration:none}.rcf-bl span{color:#ccc}
 .rcf-pay{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #e3e5e8}.rcf-pay input{width:110px}
 .rcf-cols{display:flex;flex-wrap:wrap;gap:5px}.rcf-cols button{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:10px;color:#666;cursor:pointer}.rcf-cols button[aria-pressed="true"]{outline:2px solid #1a73e8;outline-offset:1px}
@@ -2322,6 +2322,18 @@ html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html
 html.rc .sh.sq{position:relative}#rc-colh,#rc-cellh{position:absolute;pointer-events:none;display:block}#rc-colh{background:rgba(245,166,35,.28);z-index:6}#rc-cellh{background:#a8d4e6;z-index:7;mix-blend-mode:multiply}#rc-colh[hidden],#rc-cellh[hidden]{display:none}
 html.rc .sh.sq .sh-row:hover .sh-tl,html.rc .sh.sq .sh-row:hover .sh-name{background-color:#fbe6cf!important}
 html.rc #app .rcq input{border:0!important;height:24px!important;min-height:0!important;padding:0!important;background:transparent!important}
+
+/* RC object editor */
+.rco-r{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;margin:0 0 12px;font-size:14px}.rco-r>label{color:#212529}.rco-r>label i{color:#dc3545;font-style:normal}
+.rco-2{display:grid;grid-template-columns:minmax(420px,1fr) 1fr;gap:24px;align-items:start}.rco-map{width:100%;height:300px;border:0;border-radius:4px}
+.rco-lang a{color:#1a73e8;text-decoration:none;font-size:13px;margin-right:4px}.rco-lang a.on{color:#222}
+.rco-h4{font-size:15px;font-weight:600;margin:6px 0 10px}.rco hr{border:0;border-top:1px solid #e9ecef;margin:16px 0}
+.rco-beds,.rco-days,.rco-amen{display:flex;flex-wrap:wrap;gap:10px 18px}.rco-amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.rco-amen label,.rco-days label,.rco-beds label{display:flex;align-items:center;gap:6px;font-size:14px}
+.rco-note{background:#fff8e1;border-radius:4px;padding:10px 14px;margin:0 0 14px;font-size:13px}.rco-act{margin-top:16px;padding-left:242px}
+.rco-ph img{max-width:420px;border-radius:4px;display:block;margin:0 0 12px}.rco-noph{width:300px;height:180px;background:#f1f3f5;border-radius:4px;display:grid;place-items:center;color:#888;margin-bottom:12px}
+.rco .gb-tabs{margin-bottom:14px}.rco .gb-tabs button[data-rcoseason]{color:#1a73e8}
+@media (max-width:860px){.rco-r{grid-template-columns:1fr}.rco-2{grid-template-columns:1fr}.rco-act{padding-left:0}}
+#rcf .rcf-files .card{border:1px dashed #ccc!important;background:#f8f9fa!important;margin:0}#rcf .rcf-files label.l{display:none}#rcf .rcf-files .btn{min-height:30px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3021,7 +3033,7 @@ function takenAsk(again){reload().then(()=>{if(view==="cal")renderCal()}).catch(
 let bpop=false;
 function openBForm(focus){closeSheet();setMode("b");if(view==="cal"){bpop=true;document.body.classList.add("bpop");$("v-add").hidden=false;fillB();$("v-add").scrollTop=0}else{show("add");fillB();window.scrollTo({top:0})}if(focus)setTimeout(()=>{const f=$("f-guest");if(f)f.focus({preventScroll:true})},60)}
 function closeBPop(){if(!bpop)return;bpop=false;document.body.classList.remove("bpop");$("v-add").hidden=view!=="add";if(view==="cal")renderCal()}
-function editB(id,legacy){if(LIGHT()&&!legacy){rcfOpen(id);return}const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};fPriceTouched=true;openBForm(false);loadBkFiles(id)}
+function editB(id,legacy){if(LIGHT()&&!legacy){rcfOpen(id);return}{const o=$("f-files-off");if(o)o.id="f-files"}const b=bookings.find(x=>x.id===id);if(!b)return;form={...blankB(),...b,tag:b.tag||"",price:b.price||"",price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",mdl:b.mdl||"",eur:b.eur||"",usd:b.usd||"",oth:b.oth||"",util:b.util||"",util_cur:b.util_cur||"MDL",x:{...(b.x||{})}};fPriceTouched=true;openBForm(false);loadBkFiles(id)}
 function newB(apt,date){if(LIGHT()){rcfOpen(null,apt,date);return}form=blankB({apt,date});fPriceTouched=false;openBForm(false)}
 
 /* expense form */
@@ -6630,7 +6642,7 @@ function rcfOpen(id,apt,date){const b=id?bookings.find(x=>x.id===id):null;if(id&
   if(!b){const q=base.apt?uQuote(base.apt,base.date,1,0,0):null;if(q&&q.base>0)base.price=String(Math.round(q.total))}
   RF={b:base,tab:"i",pay:null,dep:false};rcfDraw()}
 function rcfSt(t){return t==="req"?"req":t==="closed"?"closed":t==="cancel"?"cancel":"book"}
-function rcfDraw(){if(!RF)return;let m=$("rcf");if(!m){m=document.createElement("div");m.id="rcf";document.body.appendChild(m)}
+function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-files");if(lg)lg.id="f-files-off"}let m=$("rcf");if(!m){m=document.createElement("div");m.id="rcf";document.body.appendChild(m)}
   const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur;
   const srcs=[...new Set([...(cfg.sources||[]),...(b.source?[b.source]:[])])],st=rcfSt(b.tag);
   const hh=Array.from({length:24},(_,i)=>String(i).padStart(2,"0")),mm=["00","15","30","45"];
@@ -6648,7 +6660,7 @@ function rcfDraw(){if(!RF)return;let m=$("rcf");if(!m){m=document.createElement(
     <div class="rcf-r"><label>Email</label><input type="email" id="rcf-email" value="${esc(b.email||"")}"></div>
     <div class="rcf-r"><label>Telefon supl.</label><input type="tel" id="rcf-phone2" value="${esc(x.phone2||"")}"></div>
     <div class="rcf-r"><label>Oaspeți</label><input type="number" min="0" id="rcf-pax" value="${esc(b.pax||"")}" style="width:80px"></div>
-    ${b.id?`<div class="rcf-r"><label>Fișiere</label><button type="button" class="rcf-add" data-rcffiles="1">+ Adaugă</button></div>`:""}
+    ${b.id?`<div class="rcf-r rcf-top"><label>Fișiere</label><div id="f-files" class="rcf-files"></div></div>`:""}
   </div><div class="rcf-rt">
     <div class="rcf-box"><div class="rcf-r2"><label>Preț pe noapte</label><input type="number" min="0" id="rcf-pn" value="${n&&+b.price?Math.round(+b.price/n*100)/100:""}"><select id="rcf-cur" class="rcf-cur">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===cur?"selected":""}>${{MDL:"L",EUR:"€",USD:"$"}[c]}</option>`).join("")}</select></div>
       <div class="rcf-r2"><label>Suma pentru ${n} ${plural(n,"noapte","nopți","nopți")} <i>*</i></label><input type="number" min="0" id="rcf-price" value="${esc(b.price||"")}"><span>${CL}</span></div>
@@ -6660,7 +6672,7 @@ function rcfDraw(){if(!RF)return;let m=$("rcf");if(!m){m=document.createElement(
       ${RF.dep?`<div class="rcf-pay"><input type="number" min="0" id="rcf-da" placeholder="Suma" value="${esc(x.dep||"")}"><select id="rcf-dc">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===(x.dep_cur||"MDL")?"selected":""}>${CUR_L[c]}</option>`).join("")}</select><button type="button" class="rcbtn" data-rcfdepok="1">Primită</button></div>`:""}
       ${RF.kept?`<div class="rcf-pay"><input type="number" min="0" id="rcf-dk" placeholder="Cât reținem"><input type="text" id="rcf-dn" placeholder="Pentru ce"><button type="button" class="rcbtn" data-rcfkeptok="1">Amendează</button></div>`:""}
       <div class="rcf-bl"><a href="#" data-rcfdep="1">Adaugă depozit</a><span>|</span><a href="#" data-rcfdepback="1">Returnează depozit</a><span>/</span><a href="#" data-rcfkept="1">Amendează</a></div></div>
-    <div class="rcf-box"><div class="rcf-bh">Contract online</div><div class="rcf-bl"><a href="#" data-rcfcontract="1">${b.id?"Deschide contractul":"Conectează contracte online"}</a></div></div>
+    <div class="rcf-box"><div class="rcf-bh">Contract online</div><div class="rcf-bl">${b.id?`<a href="#" data-rcfview="1">Contract, factură și link pentru oaspete</a>`:`<a href="#" data-rcfcontract="1">Conectează contracte online</a>`}</div></div>
   </div></div>`;
   m.innerHTML=`<div class="rcf-bg" data-rcfx="1"></div><div class="rcf-w" role="dialog" aria-modal="true" aria-label="${b.id?"Editare":"Rezervare nouă"}"><div class="rcf-h"><b>${b.id?"Editare":"Eveniment nou"}</b><button type="button" class="rcf-x" data-rcfx="1" aria-label="Închide">×</button></div>
     <div class="rcf-body"><div class="rcf-r rcf-obj"><label>Obiect de cazare <i>*</i></label><select id="rcf-apt">${cfg.apts.map(a=>`<option ${a===b.apt?"selected":""}>${esc(a)}</option>`).join("")}</select></div>
@@ -6669,6 +6681,7 @@ function rcfDraw(){if(!RF)return;let m=$("rcf");if(!m){m=document.createElement(
     <div class="msgs" id="rcf-msgs"></div></div>
     <div class="rcf-f">${RO?"":`<button type="button" class="rcf-save" id="rcf-save">${b.id?"Salvează modificările":"Creează"}</button>`}<button type="button" class="rcf-cancel" data-rcfx="1">Anulează</button>${b.id&&!RO?`<button type="button" class="rcf-del" id="rcf-del">Șterge</button>`:""}</div></div>`;
   m.hidden=false;document.body.classList.add("rcf-on");
+  if(RF.tab==="i"&&b.id){form={...form,id:b.id};if(BK_FILES[b.id])renderBkFiles();else loadBkFiles(b.id)}
   if(RF.tab==="h"&&b.id){AUD={kind:"booking",q:"",ref:b.id,rows:[],more:false};bvHistLoad(false)}}
 function rcfRead(){if(!RF||RF.tab!=="i")return;const g=id=>{const e=$(id);return e?e.value:null},b=RF.b,x={...(b.x||{})};
   b.apt=g("rcf-apt")||b.apt;const st=g("rcf-st");b.tag=st==="book"?(["req","closed","cancel"].includes(b.tag)?"":b.tag):st;
@@ -6683,7 +6696,7 @@ async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push
   try{await api("kv_save",{b:o,force:force===true});await reload();toast("Salvat: "+(o.guest||"fără nume")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
   catch(e){if(e.code==="taken")return takenAsk(()=>rcfSave(true));toast(navigator.onLine?"Nu s-a salvat":"Fără internet")}finally{const b2=$("rcf-save");if(b2)b2.disabled=false}}
 function rcfClose(){const m=$("rcf");if(m){m.hidden=true;m.innerHTML=""}document.body.classList.remove("rcf-on");RF=null}
-document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
+document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],[data-rcfview],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
   const b=RF.b,ds=t.dataset;
   if(ds.rcfx){rcfClose();return}
   if(t.id==="rcf-save"){rcfSave();return}
@@ -6698,6 +6711,7 @@ document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.
   if(ds.rcfdepback){if(!+(b.x||{}).dep){toast("Nu e depozit");return}b.x={...b.x,dep_st:"back"};rcfDraw();return}
   if(ds.rcfkept){RF.kept=!RF.kept;RF.dep=false;rcfDraw();return}
   if(ds.rcfkeptok){b.x={...(b.x||{}),dep_st:"kept",dep_kept:+($("rcf-dk").value||0),dep_note:$("rcf-dn").value||""};RF.kept=false;rcfDraw();return}
+  if(ds.rcfview){const id=b.id;rcfClose();bookView(id);return}
   if(ds.rcfcontract||ds.rcffiles||ds.rcfmore){const id=b.id;rcfClose();if(id){editB(id,true)}else{setSec="contract";show("settings");renderView()}}});
 document.addEventListener("input",e=>{if(!RF||!e.target.id||!e.target.id.startsWith("rcf-"))return;const id=e.target.id;
   if(id==="rcf-pn"){const n=Math.max(1,Math.round((toT($("rcf-out").value)-toT($("rcf-in").value))/DAY)||1);$("rcf-price").value=Math.round((+e.target.value||0)*n*100)/100}
@@ -6731,24 +6745,70 @@ document.addEventListener("change",e=>{const id=e.target.id;
   if(id==="rcc-skin"&&e.target.value==="wow"){try{localStorage.setItem("kv_skin_pick","wow");localStorage.setItem("kv_skin","wow")}catch(x){}location.reload();return}
   if(id==="rcc-pm"){calPM=e.target.checked;try{localStorage.setItem("kv_calpm",calPM?"1":"0")}catch(x){}toast(calPM?"Modul prețuri pornit":"Modul prețuri oprit")}});
 /* ===== RealtyCalendar object editor: left submenu, one section at a time ===== */
-let OBJ={a:"",sec:"main"};
-function rcObjOpen(a){if(!cfg.apts.includes(a))return;OBJ={a,sec:OBJ.a===a?OBJ.sec:"main"};show("obj");renderObj()}
-function renderObj(){const box=$("obj-body");if(!box||!OBJ.a)return;const a=OBJ.a;uOpen=a;
-  box.innerHTML=`<div class="rcs"><nav class="rcs-m" id="obj-m"></nav><div class="rcs-c"><h3 class="rcs-h obj-h">Editarea obiectului "${esc(a)}"</h3><div class="obj-sub" id="obj-sub"></div><div id="obj-f">${unitForm(a)}</div></div></div>`;
-  const f=$("obj-f"),root=f.firstElementChild||f,kids=[...root.children],secs=[];let main=document.createElement("div");main.dataset.osec="main";
-  const firstD=kids.findIndex(k=>k.matches("details.usec"));kids.slice(0,firstD<0?kids.length:firstD).forEach(k=>main.appendChild(k));root.insertBefore(main,root.firstChild);
-  secs.push(["main","Adresă și caracteristici"]);
-  root.querySelectorAll("details.usec").forEach((d,i)=>{d.open=true;const sm=d.querySelector("summary");const l=sm?(sm.childNodes[0]||{}).textContent||sm.textContent:"";d.dataset.osec="d"+i;secs.push(["d"+i,String(l).trim()]);if(sm)sm.hidden=true});
-  const rest=[...root.children].filter(k=>!k.dataset.osec&&!k.classList.contains("actions")&&!k.matches(".ucopy,.cpanel"));const srv=document.createElement("div");srv.dataset.osec="srv";rest.forEach(k=>srv.appendChild(k));const act=root.querySelector(":scope > .actions");root.insertBefore(srv,act||null);secs.push(["srv","De serviciu"]);
-  secs.push(["pho","Fotografii"],["hist","Istoricul modificărilor"],["arch","Arhivează"]);
-  if(!secs.some(x=>x[0]===OBJ.sec))OBJ.sec="main";
-  $("obj-m").innerHTML=`<b class="rcs-t" style="font-size:14px;color:#222">${esc(a)}</b>`+secs.map(([k,l])=>`<button type="button" data-osec="${k}" class="${OBJ.sec===k?"on":""}">${esc(l)}</button>`).join("")+`<button type="button" data-rcnav="cal" style="margin-top:14px">← La calendar</button>`;
-  root.querySelectorAll("[data-osec]").forEach(el=>{if(el.tagName!=="BUTTON")el.hidden=el.dataset.osec!==OBJ.sec});
-  const cur=secs.find(x=>x[0]===OBJ.sec);$("obj-sub").textContent=cur?cur[1]:"";
-  if(OBJ.sec==="pho"){$("obj-sub").innerHTML=`<div class="card"><p class="small" style="margin-top:0">Pozele le văd oaspeții pe pagina de rezervare.</p><div class="obj-ph">${photos[a]?`<img src="${esc(photos[a])}" alt="">`:`<div class="empty">Fără poză</div>`}</div><button type="button" class="rcbtn" data-ophoto="1">Încarcă poze</button></div>`;if(act)act.hidden=true}
-  else if(OBJ.sec==="hist"){$("obj-sub").innerHTML=`<div class="card"><button type="button" class="rcbtn" data-ohist="1">Deschide istoricul modificărilor</button></div>`;if(act)act.hidden=true}
-  else if(OBJ.sec==="arch"){$("obj-sub").innerHTML=`<div class="card"><p style="margin-top:0">Obiectul trece în arhivă: dispare din calendar și statistică, rezervările rămân. Îl puteți readuce în Setări → Obiecte.</p>${RO?"":`<button type="button" class="rcbtn" data-oarch="1" style="color:#dc3545;border-color:#dc3545">Arhivează</button>`}</div>`;if(act)act.hidden=true}
-  if(root.querySelector("#uf-ical-body"))icalLoad(a)}
+let OBJ={a:"",sec:"addr"};
+/* ===== RealtyCalendar object editor (exact tabs) ===== */
+const RCO_T=[["addr","Adresă și descriere"],["pho","Fotografii"],["char","Caracteristici"],["price","Prețuri și reduceri"],["rules","Reguli de cazare"],["amen","Dotări"],["srv","De serviciu"],["hist","Istoricul modificărilor"],["arch","Arhivează"]];
+let RCO_L="ru";
+function renderObj(){const box=$("obj-body");if(!box||!OBJ.a)return;const a=OBJ.a,u=unitOf(a);if(!RCO_T.some(x=>x[0]===OBJ.sec))OBJ.sec="addr";
+  const R=(l,inp,req)=>`<div class="rco-r"><label>${l}${req?' <i>*</i>':""}</label><div>${inp}</div></div>`,I=(id,v,w,ph,type)=>`<input type="${type||"text"}" id="${id}" value="${esc(v??"")}" style="width:${w||260}px" placeholder="${esc(ph||"")}" ${RO?"disabled":""}>`;
+  const cur=CUR_L[u.pcur||"EUR"]||"€",sec=OBJ.sec;let c="";
+  if(sec==="addr"){const ad=(cfg.addr||{})[a]||"",d=u.desc||{},h=u.how||{};
+    c=`<div class="rco-2"><div>${R("Oraș",I("rco-city",u.city||"Chișinău"),1)}${R("Sectoare",I("rco-dist",u.district||"","","Centru, Botanica, Râșcani…"))}
+      ${R("Adresa",I("rco-addr",ad,260,"str. Decebal 6/2, ap. 61")+` <a class="rcbtn" href="${esc(mapsUrl(ad||a))}" target="_blank" rel="noopener">Caută pe hartă</a>`,1)}
+      <div class="rco-r"><label>Descriere<br><span class="rco-lang">${["ru","ro","en"].map(L=>`<a href="#" data-rcolang="${L}" class="${RCO_L===L?"on":""}">${L[0].toUpperCase()+L[1]}</a>`).join(" ")}</span></label><div><textarea id="rco-desc" rows="6" style="width:100%">${esc(d[RCO_L]||"")}</textarea></div></div>
+      <div class="rco-r"><label>Cum ajungi<br><span class="rco-lang">${["ru","ro","en"].map(L=>`<a href="#" data-rcolang="${L}" class="${RCO_L===L?"on":""}">${L[0].toUpperCase()+L[1]}</a>`).join(" ")}</span></label><div><textarea id="rco-how" rows="5" style="width:100%">${esc(h[RCO_L]||"")}</textarea></div></div>
+      ${R("Coordonate",I("rco-map",u.map||"",260,"47.0245, 28.8322"))}</div>
+      <div><iframe class="rco-map" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(u.map||ad||a)}&z=15&output=embed" title="hartă"></iframe></div></div>`}
+  else if(sec==="pho")c=`<div class="rco-ph">${photos[a]?`<img src="${esc(photos[a])}" alt="">`:`<div class="rco-noph">Fără poză</div>`}</div>${RO?"":`<button type="button" class="rcf-save" data-rcophoto="1">Încarcă poze</button>`}<p class="small">Pozele le văd oaspeții pe pagina de rezervare și în modulul de rezervare.</p>`;
+  else if(sec==="char"){const b=u.beds||{};
+    c=R("Tipul obiectului",`<select id="rco-kind" style="width:260px">${Object.entries(UKIND).map(([k,l])=>`<option value="${k}" ${(u.kind||"apt")===k?"selected":""}>${l}</option>`).join("")}</select>`)
+     +R("Clădire / grup",I("rco-group",u.group||""))+R("Suprafață, m²",I("rco-area",u.area,120,"","number"))+R("Camere",I("rco-bedr",u.bedrooms,120,"","number"))+R("Băi",I("rco-baths",u.baths,120,"","number"))+R("Etaj",I("rco-floor",u.floor,120))
+     +R("Oaspeți maximum",I("rco-guests",u.guests,120,"","number"),1)+`<div class="rco-r"><label>Locuri de dormit</label><div class="rco-beds">${BEDT.map(([k,l])=>`<label><input type="number" min="0" id="rco-bed-${k}" value="${esc(b[k]||"")}" style="width:70px" ${RO?"disabled":""}> ${l}</label>`).join("")}</div></div>`}
+  else if(sec==="price"){const dw=u.dow||{},los=u.los||[];
+    c=`<div class="gb-tabs"><button type="button" aria-selected="true">Implicit</button><button type="button" data-rcoseason="1">+ Adaugă prețuri pentru sezon</button></div>
+     <h4 class="rco-h4">Preț de bază</h4>${R("Implicit",I("rco-price",u.price,100,"","number")+` <select id="rco-pcur">${["MDL","EUR","USD"].map(k=>`<option value="${k}" ${(u.pcur||"EUR")===k?"selected":""}>${CUR_L[k]}</option>`).join("")}</select> / noapte`,1)}
+     ${[1,2,3,4,5,6,0].map(w=>R(["Duminică","Luni","Marți","Miercuri","Joi","Vineri","Sâmbătă"][w],`<input type="number" min="0" data-rcodow="${w}" value="${esc(dw[w]??"")}" placeholder="${esc(u.price??"")}" style="width:100px" ${RO?"disabled":""}>`)).join("")}
+     <hr>${R("Durata minimă a rezervării",I("rco-minn",u.minn||1,80,"","number")+" noapte",1)}${R("Durata maximă",I("rco-maxn",u.maxn,80,"","number")+" noapte")}
+     <hr><h4 class="rco-h4">Reducere pentru durata rezervării</h4>${[0,1,2].map(i=>{const x=los[i]||{};return `<div class="rco-r"><label>Regula ${i+1}</label><div>de la <input type="number" min="2" data-rcolosn="${i}" value="${esc(x.n||"")}" style="width:70px"> nopți — reducere <input type="number" min="0" max="90" data-rcolosp="${i}" value="${esc(x.pct||"")}" style="width:70px"> %</div></div>`}).join("")}
+     <hr><h4 class="rco-h4">Oaspeți</h4>${R("Numărul de oaspeți peste",I("rco-xgfrom",u.xgFrom,80,"","number"))}${R("Suprataxă pentru oaspete suplimentar",I("rco-xg",u.xg,100,"","number")+` ${cur} pe noapte`)}
+     <hr><h4 class="rco-h4">Copii</h4>${R("Suprataxă pentru copil pe noapte",I("rco-xc",u.xc,100,"","number")+` ${cur} pe noapte`)}
+     <hr><h4 class="rco-h4">Alte setări</h4>${R("Taxă de curățenie",I("rco-cfee",u.cfee,100,"","number")+` ${cur}`)}
+     <hr><h4 class="rco-h4">Depozite</h4>${R("Depozit implicit",I("rco-dep",u.dep,100,"","number")+` ${cur}`)}`}
+  else if(sec==="rules"){const tsel=(id,v,from,to)=>`<select id="${id}">${Array.from({length:48},(_,i)=>String(Math.floor(i/2)).padStart(2,"0")+":"+(i%2?"30":"00")).map(t=>`<option ${t===v?"selected":""}>${t}</option>`).join("")}</select>`;
+    c=R("Ora sosirii",`de la ${tsel("rco-cin",u.cin||"14:00")}`)+R("Ora plecării",`până la ${tsel("rco-cout",u.cout||"12:00")}`)
+     +`<div class="rco-note">Ca să folosiți sosire devreme sau plecare târzie, indicați ora obișnuită de sosire și plecare.</div>`
+     +R("Zile libere înainte de sosire",I("rco-bufb",u.bufB,80,"0","number"))+R("Zile libere după plecare",I("rco-bufa",u.bufA,80,"0","number"))
+     +R("Rezervare cu cel puțin, zile înainte",I("rco-lead",u.lead,80,"0","number"))+R("Rezervare cel mult cu, zile înainte",I("rco-ahead",u.ahead,80,"365","number"))
+     +`<div class="rco-r"><label>Sosire doar în aceste zile</label><div class="rco-days">${[1,2,3,4,5,6,0].map(w=>`<label><input type="checkbox" data-rcoarr="${w}" ${(u.arr||[]).includes(w)?"checked":""}> ${WD[w]}</label>`).join("")}</div></div>`}
+  else if(sec==="amen")c=`<div class="rco-amen">${AMEN.map(([k,l])=>`<label><input type="checkbox" data-rcoamen="${k}" ${(u.amen||[]).includes(k)?"checked":""} ${RO?"disabled":""}> ${esc(l)}</label>`).join("")}</div>`;
+  else if(sec==="srv")c=R("Wi-Fi: rețea",I("rco-wifi",u.wifi))+R("Wi-Fi: parolă",I("rco-wpass",u.wpass))+R("Codul ușii / seifului",I("rco-door",u.door))+R("Codul scării",I("rco-gate",u.gate))+R("Parcare",I("rco-park",u.park))
+     +R("Curățenia durează, min",I("rco-cmin",u.cmin,80,"60","number"))+R("Menajerei pentru curățenie",I("rco-cpay",u.cpay,80,"","number")+" lei")+R("Curățenie în timpul cazării: o dată la N zile",I("rco-stay",u.stay,80,"","number"))
+     +`<div class="rco-r"><label>Note</label><div><textarea id="rco-note" rows="4" style="width:100%">${esc(u.note||"")}</textarea></div></div>`;
+  else if(sec==="hist")c=`<div id="rco-hist"><div class="empty">Încarc…</div></div>`;
+  else c=`<p>Obiectul trece în arhivă: dispare din calendar, statistică și modulul de rezervare. Rezervările rămân.</p>${RO?"":`<button type="button" class="rcf-del" data-rcoarch="1" style="margin:0">Arhivează obiectul</button>`}`;
+  const save=["addr","char","price","rules","amen","srv"].includes(sec)&&!RO?`<div class="rco-act"><button type="button" class="rcf-save" data-rcosave="${sec}">Salvează</button></div>`:"";
+  box.innerHTML=`<div class="rcs"><nav class="rcs-m">${RCO_T.map(([k,l])=>`<button type="button" data-osec="${k}" class="${sec===k?"on":""}">${l}</button>`).join("")}<button type="button" data-rcnav="cal" style="margin-top:16px">← Calendar</button></nav>
+    <div class="rcs-c rco"><h3 class="rcs-h obj-h">Editarea obiectului "${esc(a)}"</h3><div class="obj-sub">${esc((RCO_T.find(x=>x[0]===sec)||[])[1])}</div>${c}${save}</div></div>`;
+  if(sec==="hist")(async()=>{try{const rows=await api("kv_audit",{kind:"",ref:"unit:"+a,before:0});const el=$("rco-hist");if(el)el.innerHTML=rows.length?rows.map(audRow).join(""):`<div class="empty">Încă nu sunt modificări</div>`}catch(e){const el=$("rco-hist");if(el)el.innerHTML=`<div class="empty">Modificările obiectului — în jurnal: Setări → Cont</div>`}})()}
+function rcoRead(sec){const a=OBJ.a,u={...unitOf(a)},v=id=>{const e=$(id);return e?String(e.value).trim():""},n=id=>{const x=v(id).replace(",",".");return x===""?"":Math.max(0,+x||0)};let addr=null;
+  if(sec==="addr"){u.city=v("rco-city");u.district=v("rco-dist");addr=v("rco-addr");u.map=v("rco-map");const d={...(u.desc||{})},h={...(u.how||{})};d[RCO_L]=v("rco-desc");h[RCO_L]=v("rco-how");for(const o of [d,h])for(const k in o)if(!o[k])delete o[k];u.desc=Object.keys(d).length?d:"";u.how=Object.keys(h).length?h:""}
+  if(sec==="char"){u.kind=v("rco-kind");u.group=v("rco-group").slice(0,60);u.area=n("rco-area");u.bedrooms=n("rco-bedr");u.baths=n("rco-baths");u.floor=v("rco-floor").slice(0,10);u.guests=n("rco-guests");const b={};BEDT.forEach(([k])=>{const x=+v("rco-bed-"+k)||0;if(x>0)b[k]=x});u.beds=b}
+  if(sec==="price"){u.price=n("rco-price");u.pcur=v("rco-pcur");const o={};document.querySelectorAll("[data-rcodow]").forEach(x=>{const y=+String(x.value).replace(",",".");if(y>0)o[x.dataset.rcodow]=y});u.dow=Object.keys(o).length?o:"";u.minn=n("rco-minn");u.maxn=n("rco-maxn");
+    u.los=[0,1,2].map(i=>({n:parseInt((document.querySelector(`[data-rcolosn="${i}"]`)||{}).value,10)||0,pct:+((document.querySelector(`[data-rcolosp="${i}"]`)||{}).value||0)})).filter(x=>x.n>1&&x.pct>0&&x.pct<=90).sort((p,q)=>p.n-q.n);
+    u.xgFrom=n("rco-xgfrom");u.xg=n("rco-xg");u.xc=n("rco-xc");u.cfee=n("rco-cfee");u.dep=n("rco-dep")}
+  if(sec==="rules"){u.cin=v("rco-cin");u.cout=v("rco-cout");u.bufB=n("rco-bufb");u.bufA=n("rco-bufa");u.lead=n("rco-lead");u.ahead=n("rco-ahead");const ar=[...document.querySelectorAll("[data-rcoarr]:checked")].map(x=>+x.dataset.rcoarr);u.arr=ar.length===7?[]:ar}
+  if(sec==="amen")u.amen=[...document.querySelectorAll("[data-rcoamen]:checked")].map(x=>x.dataset.rcoamen);
+  if(sec==="srv"){u.wifi=v("rco-wifi");u.wpass=v("rco-wpass");u.door=v("rco-door");u.gate=v("rco-gate");u.park=v("rco-park");u.cmin=n("rco-cmin");u.cpay=n("rco-cpay");u.stay=n("rco-stay");u.note=v("rco-note").slice(0,500)}
+  for(const k of Object.keys(u))if(u[k]===""||u[k]==null)delete u[k];
+  return {u,addr}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcosave],[data-rcolang],[data-rcophoto],[data-rcoarch],[data-rcoseason]");if(!t||!OBJ.a)return;e.preventDefault();const a=OBJ.a;
+  if(t.dataset.rcolang){if(!RO){const r=rcoRead("addr");cfg={...cfg,units:{...(cfg.units||{}),[a]:r.u}}}RCO_L=t.dataset.rcolang;renderObj();return}
+  if(t.dataset.rcophoto){pickPhoto(a);return}
+  if(t.dataset.rcoseason){setSec="pricing";show("settings");renderView();return}
+  if(t.dataset.rcoarch){askDel("Arhivezi obiectul?",esc(a)+" dispare din calendar. Rezervările rămân.",()=>{const d=document.createElement("button");d.dataset.udel=a;setSec="apts";show("settings");renderView();setTimeout(()=>{const x=document.querySelector(`[data-udel="${CSS.escape(a)}"]`);if(x){x.click();setTimeout(()=>{const y=document.querySelector(`[data-udel="${CSS.escape(a)}"]`);if(y&&y.classList.contains("arm"))y.click()},60)}},120)},"Arhivează");return}
+  const sec=t.dataset.rcosave,r=rcoRead(sec);const next={...cfg,units:{...(cfg.units||{}),[a]:r.u}};if(r.addr!=null){const ad={...(cfg.addr||{})};if(r.addr)ad[a]=r.addr.slice(0,200);else delete ad[a];next.addr=ad}
+  saveCfg(next,"Salvat").then(()=>{if(view==="obj")renderObj()})});
+function rcObjOpen(a){if(!cfg.apts.includes(a))return;OBJ={a,sec:OBJ.a===a?OBJ.sec:"addr"};show("obj");renderObj()}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-osec],[data-ophoto],[data-ohist],[data-oarch]");if(!t||!OBJ.a)return;
   if(t.dataset.osec){OBJ.sec=t.dataset.osec;renderObj();return}
   if(t.dataset.ophoto){const b=document.querySelector(`[data-uphoto="${CSS.escape(OBJ.a)}"],[data-photo="${CSS.escape(OBJ.a)}"]`);if(b)b.click();else{setSec="apts";show("settings");renderView()}return}
