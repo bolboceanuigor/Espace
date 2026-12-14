@@ -2319,6 +2319,9 @@ html.rc #app label.l,html.rc .sheet label.l{text-transform:none!important;letter
 html.rc .rc-cpg{margin:10px 0 10px 22px}
 .obj-h{font-size:22px!important;margin-bottom:4px!important}.obj-sub{font-size:17px;font-weight:500;margin:0 0 14px;color:#333}.obj-ph img{max-width:320px;border-radius:4px;display:block;margin:8px 0}html.rc #v-obj details.usec{border:0!important;padding:0!important;background:none!important}html.rc #v-obj [data-osec]{margin-bottom:10px}
 html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select{height:34px!important}
+html.rc .sh.sq{position:relative}#rc-colh,#rc-cellh{position:absolute;pointer-events:none;display:block}#rc-colh{background:rgba(245,166,35,.28);z-index:6}#rc-cellh{background:#a8d4e6;z-index:7;mix-blend-mode:multiply}#rc-colh[hidden],#rc-cellh[hidden]{display:none}
+html.rc .sh.sq .sh-row:hover .sh-tl,html.rc .sh.sq .sh-row:hover .sh-name{background-color:#fbe6cf!important}
+html.rc #app .rcq input{border:0!important;height:24px!important;min-height:0!important;padding:0!important;background:transparent!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -6751,6 +6754,15 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.ophoto){const b=document.querySelector(`[data-uphoto="${CSS.escape(OBJ.a)}"],[data-photo="${CSS.escape(OBJ.a)}"]`);if(b)b.click();else{setSec="apts";show("settings");renderView()}return}
   if(t.dataset.ohist){auditPage("unit:"+OBJ.a,OBJ.a);return}
   if(t.dataset.oarch){const del=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);setSec="apts";show("settings");renderView();setTimeout(()=>{const d=document.querySelector(`[data-udel="${CSS.escape(OBJ.a)}"]`);if(d)d.scrollIntoView({block:"center"});toast("Нажмите корзину у объекта, чтобы отправить его в архив")},120)}},true);
+/* RealtyCalendar hover cross: column tint through all rows + blue cell under the cursor */
+document.addEventListener("mousemove",e=>{if(!LIGHT())return;const body=$("c-body");if(!body||!body.contains(e.target)){const c=$("rc-colh");if(c)c.hidden=true;return}
+  const sh=body.querySelector(".sh.sq"),tl=e.target.closest&&e.target.closest(".sh-tl");let col=$("rc-colh"),cell=$("rc-cellh");
+  if(!sh||!tl||e.target.closest(".sh-name")){if(col)col.hidden=true;if(cell)cell.hidden=true;return}
+  if(!col||col.parentNode!==sh){col=document.createElement("i");col.id="rc-colh";sh.appendChild(col);cell=document.createElement("i");cell.id="rc-cellh";sh.appendChild(cell)}
+  const r=tl.getBoundingClientRect(),sr=sh.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/calW);if(i<0){col.hidden=true;cell.hidden=true;return}
+  const x=r.left-sr.left+i*calW,head=sh.querySelector(".sh-head"),top=head?head.offsetHeight:0;
+  col.hidden=false;col.style.cssText=`left:${x}px;top:${top}px;width:${calW}px;height:${sh.scrollHeight-top}px`;
+  const onBar=e.target.closest(".bar");cell.hidden=!!onBar;if(!onBar)cell.style.cssText=`left:${x}px;top:${r.top-sr.top}px;width:${calW}px;height:${r.height-1}px`});
 function renderView(){try{rcSync()}catch(e){}
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
