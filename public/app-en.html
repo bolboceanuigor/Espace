@@ -2662,6 +2662,42 @@ html.rc .msheet .ms-strip i small{font-size:8.5px;font-weight:600;text-transform
 html.rc .msheet .ms-strip i.w{background:#7215e7;color:#fff}html.rc .msheet .ms-strip i.t{outline:2px solid #2e2a5c;outline-offset:1px}
 html.rc .msheet .ms-leg{display:flex;gap:14px;margin-top:8px;font-size:12px;color:#8d88a3}html.rc .msheet .ms-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#f4f1fb;margin-right:5px;vertical-align:-1px}html.rc .msheet .ms-leg i.w{background:#7215e7}
 html.rc .msheet .ms-sched input[type=date]{width:100%;box-sizing:border-box}
+/* ===== Cleanings v3: clean task layout ===== */
+html.rc #v-cln .cl2{background:#fff;border-radius:24px;padding:12px 12px 14px;box-shadow:0 2px 14px rgba(46,42,92,.07),0 0 0 1px #efecf7}
+html.rc #v-cln .cl2-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;scroll-snap-type:x proximity}html.rc #v-cln .cl2-days::-webkit-scrollbar{display:none}
+html.rc #v-cln .cl2-days button{flex:0 0 52px;height:68px;border:0;border-radius:16px;background:#f6f4fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;position:relative;scroll-snap-align:center}
+html.rc #v-cln .cl2-days button span{font-size:10.5px;font-weight:600;color:#8d88a3;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.rc #v-cln .cl2-days button b{font-size:19px;font-weight:800;color:#2e2a5c;line-height:1}
+html.rc #v-cln .cl2-days button i{font-style:normal;min-width:16px;height:16px;border-radius:8px;padding:0 4px;box-sizing:border-box;background:#efe7fe;color:#7215e7;font-size:10px;font-weight:800;display:grid;place-items:center}
+html.rc #v-cln .cl2-days button i.z{min-width:5px;width:5px;height:5px;padding:0;background:#d9d5e6}
+html.rc #v-cln .cl2-days button.td b{color:#7215e7}
+html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"]{background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3)!important;box-shadow:0 8px 18px rgba(114,21,231,.28)!important;border:0!important}
+html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"] span,html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"] b{color:#fff!important}
+html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"] i{background:rgba(255,255,255,.25);color:#fff}
+html.rc #v-cln .cl2-ttl{margin:12px 4px 8px;font-size:15px;font-weight:800;color:#2e2a5c}
+html.rc #v-cln .cl2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html.rc #v-cln .cl2-stats div{background:#f6f4fb;border-radius:16px;padding:10px 12px}
+html.rc #v-cln .cl2-stats b{display:block;font-size:26px;font-weight:800;line-height:1.1;color:#2e2a5c}html.rc #v-cln .cl2-stats span{font-size:12px;color:#8d88a3;font-weight:600}
+html.rc #v-cln .cl2-stats .ok b{color:#16a34a}html.rc #v-cln .cl2-stats .warn b{color:#ea580c}
+html.rc #v-cln .cl2-bar{height:6px;border-radius:6px;background:#efecf7;margin-top:10px;overflow:hidden}html.rc #v-cln .cl2-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#a23cd8,#7215e7)}
+html.rc #v-cln .cl2-none{display:flex;align-items:center;gap:12px;background:#f6f4fb;border-radius:16px;padding:14px}
+html.rc #v-cln .cl2-none span{font-size:26px}html.rc #v-cln .cl2-none b{display:block;color:#2e2a5c;font-size:16px}html.rc #v-cln .cl2-none small{color:#8d88a3;font-size:13px}
+html.rc #v-cln .cl2 .clst{display:inline-flex;margin-top:10px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff4e5!important;color:#c2410c!important}
+html.rc #v-cln .cl2 .clst.ok{background:#e9f9ef!important;color:#15803d!important}
+html.rc #v-cln .cl2-sec h3,html.rc #v-cln #cln-body>h3{font-size:12.5px!important;letter-spacing:.06em;text-transform:uppercase;color:#7a7494!important;font-weight:700!important;margin:20px 4px 8px!important}
+html.rc #v-cln .cl2-team{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}html.rc #v-cln .cl2-team::-webkit-scrollbar{display:none}
+html.rc #v-cln .cl2-team button{flex:0 0 auto;min-width:84px;max-width:110px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 8px rgba(46,42,92,.06),0 0 0 1px #efecf7;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit}
+html.rc #v-cln .cl2-team .ava{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ebe7f4;color:#7a7494;font-weight:800;font-size:17px}
+html.rc #v-cln .cl2-team .on .ava{background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3);color:#fff}
+html.rc #v-cln .cl2-team .ava em{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #fff}
+html.rc #v-cln .cl2-team b{font-size:13.5px;color:#2e2a5c;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.rc #v-cln .cl2-team small{font-size:11.5px;color:#8d88a3}
+html.rc #v-cln .cl2-team .on small{color:#16a34a;font-weight:700}
+html.rc #v-cln .cl2-team .add{background:transparent;box-shadow:none;border:1.5px dashed #d6cff0}html.rc #v-cln .cl2-team .add .ava{background:#f1ecfd;color:#7215e7;font-size:22px}
+html.rc #v-cln .mhead,html.rc #v-cln .mgrid{display:none!important}
+html.rc #v-cln .stname{display:inline-flex!important;align-items:center;gap:10px}html.rc #v-cln .stname .ava{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3);color:#fff;font-size:15px;font-weight:800}
+html.rc #v-cln .stname span{color:#b3adc8;font-size:12px}
+html.rc #v-cln .clh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html.rc #v-cln .clh .small{white-space:nowrap;font-size:12.5px;color:#8d88a3}html.rc #v-cln .clh .stname{font-size:17px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5774,7 +5810,7 @@ function listBlock(st,rows,d){
   const vis=withTimes(rows.filter(r=>r.status!=="skip")), pending=rows.filter(r=>!r.sent).length, wasSent=rows.some(r=>r.sent&&r.t);
   const off=st&&!isDuty(st,d);
   const dm_=st?dayMoney(st,d,rows.filter(r=>r.status==="done").map(r=>({kind:r.kind,apt:r.apt}))):null,dmode=st?dayPayOf(st,d):null;
-  let h=`<div class="card" style="margin-top:12px;padding:12px"><div class="clh">${st?`<button type="button" class="stname" data-mopen="${esc(st.id)}">${esc(st.name)} <span>▾</span></button>`:`<b style="font-size:17px">Not assigned</b>`}${st?`<span class="pill ${off?"":"ok"}">${off?"day off":"on shift"}</span>`:""}<span class="small" style="margin-left:auto">${vis.length} ${plural(vis.length,"apartment","apartments","apartments")}</span></div>
+  let h=`<div class="card" style="margin-top:12px;padding:12px"><div class="clh">${st?`<button type="button" class="stname" data-mopen="${esc(st.id)}">${LIGHT()?`<i class="ava">${esc(st.name.slice(0,1))}</i>`:""}${esc(st.name)} <span>▾</span></button>`:`<b style="font-size:17px">Not assigned</b>`}${st?`<span class="pill ${off?"":"ok"}">${off?"day off":"on shift"}</span>`:""}<span class="small" style="margin-left:auto">${vis.length} ${plural(vis.length,"apartment","apartments","apartments")}</span></div>
     ${vis.length?`<div class="lstart">Starts at <b>${esc(vis[0].eff)}</b>${vis.length>1?` · last on ${esc(vis[vis.length-1].eff)}`:""}</div>`:""}`;
   const dp=st?deepPlan(vis.filter(r=>r.kind!=="general").map(r=>r.apt),d,deepN()):{};
   h+=vis.length?vis.map((r,j)=>{const i=window._clnRows.indexOf(r),done=r.status==="done",key=r.apt+"|"+r.kind+"|"+(r.b?r.b.id:r.t?.id||""),open=clnOpenRow===key;return `<div class="lrc${done?" done":""}${open?" open":""}">
@@ -5984,20 +6020,28 @@ function renderCln(){
   const live=rows.filter(r=>r.status!=="skip"),nDone=live.filter(r=>r.status==="done").length,nLeft=live.length-nDone,nUnsent=live.filter(r=>!r.sent).length,wasSentAny=live.some(r=>r.sent);
   const tdS=todayStr(),tmS=fromT(toT(tdS)+DAY),lbl=d===tdS?"Today":d===tmS?"Tomorrow":d===fromT(toT(tdS)-DAY)?"Yesterday":"";
   const sendLine=!live.length?"":nUnsent?`<span class="clst warn">📨 ${wasSentAny?"there are changes — not sent":"the list hasn’t been sent yet"} · ${nUnsent}</span>`:`<span class="clst ok">✓ list sent</span>`;
-  let h=sw+`<section class="bal clbal">
+  const cntOf=x=>{const k=Math.round((toT(x)-toT(tdS))/DAY);if(k<-3||k>10)return -1;try{return dayRows(x).filter(r=>r.status!=="skip").length}catch(_){return -1}};
+  const hero2=`<section class="cl2">
+    <div class="cl2-days" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),n=cntOf(x);return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${x===tdS?"Today":x===tmS?"Tomorrow":WD[wdx]}</span><b>${+x.slice(8)}</b>${n>0?`<i>${n}</i>`:n===0?`<i class="z"></i>`:""}</button>`}).join("")}</div>
+    <div class="cl2-ttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
+    ${live.length?`<div class="cl2-stats"><div><b>${live.length}</b><span>${plural(live.length,"cleaning","cleanings","cleanings")}</span></div><div class="ok"><b>${nDone}</b><span>cleaned</span></div><div class="${nLeft?"warn":"ok"}"><b>${nLeft}</b><span>left</span></div></div>
+      <div class="cl2-bar"><i style="width:${Math.round(nDone/live.length*100)}%"></i></div>`:`<div class="cl2-none"><span>✨</span><div><b>No cleanings</b><small>nobody checks out this day</small></div></div>`}
+    ${sendLine}</section>`;
+  let h=sw+(LIGHT()?hero2:`<section class="bal clbal">
     <div class="cldays" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),cnt=x===d?0:0,lab=x===tdS?"Today":x===tmS?"Tomorrow":x===fromT(toT(tdS)-DAY)?"Yesterday":WD[wdx];return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${lab}</span><b>${dm(x)}</b></button>`}).join("")}</div>
     <div class="clttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
     ${live.length?`<div class="clbig"><div class="ok"><b>${nDone}</b><span>cleaned</span></div><div><b>${nLeft}</b><span>left</span></div></div>
     <div class="clbar">${live.map(r=>`<i class="${r.status==="done"?"on":""}"></i>`).join("")}</div>`:`<div class="clnone"><i>✨</i><div><b>No cleanings</b><span>nobody checks out this day</span></div></div>`}
     ${sendLine}
-  </section>`;
+  </section>`);
   if(d===tdS)h+=`<div id="rooms-box">${roomsHtml()}</div>`;
   if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span>🌙</span><div><b>Tomorrow ${tr.length} ${plural(tr.length,"cleaning","cleanings","cleanings")} — not sent</b><small>In the evening, send the cleaner tomorrow’s list</small></div><em>›</em></button>`}
   if(d===tmS)h+=`<p class="small" style="margin:10px 2px 0">Tomorrow’s list is sent in the evening. If something changes during the day (a new check-out, a different time), «Send changes» appears.</p>`;
   // maids: two per row, tap = works that day / how paid / contact
-  h+=`<div class="mhead"><h3>Cleaners · ${dm(d)}</h3><button type="button" class="maddbtn" id="addst-open" aria-label="Add a cleaner">+</button></div>${clnAddSt?`<div class="card" style="margin:0 0 10px;padding:12px"><b>New cleaner</b><p class="small" style="margin:4px 0 8px">Will work right away ${dm(d)}. Set payment, phone and messenger by tapping it.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Name" style="flex:1"><button class="btn primary" id="addst-save">Add</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Cancel</button></div>`:""}${staff.length?"":`<div class="mempty"><span>🧹</span><b>No housekeepers yet</b><p>Add a housekeeper — she will get the daily cleaning list on WhatsApp or Viber.</p><button type="button" class="mempty-add" data-addst="1">+ Add a cleaner</button></div>`}<div class="mgrid">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length,mm=dayPayOf(st,d),ct=contactOf(st);
+  if(LIGHT()){h+=`<div class="cl2-sec"><h3>Team · ${dm(d)}</h3></div><div class="cl2-team">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length;return `<button type="button" class="${on?"on":""}" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}${on?"<em></em>":""}</span><b>${esc(st.name)}</b><small>${on?(n?n+" apt.":"on shift"):"day off"}</small></button>`}).join("")}<button type="button" class="add" id="addst-open" aria-label="Add a cleaner"><span class="ava">+</span><b>Add</b><small>housekeeper</small></button></div>${clnAddSt?`<div class="card" style="margin:10px 0;padding:12px"><b>New cleaner</b><p class="small" style="margin:4px 0 8px">Will work right away ${dm(d)}. Set payment, phone and messenger by tapping it.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Name" style="flex:1"><button class="btn primary" id="addst-save">Add</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Cancel</button></div>`:""}`}
+  else h+=`<div class="mhead"><h3>Cleaners · ${dm(d)}</h3><button type="button" class="maddbtn" id="addst-open" aria-label="Add a cleaner">+</button></div>${clnAddSt?`<div class="card" style="margin:0 0 10px;padding:12px"><b>New cleaner</b><p class="small" style="margin:4px 0 8px">Will work right away ${dm(d)}. Set payment, phone and messenger by tapping it.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Name" style="flex:1"><button class="btn primary" id="addst-save">Add</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Cancel</button></div>`:""}${staff.length?"":`<div class="mempty"><span>🧹</span><b>No housekeepers yet</b><p>Add a housekeeper — she will get the daily cleaning list on WhatsApp or Viber.</p><button type="button" class="mempty-add" data-addst="1">+ Add a cleaner</button></div>`}<div class="mgrid">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length,mm=dayPayOf(st,d),ct=contactOf(st);
       return `<div class="mt2${on?" on":""}"><button type="button" class="mt2-main" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}</span><b>${esc(st.name)}</b><small>${on?`${mm.type==="none"?"fixed per month":DPAY_T[mm.type]}${n?" · "+n+" apt.":""}`:"not working"}</small></button>${ct?`<a class="mt2-msg ${ct.app}" href="${esc(ct.url)}" target="_blank" rel="noopener" aria-label="Message ${esc(st.name)} in ${MSG_N[ct.app]}">${MSG_I}<i>${MSG_S[ct.app]}</i></a>`:""}</div>`}).join("")}</div>`;
-  if(staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)))h+=`<h3>Who cleans what</h3>`;
+  if(staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)))h+=`<h3>${LIGHT()?"Day list":"Who cleans what"}</h3>`;
   staff.filter(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)).forEach(st=>{h+=listBlock(st,rows.filter(r=>r.staff===st.id),d)});
   h+="";if(false)h+=`<div class="card" style="margin-top:12px;padding:12px"><b>Another cleaner</b><p class="small" style="margin:4px 0 8px">For example a helper for today. No schedule — works only on the days you add her. PIN can be set later in ⚙.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Name" style="flex:1"><button class="btn primary" id="addst-save">Add for ${dm(d)}</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Cancel</button></div>`
     ;
