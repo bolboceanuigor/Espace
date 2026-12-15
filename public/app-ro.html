@@ -2498,6 +2498,7 @@ html.rc #c-body.rcsplit .sh.sq > .sh-row .sh-name{display:none!important}
 @font-face{font-family:"Onest Local";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/onest-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Onest Local";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/onest-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html.onest.rc body,html.onest.rc body :is(div,span,p,b,strong,i,em,a,button,input,select,textarea,label,h1,h2,h3,h4,h5,small,td,th,li,nav,section,header){font-family:"Onest Local","Onest",-apple-system,system-ui,sans-serif!important}
+body.rcf-on .delask,body.rcf-on .sheet-bg,body.rcf-on .ask{z-index:140!important}body.rcf-on .toast{z-index:150!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -6947,7 +6948,7 @@ function rcfRead(){if(!RF||RF.tab!=="i"||RF.view)return;const g=id=>{const e=$(i
   b.note=g("rcf-note")||"";b.phone=g("rcf-phone")||"";b.guest=g("rcf-guest")||"";b.email=g("rcf-email")||"";x.phone2=g("rcf-phone2")||"";b.pax=g("rcf-pax")||"";
   b.price_cur=g("rcf-cur")||b.price_cur;b.price=g("rcf-price")||"";x.com=+g("rcf-com")||0;b.x=x}
 async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push("Alegeți obiectul");if(!/^\d{4}-\d\d-\d\d$/.test(b.date))errs.push("Indicați data sosirii");if(!(b.nights>0)&&b.tag!=="req")errs.push("Plecarea trebuie să fie după sosire");
-  if(errs.length){$("rcf-msgs").innerHTML=errs.map(t=>`<div class="msg bad">${esc(t)}</div>`).join("");return}
+  if(errs.length){$("rcf-msgs").innerHTML=errs.map(t=>`<div class="msg bad">${esc(t)}</div>`).join("");toast(errs[0]);return}
   const o={tag:b.tag||"",price:+b.price||0,price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",util:+b.util||0,util_cur:b.util_cur||"MDL",oth:+b.oth||0,oth_cur:b.oth_cur||"",id:b.id||null,apt:b.apt,date:b.date,nights:+b.nights||0,guest:String(b.guest||"").trim(),phone:String(b.phone||"").trim(),email:String(b.email||"").trim().toLowerCase(),pax:parseInt(b.pax,10)||0,mdl:+b.mdl||0,eur:+b.eur||0,usd:+b.usd||0,pay:b.pay||"",who:b.who||"",source:b.source||"",note:String(b.note||"").trim(),x:b.x};
   const btn=$("rcf-save");if(btn)btn.disabled=true;
   try{await api("kv_save",{b:o,force:force===true});await reload();toast("Salvat: "+(o.guest||"fără nume")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
