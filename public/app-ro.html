@@ -2610,6 +2610,18 @@ html.rc #v-cln .rm.bad{background:#fff5f7!important;box-shadow:0 0 0 1px #fbd3dc
 html.rc #v-cln .rm.on{box-shadow:0 0 0 2px #7215e7!important}
 html.rc #v-cln .rmh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}html.rc #v-cln .rmh span{font-size:12.5px;color:#7a7494}
 html.rc #v-cln .rmg{font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#7a7494!important;font-weight:700;margin:12px 2px 6px!important}
+html.rc #v-cln .rmchips{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 2px;padding:2px;scrollbar-width:none}html.rc #v-cln .rmchips::-webkit-scrollbar{display:none}
+html.rc #v-cln .rmchips button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:0;background:#fff;box-shadow:0 0 0 1px #e8e3f5;color:#2e2a5c;font:inherit;font-size:13.5px;font-weight:700}
+html.rc #v-cln .rmchips button i{font-style:normal;min-width:20px;height:20px;border-radius:10px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;font-size:11.5px;background:#f1ecfd;color:#7215e7}
+html.rc #v-cln .rmchips .f-dirty i{background:#ffe4ea;color:#e11d48}html.rc #v-cln .rmchips .f-ready i{background:#dcfce7;color:#16a34a}html.rc #v-cln .rmchips .f-out i{background:#fff1d6;color:#c2410c}html.rc #v-cln .rmchips .f-occ i{background:#efeef4;color:#6b6782}
+html.rc #v-cln .rmchips button.on{background:linear-gradient(120deg,#a23cd8,#7a17e4 50%,#4d45e3);color:#fff;box-shadow:0 6px 14px rgba(114,21,231,.25)}html.rc #v-cln .rmchips button.on i{background:rgba(255,255,255,.25)!important;color:#fff!important}
+html.rc #v-cln .rmnone{color:#9b97ad;text-align:center;margin:18px 0}
+html.rc #v-cln .rm::after{content:"";position:absolute;inset:auto 10px 0 10px;height:0}
+html.rc #v-cln .rmact{position:fixed;left:12px;right:12px;bottom:calc(78px + max(8px,calc(env(safe-area-inset-bottom,0px) - 12px)));z-index:46;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px rgba(46,42,92,.25),0 0 0 1px #efecf7;animation:rmup .18s ease-out}
+@keyframes rmup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+html.rc #v-cln .rmact b{color:#2e2a5c;font-size:17px}html.rc #v-cln .rmact small{display:block;color:#8d88a3;margin-top:2px}
+html.rc #v-cln .rmact .actions{display:flex;gap:8px;margin-top:12px}html.rc #v-cln .rmact .btn{flex:1;height:44px;border-radius:999px!important;border:0!important;font-weight:800!important;background:#f4f1fb!important;color:#2e2a5c!important}
+html.rc #v-cln .rmact .btn.primary{background:linear-gradient(120deg,#a23cd8,#7a17e4 50%,#4d45e3)!important;color:#fff!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5886,16 +5898,21 @@ const RST={dirty:["Murdară","bad"],clean:["Curățată","cl"],inspected:["Verif
 async function loadRooms(force){if(!force&&ROOMS&&Date.now()-roomsAt<30000)return;try{ROOMS=await api("kv_rooms");roomsAt=Date.now();const b=$("rooms-box");if(b)b.innerHTML=roomsHtml()}catch(e){}}
 
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-addst]");if(!t)return;const b=$("addst-open");if(b){b.click();setTimeout(()=>{const i=$("addst-name");if(i)i.focus()},60)}});
+let roomF="all";
 function roomsHtml(){if(!ROOMS||!ROOMS.length)return "";
   const ready=ROOMS.filter(r=>(!r.stay||r.outToday)&&r.state!=="dirty").length,dirty=ROOMS.filter(r=>r.state==="dirty"&&(!r.stay||r.outToday)).length,live=ROOMS.filter(r=>r.stay&&!r.outToday).length;
-  const groups={};ROOMS.forEach(r=>{const g=unitOf(r.apt).group||"";(groups[g]=groups[g]||[]).push(r)});
+  const cat=r=>r.outToday?"out":r.stay?"occ":r.state==="dirty"?"dirty":"ready",cnt={all:ROOMS.length,dirty:0,out:0,ready:0,occ:0};ROOMS.forEach(r=>{cnt[cat(r)]++;if(r.outToday&&r.state==="dirty")cnt.dirty++});
+  const pass=r=>roomF==="all"||cat(r)===roomF||(roomF==="dirty"&&r.outToday&&r.state==="dirty");
+  const chips=`<div class="rmchips">${[["all","Toate"],["dirty","Murdare"],["out","Plecare azi"],["ready","Gata"],["occ","Ocupate"]].map(([k,l])=>`<button type="button" data-roomf="${k}" class="${roomF===k?"on":""} f-${k}">${l}<i>${cnt[k]}</i></button>`).join("")}</div>`;
+  const groups={};ROOMS.filter(pass).forEach(r=>{const g=unitOf(r.apt).group||"";(groups[g]=groups[g]||[]).push(r)});
   const card=r=>{const st=r.stay&&!r.outToday?["Ocupată","occ"]:RST[r.state]||RST.clean,sub=r.outToday?"plecare azi":r.stay?"locuiește până la "+dm(r.stay.till):r.inToday?"check-in azi":"liberă";
     return `<button type="button" class="rm ${st[1]}${roomOpen===r.apt?" on":""}" data-room="${esc(r.apt)}"><b>${esc(r.apt)}</b><span>${st[0]}</span><small>${esc(sub)}</small></button>`};
   const op=ROOMS.find(r=>r.apt===roomOpen);
-  return `<section class="rooms"><div class="rmh"><h3>Camerele acum</h3><span><i class="ok"></i>${ready} gata · <i class="bad"></i>${dirty} murdare · ${live} ocupate</span></div>
+  return `<section class="rooms"><div class="rmh"><h3>Camerele acum</h3><span><i class="ok"></i>${ready} gata · <i class="bad"></i>${dirty} murdare · ${live} ocupate</span></div>${chips}${Object.keys(groups).length?"":`<p class="rmnone">Nicio cameră în acest filtru</p>`}
     ${Object.entries(groups).map(([g,l])=>`${Object.keys(groups).length>1?`<div class="rmg">${esc(g||"Altele")}</div>`:""}<div class="rmgrid">${l.map(card).join("")}</div>`).join("")}
     ${op?`<div class="rmact"><b>${esc(op.apt)}</b>${op.at?`<small>${esc((RST[op.state]||RST.clean)[0])} · ${esc(String(op.at).slice(0,10)===todayStr()?"azi "+String(new Date(op.at).toTimeString()).slice(0,5):dm(String(op.at).slice(0,10)))}${op.by?" · "+esc(op.by):""}</small>`:""}
       <div class="actions">${op.state==="clean"?`<button type="button" class="btn primary" data-rset="inspected">✓ Verificat</button>`:""}${op.state!=="dirty"?`<button type="button" class="btn" data-rset="dirty">Marchează murdară</button>`:`<button type="button" class="btn primary" data-rset="clean">✓ Marchează curățată</button>`}</div></div>`:""}</section>`}
+document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-roomf]");if(!f)return;roomF=f.dataset.roomf;roomOpen="";const b=$("rooms-box");if(b)b.innerHTML=roomsHtml()});
 document.addEventListener("click",async e=>{const r=e.target.closest&&e.target.closest("[data-room]");if(r){roomOpen=roomOpen===r.dataset.room?"":r.dataset.room;const b=$("rooms-box");if(b)b.innerHTML=roomsHtml();return}
   const s=e.target.closest&&e.target.closest("[data-rset]");if(!s||!roomOpen)return;
   try{ROOMS=await api("kv_room_set",{apt:roomOpen,state:s.dataset.rset});roomsAt=Date.now();const b=$("rooms-box");if(b)b.innerHTML=roomsHtml()}catch(x){toast("Nu s-a salvat")}});

@@ -377,5 +377,9 @@
 "Добавь горничную — ей будет уходить список уборок на день в": "Add a housekeeper — she will get the daily cleaning list on",
 "в этот день никто не выезжает": "nobody checks out this day",
 "Пока нет горничных": "No housekeepers yet",
-"Нет уборок": "No cleanings"
+"Нет уборок": "No cleanings",
+"Нет номеров в этом фильтре": "No rooms in this filter",
+"Грязные": "Dirty",
+"Готовы": "Ready",
+"Заняты": "Occupied"
 }

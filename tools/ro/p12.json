@@ -377,5 +377,9 @@
 "Добавь горничную — ей будет уходить список уборок на день в": "Adaugă o menajeră — va primi lista curățeniilor pe zi pe",
 "в этот день никто не выезжает": "în această zi nu pleacă nimeni",
 "Пока нет горничных": "Încă nu ai menajere",
-"Нет уборок": "Nicio curățenie"
+"Нет уборок": "Nicio curățenie",
+"Нет номеров в этом фильтре": "Nicio cameră în acest filtru",
+"Грязные": "Murdare",
+"Готовы": "Gata",
+"Заняты": "Ocupate"
 }
