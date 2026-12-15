@@ -4874,6 +4874,7 @@ function rcPopX(){const p=$("rcpop");if(p)p.hidden=true}
 document.addEventListener("pointerdown",e=>{const p=$("rcpop");if(p&&!p.hidden&&!p.contains(e.target)&&!e.target.closest(".bar,.sh-name,#c-rcview"))rcPopX()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")rcPopX()});
 document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="c-body")rcPopX()},true);
+const dLongN=d=>{const x=new Date(d+"T00:00:00Z");return x.getUTCDate()+" "+MONTHS_G[x.getUTCMonth()]+" "+x.getUTCFullYear()};
 const dLong=d=>{const x=new Date(d+"T00:00:00Z");return x.getUTCDate()+" "+MONTHS_G[x.getUTCMonth()]+" "+x.getUTCFullYear()+" "};
 function rcBookPop(id,el){const b=bookings.find(x=>x.id===id);if(!b)return;const tg=tagOf(b);
   const kind=tg==="req"?"Cerere":tg==="cancel"?"Anulare":tg==="closed"?"Închis":"Rezervare";
@@ -6829,7 +6830,7 @@ const MIC={obj:RMI('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/
 function rcmView(){const b=RF.b,x=b.x||{},n=+b.nights||0,cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur,ps=payState(b),paid=fromEurC(eurOf(b),cur),debt=ps.state==="paid"?0:(ps.left||(+b.price||0));
   const row=(l,v)=>`<div class="rcm-row"><span>${l}</span><b>${v}</b></div>`;
   let body="";
-  if(RF.tab==="i")body=`<div class="rcm-card">${row("Obiect",esc(b.apt))}${row("Sosire",esc(dLong(b.date).replace(" ",""))+(x.tin?" · "+esc(x.tin):""))}${row("Plecare",esc(dLong(endOf(b)).replace(" ",""))+(x.tout?" · "+esc(x.tout):"")+`<br><small>(nopți: ${n})</small>`)}</div>
+  if(RF.tab==="i")body=`<div class="rcm-card">${row("Obiect",esc(b.apt))}${row("Sosire",esc(dLongN(b.date))+(x.tin?" · "+esc(x.tin):""))}${row("Plecare",esc(dLongN(endOf(b)))+(x.tout?" · "+esc(x.tout):"")+`<br><small>(nopți: ${n})</small>`)}</div>
     <div class="rcm-card"><div class="rcm-row"><span>Suma</span><b>${b.price?`<a href="#" class="rcm-calc" data-rcmcalc="1">Calculul sumei ⌄</a> `:""}<strong>${esc(fmt0(+b.price||0))} ${CL}</strong></b></div>${RF.calc&&b.price?`<div class="rcm-calcb">${n} × ${esc(fmt0(Math.round((+b.price||0)/Math.max(1,n))))} ${CL}${+x.com?` · comision ${esc(fmt0(+x.com))} ${CL}`:""}</div>`:""}
       ${row("Achitat",`<strong>${esc(fmt0(paid))} ${CL}</strong>`)}${row("Datorie",`<strong class="${debt?"red":""}">${esc(fmt0(debt))} ${CL}</strong>`)}${row("Depozit depus",`<strong>${esc(fmt0(x.dep_st==="held"?+x.dep||0:0))} ${esc(CUR_L[x.dep_cur||"MDL"]==="lei"?"L":CUR_L[x.dep_cur||"MDL"]||"L")}</strong>`)}</div>
     <div class="rcm-card">${row("Nume",esc(b.guest||"—"))}${b.phone?row("Telefon",`<a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`):""}${b.email?row("Email",esc(b.email)):""}${b.source?row("Sursa",esc(b.source)):""}${b.note?`<div class="rcm-note">${esc(b.note)}</div>`:""}</div>
@@ -7146,6 +7147,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest&&e.target.closest("#c-today")){const el=$("c-body");el.scrollTo({left:calB*calW,behavior:"smooth"});return}
   {const nv=e.target.closest("[data-calnav]");if(nv){calOff+=(+nv.dataset.calnav)*CAL_N;renderCal();return}}
   const tl=e.target.closest("[data-tl]"); if(tl&&calPM){const x=e.clientX-tl.getBoundingClientRect().left;const i=Math.floor(x/calW);pmTap(tl.dataset.tl,fromT(calS0+i*DAY));return}
+  if(tl&&!e.target.closest(".bar")&&LIGHT()){const x=e.clientX-tl.getBoundingClientRect().left;const i=Math.floor(x/calW);newB(tl.dataset.tl,fromT(calS0+i*DAY));return}
   if(tl&&!e.target.closest(".bar")){const x=e.clientX-tl.getBoundingClientRect().left;const i=Math.floor(x/calW);const tp=document.createElement("i");tp.className="tap-plus";tp.textContent="+";tp.style.left=(i*calW+2.5)+"px";tl.appendChild(tp);setTimeout(()=>{tp.remove();newB(tl.dataset.tl,fromT(calS0+i*DAY))},220);return}
   const rdy=e.target.closest("[data-ready]");
   if(rdy){e.stopPropagation();const a=rdy.dataset.ready,s=aptNow(a);
