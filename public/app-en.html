@@ -2309,7 +2309,8 @@ html.rc #v-settings h2#set-title{display:none}
 @media (max-width:859px){.rcs{grid-template-columns:1fr}.rcs-m{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 12px}.rcs-g{width:100%}}
 
 /* RC: bootstrap-like controls everywhere in the shell */
-html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select,html.rc #app textarea,html.rc .sheet input:not([type=checkbox]):not([type=radio]),html.rc .sheet select,html.rc .sheet textarea{border-radius:4px!important;background-color:#fff!important;border:1px solid #ced4da!important;box-shadow:none!important;min-height:34px!important;font-size:14px!important;padding:5px 9px!important;color:#212529!important}
+html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select,html.rc #app textarea,html.rc .sheet input:not([type=checkbox]):not([type=radio]),html.rc .sheet select,html.rc .sheet textarea{border-radius:10px!important;background-color:#fff!important;border:1px solid #e3def3!important;box-shadow:none!important;min-height:40px!important;font-size:15px!important;padding:6px 12px!important;color:#2e2a5c!important}
+@media (max-width:599px){html.rc #app input:not([type=checkbox]):not([type=radio]):not([type=range]),html.rc #app select,html.rc #app textarea,html.rc .sheet input:not([type=checkbox]):not([type=radio]),html.rc .sheet select,html.rc .sheet textarea{font-size:16px!important;min-height:44px!important;border-radius:12px!important}}
 html.rc #app textarea,html.rc .sheet textarea{min-height:70px!important}
 html.rc #app .card,html.rc .sheet .card{border-radius:4px!important;box-shadow:none!important;border:1px solid #e3e3e3!important;background:#fff!important}
 html.rc #app .btn,html.rc .sheet .btn{border-radius:4px!important;min-height:34px!important;font-size:14px!important;font-weight:400!important;box-shadow:none!important;border:1px solid #ced4da!important;background:#fff!important;color:#212529!important}
@@ -2576,7 +2577,7 @@ html.rc #v-cln .lnum{width:28px!important;height:28px!important;border-radius:50
 html.rc #v-cln .la b{color:#2e2a5c!important;font-size:16.5px!important}
 html.rc #v-cln .la em{color:#d97706!important;font-style:normal;font-weight:700}
 html.rc #v-cln .ldeep{color:#7a5cd6!important}
-html.rc #v-cln .ltm{min-width:84px!important;width:84px!important;height:40px!important;border-radius:12px!important;border:1px solid #e3def3!important;background:#faf8ff!important;color:#2e2a5c!important;font-weight:700!important;font-size:15px!important;text-align:center;padding:0 6px!important;-webkit-appearance:none;appearance:none}
+html.rc #app #v-cln .ltm{min-width:88px!important;width:88px!important;min-height:40px!important;padding:0 4px!important;height:40px!important;border-radius:12px!important;border:1px solid #e3def3!important;background:#faf8ff!important;color:#2e2a5c!important;font-weight:700!important;font-size:15px!important;text-align:center;padding:0 6px!important;-webkit-appearance:none;appearance:none}
 html.rc #v-cln .ltm::-webkit-calendar-picker-indicator{display:none}
 html.rc #v-cln .lok{width:44px!important;height:40px!important;border-radius:12px!important;border:0!important;background:#efeaff!important;color:#7215e7!important;font-weight:800!important;font-size:18px!important;flex:none}
 html.rc #v-cln .lok.on,html.rc #v-cln .lrc.done .lok{background:linear-gradient(150deg,#34d399,#10b981)!important;color:#fff!important}
@@ -2698,6 +2699,34 @@ html.rc #v-cln .stname{display:inline-flex!important;align-items:center;gap:10px
 html.rc #v-cln .stname span{color:#b3adc8;font-size:12px}
 html.rc #v-cln .clh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 html.rc #v-cln .clh .small{white-space:nowrap;font-size:12.5px;color:#8d88a3}html.rc #v-cln .clh .stname{font-size:17px!important}
+/* ===== Espace form system (all RC pages): one size, no overlaps ===== */
+html.rc #app :is(input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],input[type=time],input[type=search],input:not([type]),select,textarea):not(.ltm):not([type=checkbox]):not([type=radio]),
+html.rc #sheet :is(input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],input[type=time],input:not([type]),select,textarea):not([type=checkbox]):not([type=radio]){
+  box-sizing:border-box;max-width:100%;min-height:44px;border:1px solid #e3def3;border-radius:12px;background:#fff;color:#2e2a5c;font-size:16px;padding:0 12px;font-family:inherit;-webkit-appearance:none;appearance:none}
+html.rc #app textarea,html.rc #sheet textarea{padding:10px 12px;min-height:84px}
+html.rc #app :is(input,select,textarea):focus,html.rc #sheet :is(input,select,textarea):focus{outline:none;border-color:#7215e7!important;box-shadow:0 0 0 3px rgba(114,21,231,.14)}
+html.rc #app input[type=date],html.rc #sheet input[type=date]{text-align:left;display:flex;align-items:center}
+html.rc #app input::-webkit-date-and-time-value{text-align:left}
+html.rc #app select,html.rc #sheet select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7494' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px}
+html.rc #app .btn,html.rc #sheet .btn{min-height:44px;border-radius:999px!important;font-weight:700;font-size:15px;padding:0 18px;border:0!important;background:#f4f1fb!important;color:#2e2a5c!important;box-shadow:none!important}
+html.rc #app .btn.primary,html.rc #sheet .btn.primary{background:linear-gradient(120deg,#a23cd8,#7a17e4 50%,#4d45e3)!important;color:#fff!important;box-shadow:0 6px 16px rgba(114,21,231,.25)!important}
+html.rc #app .btn.sm,html.rc #sheet .btn.sm{min-height:38px;font-size:14px;padding:0 14px}
+html.rc #app .actions,html.rc #sheet .actions{display:flex;gap:8px;flex-wrap:wrap}html.rc #app .actions .btn,html.rc #sheet .actions .btn{flex:1 1 auto}
+/* payout form */
+html.rc #v-cln .pc-form.pc3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;background:#f8f6fd;border-radius:16px;padding:12px}
+html.rc #v-cln .pc-form .po3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+html.rc #v-cln .pc-form .po3 label{display:flex;align-items:center;gap:4px;height:46px;border:1px solid #e3def3;border-radius:12px;background:#fff;padding:0 10px;position:static}
+html.rc #app #v-cln .pc-form .po3 label input{border:0!important;box-shadow:none!important;min-height:0!important;height:100%!important;padding:0!important;flex:1;min-width:0;width:100%;text-align:right;font-weight:700;background:transparent!important}
+html.rc #v-cln .pc-form .po3 label span{position:static!important;transform:none!important;flex:none;color:#8d88a3;font-weight:700;font-size:14px;pointer-events:none}
+html.rc #v-cln .pc-form .po-sum{grid-column:1/-1;font-size:13px;color:#8d88a3;font-weight:600}
+html.rc #v-cln .pc-form #po-date{grid-column:1/-1;width:100%}
+html.rc #v-cln .pc-form #po-note{grid-column:1/-1;width:100%}
+html.rc #v-cln .pc-form .btn{width:100%}
+html.rc #v-cln .pc-form .po-rate{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7494}html.rc #v-cln .pc-form .po-rate[hidden]{display:none}html.rc #app #v-cln .pc-form .po-rate input{width:90px;min-height:38px!important}
+html.rc #v-cln .owrow{border:0!important;border-radius:16px;background:#fff;padding:12px 4px;border-bottom:1px solid #f0edf7!important}
+html.rc #v-cln .pc-add{width:100%;height:44px;border-radius:999px;border:1.5px dashed #d6cff0!important;background:#fff!important;color:#7215e7!important;font-weight:700;margin-top:8px}
+html.rc #v-cln .pjwrap>p.small,html.rc #v-cln details>p.small{padding:0 14px 14px;margin:6px 0 0!important;font-size:12.5px;color:#8d88a3;line-height:1.45}
+html.rc #v-cln details{overflow:hidden}html.rc #v-cln .owlist{padding:0 12px}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
