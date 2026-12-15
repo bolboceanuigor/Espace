@@ -2511,6 +2511,20 @@ html.rc .delask .delbtns .btn:last-child{color:#ff3b30!important;font-weight:600
 html.rc .delask .delbtns .btn:active{background:#f0f0f2!important}
 .rc-logo img{filter:hue-rotate(22deg) saturate(1.15)}
 html.rc:root[data-skin] .sh.sq .sh-name span,html.rc #rc-v .rcn-r .sh-name span,html.rc .sh-name span{color:#2e2a5c!important;font-weight:600!important}html.rc #rc-v .rcv-c button,html.rc .crc [data-rcgo="today"],html.rc [data-rcgo="today"]{color:#2e2a5c!important;font-weight:700!important}
+/* ===== Espace violet theme: one cohesive look (header, grid, bars, today) ===== */
+html.rc{--th:#7215e7;--th-ink:#2e2a5c;--th-z:#f7f5fc;--th-line:#ebe7f4;--th-we:#c2389e}
+html.rc #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#a23cd8 0%,#7a17e4 48%,#4d45e3 100%)!important}
+html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-name,html.rc #rc-v .rcn-r.z0{background-color:var(--th-z)!important}
+html.rc:root[data-skin] .sh.sq .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z1 .sh-tl,html.rc:root[data-skin] .sh.sq .sh-row.z0 .sh-tl{background-image:linear-gradient(to right,transparent calc(var(--W) - 1px),var(--th-line) calc(var(--W) - 1px))!important}
+html.rc:root[data-skin] .sh.sq .sh-row,html.rc #rc-v .rcn-r{border-bottom-color:var(--th-line)!important}
+html.rc:root[data-skin] .sh.sq .sh-day.we b,html.rc:root[data-skin] .sh.sq .sh-day.we small{color:var(--th-we)!important}
+html.rc:root[data-skin] .sh.sq .sh-day.today{box-shadow:inset 0 -3px 0 var(--th)!important}
+html.rc:root[data-skin] .sh.sq .sh-day.today b,html.rc:root[data-skin] .sh.sq .sh-day.today small{color:var(--th)!important}
+html.rc:root[data-skin] .sh-tl .td{box-shadow:inset 2px 0 0 var(--th)!important}
+html.rc:root[data-skin] .sh.sq .bar{border-radius:7px!important;border:0!important;border-left:3px solid color-mix(in srgb,var(--c) 55%,#2e2a5c)!important;box-shadow:0 1px 2px rgba(46,42,92,.10)!important}
+html.rc:root[data-skin] .sh.sq .bar:not(.unp):not(.cancel){background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 100%)!important}
+html.rc:root[data-skin] .sh.sq .bar,html.rc:root[data-skin] .sh.sq .bar .nm,html.rc:root[data-skin] .sh.sq .bar span:not(.pg):not(.bd):not(.amt){color:var(--th-ink)!important}
+html.rc .rcv-mon::before{filter:none}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3111,8 +3125,8 @@ function readX(){const g=id=>$(id)?$(id).value.trim():null;if(g("f-kids")===null
   const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)&&x>0?Math.round(x*100)/100:0};
   const x={...(form.x||{}),col:g("f-col")||"",kids:parseInt(g("f-kids"),10)||0,lang:g("f-lang"),tin:g("f-tin"),tout:g("f-tout"),team:g("f-team"),dep:n(g("f-dep")),dep_cur:g("f-depcur")||"MDL",dep_st:g("f-depst"),dep_kept:n(g("f-depkept")),dep_note:g("f-depnote"),com_pct:Math.min(100,n(g("f-compct"))),com:n(g("f-com"))};
   if(!x.dep&&!x.dep_st)delete x.dep_cur;for(const k in x)if(x[k]===""||x[k]===0)delete x[k];return x}
-const RC_SWN=["Авто (по источнику)","Красный","Зелёный","Голубой","Синий","Фиолетовый","Жёлтый","Коричневый","Оранжевый","Серый"];
-const RC_SW=["","#fe7f7f","#99e599","#c5e9ff","#80a6ef","#bf7fbf","#ffff80","#ccb299","#fada98","#7f7f7f"];
+const RC_SWN=["Авто (по источнику)","Розовый","Зелёный","Голубой","Синий","Фиолетовый","Жёлтый","Коричневый","Оранжевый","Серый"];
+const RC_SW=["","#fbb8cf","#b6ead3","#cfe6fd","#b7c3fb","#d9ccfd","#fde9a6","#e6d3c3","#fdd2b0","#9d98b3"];
 function fColsDraw(){const el=$("f-cols");if(!el)return;const v=($("f-col")||{}).value||"";el.innerHTML=RC_SW.map(c=>`<button type="button" role="radio" aria-checked="${c===v}" data-fcol="${c}" title="${c?c:"Авто — по источнику"}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fcol]");if(!t)return;$("f-col").value=t.dataset.fcol;fColsDraw()});
 function comPct(src){const c=cfg.com||{};return +c[src]||0}
@@ -4714,8 +4728,9 @@ const LIGHT=()=>document.documentElement.getAttribute("data-skin")==="host";
 const CH_VAR={"Airbnb":"--ch-airbnb","Booking":"--ch-booking","Прямой":"--ch-direct","Instagram":"--ch-insta","Viber/Telegram":"--ch-msg","Повторный":"--ch-repeat"};
 function barColLight(b){const tg=tagOf(b);if(tg==="cancel")return "var(--ch-closed)";if(tg==="closed")return "var(--ch-closed)";if(tg==="req")return "var(--ch-req)";if(tg==="airbnb"||b.source==="Airbnb"||b.pay==="Airbnb")return "var(--ch-airbnb)";if(tg==="booking")return "var(--ch-booking)";
   const v=CH_VAR[b.source];return v?`var(${v})`:b.source?"var(--ch-other)":"var(--ch-direct)"}
-const RC_COL={req:"#99e599",airbnb:"#fe7f7f",booking:"#80a6ef",closed:"#7f7f7f",cancel:"#cfcfcf",direct:"#c5e9ff"};
-function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
+const RC_COL={req:"#b6ead3",airbnb:"#fbb8cf",booking:"#b7c3fb",closed:"#9d98b3",cancel:"#e6e3ee",direct:"#d9ccfd"};
+const RC_OLD={"#fe7f7f":"#fbb8cf","#99e599":"#b6ead3","#c5e9ff":"#cfe6fd","#80a6ef":"#b7c3fb","#bf7fbf":"#d9ccfd","#ffff80":"#fde9a6","#ccb299":"#e6d3c3","#fada98":"#fdd2b0","#7f7f7f":"#9d98b3"};
+function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return RC_OLD[own]||own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
 let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el&&el.classList.contains("rcsplit")){rcVFit();return}if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
@@ -6909,7 +6924,7 @@ let RF=null;
 function rcfOpen(id,apt,date){const b=id?bookings.find(x=>x.id===id):null;if(id&&!b)return;
   const base=b?{...b,x:{...(b.x||{})}}:{...blankB({apt:apt||cfg.apts[0]||"",date:date||todayStr()}),tag:"",price_cur:(unitOf(apt||cfg.apts[0]||"").pcur||"EUR")};
   if(!b){const q=base.apt?uQuote(base.apt,base.date,1,0,0):null;if(q&&q.base>0)base.price=String(Math.round(q.total))}
-  RF={b:base,tab:"i",pay:null,dep:false,view:!!(b&&rcPhone())};rcfDraw()}
+  if(base.x&&RC_OLD[base.x.col])base.x.col=RC_OLD[base.x.col];RF={b:base,tab:"i",pay:null,dep:false,view:!!(b&&rcPhone())};rcfDraw()}
 function rcfSt(t){return t==="req"?"req":t==="closed"?"closed":t==="cancel"?"cancel":"book"}
 function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-files");if(lg)lg.id="f-files-off"}let m=$("rcf");if(!m){m=document.createElement("div");m.id="rcf";document.body.appendChild(m)}
   const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",CL={MDL:"L",EUR:"€",USD:"$"}[cur]||cur;
