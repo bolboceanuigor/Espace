@@ -2445,6 +2445,23 @@ html.rc #c-body.rcsplit{flex:1;min-width:0;width:auto!important;max-width:none!i
 html.rc #c-body.rcsplit .sh.sq > .sh-row .sh-name{display:none!important}
 #c-body.rcsplit .sh.sq{width:max-content}
 #rc-v .rcv-mon{position:absolute;left:var(--L);right:0;top:0;height:30px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;color:#222;pointer-events:none;background:no-repeat calc(50% - 80px) center/18px;z-index:3}#rc-v .rcv-mon::before{content:"";width:18px;height:18px;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333aaee' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2'/%3E%3C/svg%3E")}#rc-v .rcv-clip .rc-mrow span{visibility:hidden}
+
+/* Facebook-like bottom bar (phone, RC look) */
+#rc-fb{display:none}
+@media (max-width:599px){
+  html.rc #rc-fb{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;height:58px;align-items:center;justify-content:space-around;
+    background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.08);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+  html.rc.fb-hide #rc-fb{transform:translateY(calc(100% + 30px));opacity:0}
+  html.rc #rc-fb button{border:0;background:none;color:#1c1e21;width:52px;height:46px;border-radius:23px;display:grid;place-items:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html.rc #rc-fb button.on{color:#0866ff;background:rgba(8,102,255,.10)}
+  html.rc #rc-fb button.on .fbf{fill:currentColor}
+  html.rc #rc-fb .rc-badge{position:absolute;top:4px;right:8px;background:#e41e3f;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:9px;padding:0 5px;line-height:17px;min-width:17px;text-align:center}
+  html.rc .rc-fbme span{width:30px;height:30px;border-radius:50%;background:#1c1e21;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  html.rc #rc-v{padding-bottom:84px;box-sizing:border-box}
+  html.rc #app main,html.rc #app .wrap{padding-bottom:96px!important}
+  html.rc #rc-mail{display:none!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2507,6 +2524,14 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
     <button type="button" data-rcnav="upd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Updates</span></button>
   </nav>
 </aside>
+<nav id="rc-fb" aria-label="Menu">
+  <button type="button" data-rcnav="cal" aria-label="Calendar"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect class="fbf" x="7" y="12" width="4" height="4" rx="1"/></svg></button>
+  <button type="button" data-rcnav="gb" aria-label="Guests and bookings"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 3.1-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17.6 13.6c2 .4 3.2 2.2 3.4 4.6"/></svg></button>
+  <button type="button" data-rcnav="st" aria-label="Statistics"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></button>
+  <button type="button" data-rcnav="dp" aria-label="Deposits"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></button>
+  <button type="button" id="rc-fbbell" aria-label="Notifications"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5"/><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-fbbell-n" hidden></i></button>
+  <button type="button" id="rc-fbme" class="rc-fbme" aria-label="Menu"><span id="rc-fbava">E</span></button>
+</nav>
 <div id="rc-top">
   <button type="button" class="rc-ham" id="rc-ham" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="rc-help"><a href="mailto:support@espace.md">support@espace.md</a><small>Contact support</small></span>
@@ -4669,7 +4694,7 @@ function rcSplit(el){const sh=el.querySelector(".sh.sq");if(!sh)return false;con
   if(!el._hsync){el._hsync=1;el.addEventListener("scroll",rcHSync,{passive:true})}rcHSync();
   rcVFit();return true}
 function rcHSync(){const V=$("rc-v"),el=$("c-body");if(!V||!el)return;const h=V.querySelector(".rcv-clip .rcv-hw");if(h)h.style.transform=`translate3d(${-el.scrollLeft}px,0,0)`;const m=V.querySelector(".rcv-mon");if(m&&calW){const d=new Date(calS0+Math.round(el.scrollLeft/calW)*DAY),t=MONTHS[d.getUTCMonth()]+", "+d.getUTCFullYear();if(m.textContent!==t)m.textContent=t}}
-function rcVFit(){const V=$("rc-v");if(!V)return;const top=V.getBoundingClientRect().top,maxH=Math.max(220,innerHeight-top-6),need=V.querySelector(".rcv-h").offsetHeight+V.querySelector(".rcv-b").scrollHeight+2;V.style.height=Math.min(need,maxH)+"px"}
+function rcVFit(){const V=$("rc-v");if(!V)return;const top=V.getBoundingClientRect().top,maxH=Math.max(220,innerHeight-top-6),need=V.querySelector(".rcv-h").offsetHeight+V.querySelector(".rcv-b").scrollHeight+2+84;V.style.height=Math.min(need,maxH)+"px"}
 function rcUnsplit(){const V=$("rc-v");if(!V)return;const el=$("c-body");if(el){el.classList.remove("rcsplit");V.parentNode.insertBefore(el,V)}V.remove()}
 function calPan(el){if(el._pan)return;el._pan=1;let sx=0,sy=0,l0=0,t0=0,ax=null,last=[],raf=0;
   const stop=()=>{cancelAnimationFrame(raf);raf=0};
@@ -6744,8 +6769,8 @@ const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"st",dp:"dp",settings:"
 function rcOn(){return LIGHT()}
 function rcSync(){document.documentElement.classList.toggle("rc",rcOn());const o=$("rc-org");if(o&&ME&&ME.org)o.textContent=ME.org.name||ME.org.code||"espace";const a=$("rc-accn");if(a&&ME&&ME.org)a.textContent=ME.org.code||"";
   {const tt=$("rc-ttl");if(tt)tt.textContent=({cal:"Calendar",gb:"Guests and bookings",pr:"Partners",cm:"Channel manager",st:ST.mode==="rep"?"Reports":"Statistics",dp:"Deposits",settings:"Settings",obj:"Unit",tr:"Trash"})[view]||"Calendar"}
-  const nav=view==="cln"?"":view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));
-  const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}const bm=$("rc-mail-n");if(bm){bm.hidden=!bn;bm.textContent=bn>9?"9+":bn||""}}
+  const nav=view==="cln"?"":view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav],#rc-fb [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));{const av=$("rc-fbava");if(av)av.textContent=(typeof meIni==="function"?meIni():"E")}document.documentElement.classList.remove("fb-hide");
+  const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}const bf=$("rc-fbbell-n");if(bf){bf.hidden=!bn;bf.textContent=bn>9?"9+":bn||""}const bm=$("rc-mail-n");if(bm){bm.hidden=!bn;bm.textContent=bn>9?"9+":bn||""}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell,#rc-flt,#rc-new,#rc-mail");
   if(!t){document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);if(!(e.target.closest&&e.target.closest("#rc-side")))document.documentElement.classList.remove("rc-open");return}
   if(t.id==="rc-flt"){const v=$("c-rcview");if(view!=="cal"){show("cal");renderView()}setTimeout(()=>{const b=$("c-rcview")||t;b===t?openCalMenu():b.click()},50);return}
@@ -7047,6 +7072,12 @@ async function renderTR(){const box=$("tr-body");if(!box)return;if(!TR){box.inne
 async function trRestore(id,force){try{await api("kv_trash_restore",{id,force:!!force});await reload();TR=null;toast("Booking restored");renderTR()}
   catch(e){if(e.code==="taken"){if(ROLE==="owner"||ROLE==="manager")askDel("These dates are already taken","This property already has another booking on these nights. Restore anyway (overbooking)?",()=>trRestore(id,true),"Restore");else toast("These dates are already taken");return}toast("Could not restore")}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-trrest]");if(t)trRestore(t.dataset.trrest)});
+
+/* ===== Facebook-like bottom bar on the phone: hides when you scroll down, comes back when you scroll up ===== */
+(function(){let lastY=new WeakMap(),hidden=false;const set=h=>{if(h===hidden)return;hidden=h;document.documentElement.classList.toggle("fb-hide",h)};
+  document.addEventListener("scroll",e=>{if(!document.documentElement.classList.contains("rc")||innerWidth>=600)return;const t=e.target===document?document.scrollingElement:e.target;if(!t||t.id==="c-body")return;
+    const y=t.scrollTop,p=lastY.get(t)??y;lastY.set(t,y);const d=y-p;if(y<20){set(false);return}if(d>6)set(true);else if(d<-6)set(false)},{capture:true,passive:true})})();
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#rc-fbbell,#rc-fbme");if(!t)return;if(t.id==="rc-fbbell"){const ob=$("open-bell");if(ob)ob.click();return}document.documentElement.classList.toggle("rc-open")});
 function renderView(){try{rcSync()}catch(e){}if(view!=="cal")rcUnsplit();
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
