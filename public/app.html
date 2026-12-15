@@ -2510,6 +2510,7 @@ html.rc .delask .delbtns .btn+.btn{border-left:.5px solid #d8d8dc!important}html
 html.rc .delask .delbtns .btn:last-child{color:#ff3b30!important;font-weight:600!important}
 html.rc .delask .delbtns .btn:active{background:#f0f0f2!important}
 .rc-logo img{filter:hue-rotate(22deg) saturate(1.15)}
+html.rc:root[data-skin] .sh.sq .sh-name span,html.rc #rc-v .rcn-r .sh-name span,html.rc .sh-name span{color:#1c1c1e!important}html.rc #rc-v .rcv-c button,html.rc .crc [data-rcgo="today"],html.rc [data-rcgo="today"]{color:#1c1c1e!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
