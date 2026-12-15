@@ -6430,11 +6430,18 @@ document.addEventListener("change",e=>{const el=e.target,ds=el.dataset||{};if(!P
     saveMany(ch,ord.length-k>1?`${r.apt} — ${el.value}, следующие сдвинуты`:`${r.apt} — ${el.value}`)}
   if(ds.lwho!=null){const r=window._clnRows[+ds.lwho];if(!r)return;const ord=blockRows(el.value),nt=ord.length?addH(ord[ord.length-1].eff,1):"10:00";clnSaveTask({...rowTask(r),staff_id:el.value,time:nt},"Перенесено: "+stName(el.value)+" · "+nt)}
 });
-async function clnSaveTask(t,msg){try{await api("kv_task_save",{t});
+function scrPos(){const y=window.scrollY,els=[...document.querySelectorAll("main,#app,.wrap,#v-cln")].map(e=>[e,e.scrollTop]);return()=>{const b=()=>{window.scrollTo(0,y);els.forEach(([e,t])=>{e.scrollTop=t})};b();requestAnimationFrame(b)}}
+function keepScroll(fn){const back=scrPos();fn();back()}
+async function clnSaveTask(t,msg){
+  t={...t};if(!t.id&&self.crypto&&crypto.randomUUID)t.id=crypto.randomUUID();
+  const old=tasks.slice(),k=tasks.findIndex(x=>x.id===t.id);
+  if(k>=0)tasks[k]={...tasks[k],...t,sent:0};else tasks.push({...t,sent:0});
+  try{keepScroll(()=>renderView())}catch(e){}
+  try{await api("kv_task_save",{t});let info="";
   // assigning a cleaning to a maid who is off that day means she works that day
   const st=staff.find(x=>x.id===t.staff_id);
-  if(st&&t.date&&(t.kind==="clean"||t.kind==="general")&&t.status!=="skip"&&!isDuty(st,t.date)){const duty=setWork(t.date,st.id,true);try{await api("kv_set_config",{p_data:{...cfg,duty}});cfg={...cfg,duty};msg=(msg?msg+" · ":"")+st.name+" работает "+dm(t.date)}catch(e){}}
-  await reload();if(msg)toast(msg)}catch(e){toast("Не сохранилось")}}
+  if(st&&t.date&&(t.kind==="clean"||t.kind==="general")&&t.status!=="skip"&&!isDuty(st,t.date)){const duty=setWork(t.date,st.id,true);try{await api("kv_set_config",{p_data:{...cfg,duty}});cfg={...cfg,duty};info=st.name+" работает "+dm(t.date)}catch(e){}}
+  {const back=scrPos();await reload();back()}if(info)toast(info)}catch(e){tasks=old;try{keepScroll(()=>renderView())}catch(_){}toast("Не сохранилось")}}
 let setSec="", stOpen=null;
 const SET_IC={web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',del:'<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',det:'<path d="M4 6h10M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',rate:'<circle cx="9" cy="9" r="6"/><path d="M15.5 9.2a6 6 0 1 1-6.3 6.3"/><path d="M9 6.5v5M7.3 8h2.6"/>',chk:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 10 2 2 4-4M8 16h8"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',mgr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="3"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 15v2"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>'};
 const setIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${SET_IC[k]||MI[k]||""}</svg>`;
