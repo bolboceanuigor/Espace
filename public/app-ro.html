@@ -2641,6 +2641,27 @@ html.rc:has(#sheet:not([hidden])) #rc-fb{display:none!important}
 html.rc:root[data-skin] :is(#sheet,#app,#rcf) :is(.ms-seg,.ms-seg3,.dpseg) button[aria-pressed="true"]{background:#fff!important;color:#7215e7!important;box-shadow:0 2px 8px rgba(46,42,92,.12)!important}
 html.rc:root[data-skin] .dpseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f4f1fb;padding:4px;border-radius:16px}
 html.rc:root[data-skin] .dpseg button{height:42px;border:0;border-radius:12px;background:transparent!important;color:#5b5675!important;font-weight:700}
+/* housekeeper sheet v2 */
+html.rc .msheet .ms-hero{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+html.rc .msheet .ms-hero .ava{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3);flex:none}
+html.rc .msheet .ms-hero div{flex:1;min-width:0}html.rc .msheet .ms-hero b{display:block;font-size:20px;color:#2e2a5c}html.rc .msheet .ms-hero small{color:#8d88a3;font-size:13.5px}
+html.rc .msheet .ms-call{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#22c55e;flex:none}html.rc .msheet .ms-call.vb{background:#7360f2}html.rc .msheet .ms-call.tg{background:#27a7e7}html.rc .msheet .ms-call svg{width:22px;height:22px}
+html.rc .msheet .ms-lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d88a3;margin:18px 4px 6px}
+html.rc :is(#sheet) .msheet .ms-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+html.rc :is(#sheet) .msheet .ms-modes button{border:0;border-radius:16px;background:#f4f1fb;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center;min-height:64px;justify-content:center}
+html.rc :is(#sheet) .msheet .ms-modes b{font-size:14px;color:#2e2a5c}html.rc :is(#sheet) .msheet .ms-modes small{font-size:11px;color:#8d88a3;line-height:1.2}
+html.rc:root[data-skin] :is(#sheet) .msheet .ms-modes button[aria-pressed="true"]{background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3)!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(114,21,231,.25)!important}
+html.rc:root[data-skin] :is(#sheet) .msheet .ms-modes button[aria-pressed="true"] b,html.rc:root[data-skin] :is(#sheet) .msheet .ms-modes button[aria-pressed="true"] small{color:#fff!important}
+html.rc :is(#sheet) .msheet .ms-cyc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+html.rc :is(#sheet) .msheet .ms-cyc button,html.rc :is(#sheet) .msheet .ms-wd button{height:40px;border:0;border-radius:12px;background:#f4f1fb;color:#2e2a5c;font-weight:800;font-size:14px}
+html.rc:root[data-skin] :is(#sheet) .msheet .ms-cyc button[aria-pressed="true"],html.rc:root[data-skin] :is(#sheet) .msheet .ms-wd button[aria-pressed="true"]{background:#7215e7!important;color:#fff!important;border-color:#7215e7!important}
+html.rc :is(#sheet) .msheet .ms-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+html.rc .msheet .ms-strip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:14px}
+html.rc .msheet .ms-strip i{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:8px;background:#f4f1fb;color:#8d88a3;font-size:11.5px;font-weight:700}
+html.rc .msheet .ms-strip i small{font-size:8.5px;font-weight:600;text-transform:lowercase}
+html.rc .msheet .ms-strip i.w{background:#7215e7;color:#fff}html.rc .msheet .ms-strip i.t{outline:2px solid #2e2a5c;outline-offset:1px}
+html.rc .msheet .ms-leg{display:flex;gap:14px;margin-top:8px;font-size:12px;color:#8d88a3}html.rc .msheet .ms-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#f4f1fb;margin-right:5px;vertical-align:-1px}html.rc .msheet .ms-leg i.w{background:#7215e7}
+html.rc .msheet .ms-sched input[type=date]{width:100%;box-sizing:border-box}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5712,7 +5733,7 @@ function deepFor(stId,d){const apts=(window._clnRows||[]).filter(r=>r.staff===st
 const checklist=()=>(Array.isArray(cfg.checklist)&&cfg.checklist.length?cfg.checklist:DEFAULT_CHECKLIST);
 const stName=id=>(staffAll.find(x=>x.id===id)||staff.find(x=>x.id===id)||{}).name||"—";
 // no schedule = helper called when needed (never on duty by herself)
-function onDuty(st,d){if(!st.cycle_start)return false;const len=(st.on_days||3)+(st.off_days||3);const k=Math.round((toT(d)-toT(st.cycle_start))/DAY);return((k%len)+len)%len<(st.on_days||3)}
+function onDuty(st,d){const sc=(cfg.sched||{})[st.id];if(sc&&sc.mode==="free")return false;if(sc&&sc.mode==="week")return Array.isArray(sc.wd)&&sc.wd.includes(new Date(toT(d)).getUTCDay());if(!st.cycle_start)return false;const len=(st.on_days||3)+(st.off_days||3);const k=Math.round((toT(d)-toT(st.cycle_start))/DAY);return((k%len)+len)%len<(st.on_days||3)}
 // manual swap for a day (cfg.duty[date] = staff id) wins over the 3/3 schedule
 // cfg.duty[date] = staff id or [ids] (two maids that day)
 function dutyList(d){const o=(cfg.duty||{})[d];if(o==null||o==="")return null;if(Array.isArray(o))return o.filter(id=>staff.some(x=>x.id===id));return staff.some(x=>x.id===o)?[o]:null}
@@ -5783,10 +5804,23 @@ const MSG_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function contactOf(st){const c=(cfg.contacts||{})[st.id];if(!c||!c.phone)return null;const raw=String(c.phone).trim();let dg=raw.replace(/\D/g,"");if(dg.length===9&&dg[0]==="0")dg="373"+dg.slice(1);
   const app=MSG_N[c.app]?c.app:"wa";const url=app==="wa"?"https://wa.me/"+dg:app==="vb"?"viber://chat?number=%2B"+dg:(raw.startsWith("@")?"https://t.me/"+raw.slice(1):"https://t.me/+"+dg);return {app,url,phone:raw}}
 function setWork(d,id,on){const before=dutyAll(d).map(x=>x.id);let l=on?[...new Set([...before,id])]:before.filter(x=>x!==id);const duty={...(cfg.duty||{})},cut=fromT(toT(todayStr())-60*DAY);for(const k of Object.keys(duty))if(k<cut)delete duty[k];duty[d]=l;return duty}
+const WDS=["Du","Lu","Ma","Mi","Jo","Vi","Sâ"];
 function maidSheet(id){const st=staff.find(x=>x.id===id);if(!st)return;const d=clnDay||todayStr(),on=isDuty(st,d),P=payOf(st),mm=dayPayOf(st,d),c=(cfg.contacts||{})[id]||{},rowsD=(window._clnRows||[]).filter(r=>r.staff===id&&r.status==="done").map(r=>({kind:r.kind,apt:r.apt})),money=dayMoney(st,d,rowsD);
   const f=(k,l,v,ph)=>`<div><label class="l">${l}</label><input inputmode="decimal" data-mf="${k}" data-id="${esc(id)}" value="${v===0||v==null?"":esc(v)}" placeholder="${ph||"0"}"></div>`;
   const type=mm.type==="none"?"fixedm":mm.type;
-  openSheet(st.name+" · "+dm(d),`<div class="msheet">
+  const sc=(cfg.sched||{})[id]||{},mode=sc.mode||(st.cycle_start?"cycle":"free"),wd=Array.isArray(sc.wd)?sc.wd:[1,2,3,4,5],ct0=contactOf(st);
+  const strip=Array.from({length:14},(_,i)=>{const dd=fromT(toT(todayStr())+i*DAY),w=isDuty(st,dd);return `<i class="${w?"w":""}${i===0?" t":""}"><small>${WDS[new Date(toT(dd)).getUTCDay()]}</small>${+dd.slice(8)}</i>`}).join("");
+  const cyc=[[2,2],[3,3],[4,4],[5,2],[1,1],[2,1]];
+  const schedBox=`<div class="ms-box ms-sched"><div class="ms-h">Programul de lucru</div>
+    <div class="ms-modes">${[["cycle","Ture","2/2, 3/3…"],["week","Zilele săptămânii","de ex. lu–vi"],["free","La cerere","doar când o adaugi"]].map(([k,l,sub])=>`<button type="button" data-msch="${k}" data-id="${esc(id)}" aria-pressed="${mode===k}"><b>${l}</b><small>${sub}</small></button>`).join("")}</div>
+    ${mode==="cycle"?`<div class="ms-cyc">${cyc.map(([a,b])=>`<button type="button" data-mcyc="${a}/${b}" data-id="${esc(id)}" aria-pressed="${(st.on_days||3)===a&&(st.off_days||3)===b}">${a}/${b}</button>`).join("")}</div>
+      <label class="l">Prima zi de lucru a turei</label><input type="date" data-mf="cycle" data-id="${esc(id)}" value="${esc(st.cycle_start||todayStr())}">`:""}
+    ${mode==="week"?`<div class="ms-wd">${[1,2,3,4,5,6,0].map(k=>`<button type="button" data-mwd="${k}" data-id="${esc(id)}" aria-pressed="${wd.includes(k)}">${WDS[k]}</button>`).join("")}</div>`:""}
+    ${mode==="free"?`<p class="small" style="margin:10px 0 0">Lucrează doar în zilele în care o marchezi „Lucrează” sau îi dai un apartament.</p>`:""}
+    <div class="ms-strip">${strip}</div><div class="ms-leg"><span><i class="w"></i>lucrează</span><span><i></i>zi liberă</span></div></div>`;
+  openSheet("Menajeră",`<div class="msheet">
+    <div class="ms-hero"><span class="ava">${esc(st.name.slice(0,1))}</span><div><b>${esc(st.name)}</b><small>${on?"Lucrează "+dm(d):"Nu lucrează "+dm(d)}</small></div>${ct0?`<a class="ms-call ${ct0.app}" href="${esc(ct0.url)}" target="_blank" rel="noopener" aria-label="${MSG_N[ct0.app]}">${MSG_I}</a>`:""}</div>
+    ${schedBox}<div class="ms-lbl">Ziua ${dm(d)}</div>
     <div class="ms-seg"><button type="button" data-mwork="1" data-id="${esc(id)}" aria-pressed="${on}">✓ Lucrează ${dm(d)}</button><button type="button" data-mwork="0" data-id="${esc(id)}" aria-pressed="${!on}">Nu lucrează</button></div>
     ${on?`<div class="ms-box"><div class="ms-h">Cum plătim pentru ${dm(d)}</div><div class="dpseg">${Object.entries(DPAY_T).map(([k,l])=>`<button type="button" data-dpset="${esc(id)}" data-k="${k}" aria-pressed="${mm.type===k}">${l}</button>`).join("")}</div>
       ${type==="shift"?`<div class="grid2" style="margin-top:8px">${f("salary","Salariu pe lună, lei",st.salary)}${f("full","Salariu întreg pentru … ture",P.full)}</div><div class="grid2">${f("limit","Norma de apartamente pe tură",P.limit)}${f("over","Peste normă, lei pe ap.",P.over)}</div>`:""}
@@ -5800,7 +5834,7 @@ function maidSheet(id){const st=staff.find(x=>x.id===id);if(!st)return;const d=c
     <div class="ms-box"><div class="ms-h">Contact</div><div class="ms-seg3">${Object.entries(MSG_N).map(([k,l])=>`<button type="button" data-mapp="${k}" data-id="${esc(id)}" aria-pressed="${(c.app||"wa")===k}">${l}</button>`).join("")}</div>
       <input type="tel" data-mf="phone" data-id="${esc(id)}" value="${esc(c.phone||"")}" placeholder="${c.app==="tg"?"număr sau @username":"+373 69 123 456"}" style="margin-top:8px;width:100%;box-sizing:border-box">
       ${contactOf(st)?`<a class="ms-open ${contactOf(st).app}" href="${esc(contactOf(st).url)}" target="_blank" rel="noopener">${MSG_I} Scrie pe ${MSG_N[contactOf(st).app]}</a>`:""}</div>
-    <div class="ms-box"><div class="ms-h">Program</div><label class="l">Prima zi a programului 3/3 (gol — lucrează doar când o adaugi)</label><input type="date" data-mf="cycle" data-id="${esc(id)}" value="${esc(st.cycle_start||"")}" style="width:100%;box-sizing:border-box"></div>
+
     <button type="button" class="ms-arch" data-march="${esc(id)}">Nu mai lucrează la noi</button>
     <p class="small" style="text-align:center;margin:6px 0 0">Curățeniile și plățile ei rămân în istoric.</p></div>`,{type:"maid",apt:id});}
 const DPAY_T={shift:"Tura · salariu",apt:"Pentru apartamente",fixed:"Fix pe zi",hour:"Pe ore"};
@@ -6439,7 +6473,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-g]")
 });
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.dpamt)setTimeout(renderCln,950)});
 let mfT={};document.addEventListener("input",e=>{const d=e.target.dataset;if(!d||!d.mf)return;const id=d.id,k=d.mf,v=e.target.value,day=clnDay||todayStr(),st=staff.find(x=>x.id===id);if(!st)return;
-  if(k==="salary"||k==="cycle"){if(k==="salary")st.salary=num(v);else st.cycle_start=v;clearTimeout(mfT.s);mfT.s=setTimeout(()=>api("kv_staff_save",{s:{...st,pin:""}}).then(()=>toast("Salvat")).catch(()=>toast("Nu s-a salvat")),900);return}
+  if(k==="salary"||k==="cycle"){if(k==="salary")st.salary=num(v);else st.cycle_start=v;clearTimeout(mfT.s);mfT.s=setTimeout(()=>api("kv_staff_save",{s:{...st,pin:""}}).then(()=>{toast("Salvat");if(k==="cycle"){maidSheet(id);if(view==="cln")renderCln()}}).catch(()=>toast("Nu s-a salvat")),900);return}
   if(k==="phone"){const ct={...(cfg.contacts||{})};ct[id]={...(ct[id]||{}),phone:v.trim()};cfg={...cfg,contacts:ct}}
   else if(k==="hours"){const hours={...(cfg.hours||{})};hours[id]={...(hours[id]||{})};if(num(v))hours[id][day]=num(v);else delete hours[id][day];cfg={...cfg,hours}}
   else if(k==="fixday"){const dp={...(cfg.dayPay||{})};dp[day]={...(dp[day]||{})};dp[day][id]={type:"fixed",amount:num(v)};cfg={...cfg,dayPay:dp}}
@@ -7392,6 +7426,13 @@ document.addEventListener("click",e=>{
   if(ds.mopen){maidSheet(ds.mopen);return}
   if(ds.mwork!=null){const d=clnDay||todayStr(),id=ds.id,on=ds.mwork==="1",before=dutyAll(d);const duty=setWork(d,id,on);
     (async()=>{await saveCfg({...cfg,duty},`${stName(id)} ${dm(d)}: ${on?"lucrează":"nu lucrează"}`);if(!on){const to=dutyAll(d)[0];const mv=tasks.filter(t=>(t.kind==="clean"||t.kind==="general")&&t.date===d&&t.staff_id===id&&t.status!=="done");if(mv.length&&to)await saveMany(mv.map(t=>({...t,staff_id:to.id})),`Curățeniile ei ${dm(d)} → ${to.name}`)}maidSheet(id)})();return}
+  if(ds.msch){const id=ds.id,st=staff.find(x=>x.id===id);if(!st)return;const sch={...(cfg.sched||{})},cur=sch[id]||{};sch[id]={...cur,mode:ds.msch,wd:Array.isArray(cur.wd)?cur.wd:[1,2,3,4,5]};
+    if(ds.msch==="cycle"&&!st.cycle_start){st.cycle_start=todayStr();api("kv_staff_save",{s:{...st,pin:""}}).catch(()=>{})}
+    saveCfg({...cfg,sched:sch},"Program").then(()=>{maidSheet(id);if(view==="cln")renderCln()});return}
+  if(ds.mcyc){const id=ds.id,st=staff.find(x=>x.id===id);if(!st)return;const [a,b]=ds.mcyc.split("/").map(Number);st.on_days=a;st.off_days=b;if(!st.cycle_start)st.cycle_start=todayStr();
+    api("kv_staff_save",{s:{...st,pin:""}}).then(()=>{toast("Program "+ds.mcyc);maidSheet(id);if(view==="cln")renderCln()}).catch(()=>toast("Nu s-a salvat"));return}
+  if(ds.mwd!=null){const id=ds.id,k=+ds.mwd,sch={...(cfg.sched||{})},cur=sch[id]||{mode:"week"},wd=new Set(Array.isArray(cur.wd)?cur.wd:[1,2,3,4,5]);wd.has(k)?wd.delete(k):wd.add(k);sch[id]={...cur,mode:"week",wd:[...wd].sort()};
+    saveCfg({...cfg,sched:sch},"Program").then(()=>{maidSheet(id);if(view==="cln")renderCln()});return}
   if(ds.mapp){const id=ds.id,ct={...(cfg.contacts||{})};ct[id]={...(ct[id]||{}),app:ds.mapp};saveCfg({...cfg,contacts:ct},MSG_N[ds.mapp]).then(()=>maidSheet(id));return}
   if(ds.march){if(t.dataset.arm!=="1"){t.dataset.arm="1";t.textContent="Sigur? Apasă încă o dată";setTimeout(()=>{if(t.isConnected){t.dataset.arm="";t.textContent="Nu mai lucrează la noi"}},3500);return}
     const x=staff.find(z=>z.id===ds.march);if(x)api("kv_staff_save",{s:{...x,active:false,pin:""}}).then(()=>{closeSheet();return reload()}).then(()=>toast(`${x.name} scoasă din listă — istoricul se păstrează`));return}

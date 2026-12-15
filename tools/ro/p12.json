@@ -381,5 +381,12 @@
 "Нет номеров в этом фильтре": "Nicio cameră în acest filtru",
 "Грязные": "Murdare",
 "Готовы": "Gata",
-"Заняты": "Ocupate"
+"Заняты": "Ocupate",
+"Работает только в дни, когда ты её отметишь «Работает» или дашь ей квартиру.": "Lucrează doar în zilele în care o marchezi „Lucrează” sau îi dai un apartament.",
+"Первый рабочий день смены": "Prima zi de lucru a turei",
+"только когда добавишь": "doar când o adaugi",
+"например пн–пт": "de ex. lu–vi",
+"График работы": "Programul de lucru",
+"По вызову": "La cerere",
+"Смены": "Ture"
 }

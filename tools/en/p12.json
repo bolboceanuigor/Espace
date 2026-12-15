@@ -381,5 +381,12 @@
 "Нет номеров в этом фильтре": "No rooms in this filter",
 "Грязные": "Dirty",
 "Готовы": "Ready",
-"Заняты": "Occupied"
+"Заняты": "Occupied",
+"Работает только в дни, когда ты её отметишь «Работает» или дашь ей квартиру.": "Works only on days you mark her as working or give her a unit.",
+"Первый рабочий день смены": "First working day of the shift",
+"только когда добавишь": "only when you add her",
+"например пн–пт": "e.g. Mon–Fri",
+"График работы": "Work schedule",
+"По вызову": "On call",
+"Смены": "Shifts"
 }

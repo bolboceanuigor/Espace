@@ -263,9 +263,12 @@ const addDays = (d: string, n: number) => new Date((dayNum(d) + n) * 86400000).t
 const staffRole = (cfg: any, id: string) => (cfg?.staffRole?.[id] === "fix" ? "fix" : "clean");
 function isDutyC(st: any, d: string, cfg: any, staffIds: string[]) {
   const o = cfg?.duty?.[d]; const l = (Array.isArray(o) ? o : o ? [o] : []).filter((id: string) => staffIds.includes(id));
-  if (l.length) return l.includes(st.id); return onDuty(st, d);
+  if (l.length) return l.includes(st.id); return onDuty(st, d, cfg);
 }
-function onDuty(st: any, d: string) {
+function onDuty(st: any, d: string, cfg?: any) {
+  const sc = cfg?.sched?.[st.id];
+  if (sc?.mode === "free") return false;
+  if (sc?.mode === "week") return Array.isArray(sc.wd) && sc.wd.includes(new Date(d + "T00:00:00Z").getUTCDay());
   if (!st.cycle_start) return false; // helper without schedule: only when added for the day
   const len = (st.on_days || 3) + (st.off_days || 3);
   return (((dayNum(d) - dayNum(st.cycle_start)) % len) + len) % len < (st.on_days || 3);
