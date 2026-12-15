@@ -373,5 +373,9 @@
 "Фиолетовый": "Purple",
 "Жёлтый": "Yellow",
 "Готово": "Done",
-"Розовый": "Pink"
+"Розовый": "Pink",
+"Добавь горничную — ей будет уходить список уборок на день в": "Add a housekeeper — she will get the daily cleaning list on",
+"в этот день никто не выезжает": "nobody checks out this day",
+"Пока нет горничных": "No housekeepers yet",
+"Нет уборок": "No cleanings"
 }

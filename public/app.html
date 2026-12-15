@@ -2592,6 +2592,24 @@ html.rc #v-cln .dp-ic,html.rc #v-cln .pjwrap summary>span:first-child{width:40px
 /* rooms grid */
 html.rc #v-cln #rooms-box .room,html.rc #v-cln #rooms-box [class*="rm-"]{border-radius:16px!important}
 html.rc #v-cln .deepwrap,html.rc #v-cln .deepwrap summary,html.rc #v-cln .deepwrap[open]{background:#fff!important;background-image:none!important;border:0!important}html.rc #v-cln .deepwrap{box-shadow:0 2px 12px rgba(46,42,92,.07),0 0 0 1px #efecf7!important}
+/* cleanings: empty states + rooms with full names */
+html.rc #v-cln .clnone{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.16);border-radius:20px;padding:16px 18px;color:#fff}
+html.rc #v-cln .clnone i{font-style:normal;font-size:30px;line-height:1}html.rc #v-cln .clnone b{display:block;font-size:20px;font-weight:800}html.rc #v-cln .clnone span{display:block;font-size:14px;opacity:.85;margin-top:2px}
+html.rc #v-cln .mempty{background:#fff;border-radius:22px;box-shadow:0 2px 12px rgba(46,42,92,.07),0 0 0 1px #efecf7;padding:20px 18px;text-align:center}
+html.rc #v-cln .mempty span{font-size:30px;display:block}html.rc #v-cln .mempty b{display:block;color:#2e2a5c;font-size:17px;margin-top:6px}
+html.rc #v-cln .mempty p{margin:6px 0 14px;color:#8d88a3;font-size:14px;line-height:1.4}
+html.rc #v-cln .mempty-add{border:0;border-radius:999px;height:44px;padding:0 20px;color:#fff;font:inherit;font-weight:800;background:linear-gradient(120deg,#a23cd8,#7a17e4 50%,#4d45e3);box-shadow:0 8px 20px rgba(114,21,231,.25)}
+html.rc #v-cln .rmgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+html.rc #v-cln .rm{position:relative;text-align:left;border:0!important;border-radius:16px!important;background:#fff!important;box-shadow:0 1px 6px rgba(46,42,92,.06),0 0 0 1px #efecf7!important;padding:10px 12px 10px 24px!important;min-height:0!important;display:flex!important;flex-direction:column;gap:1px}
+html.rc #v-cln .rm::before{content:"";position:absolute;left:11px;top:15px;width:8px;height:8px;border-radius:50%;background:#22c55e}
+html.rc #v-cln .rm.bad::before{background:#f43f5e}html.rc #v-cln .rm.occ::before{background:#a5a0bd}html.rc #v-cln .rm.cl::before,html.rc #v-cln .rm.ok::before{background:#22c55e}
+html.rc #v-cln .rm b{font-size:14.5px!important;color:#2e2a5c!important;font-weight:700!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.rc #v-cln .rm span{font-size:12.5px!important;font-weight:700!important;color:#16a34a!important}html.rc #v-cln .rm.bad span{color:#e11d48!important}html.rc #v-cln .rm.occ span{color:#7a7494!important}
+html.rc #v-cln .rm small{font-size:12px!important;color:#9b97ad!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.rc #v-cln .rm.bad{background:#fff5f7!important;box-shadow:0 0 0 1px #fbd3dc!important}
+html.rc #v-cln .rm.on{box-shadow:0 0 0 2px #7215e7!important}
+html.rc #v-cln .rmh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}html.rc #v-cln .rmh span{font-size:12.5px;color:#7a7494}
+html.rc #v-cln .rmg{font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#7a7494!important;font-weight:700;margin:12px 2px 6px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5866,11 +5884,13 @@ function openPlusSheet(){
 let ROOMS=null,roomsAt=0,roomOpen="";
 const RST={dirty:["Грязный","bad"],clean:["Убран","cl"],inspected:["Проверен","ok"]};
 async function loadRooms(force){if(!force&&ROOMS&&Date.now()-roomsAt<30000)return;try{ROOMS=await api("kv_rooms");roomsAt=Date.now();const b=$("rooms-box");if(b)b.innerHTML=roomsHtml()}catch(e){}}
+
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-addst]");if(!t)return;const b=$("addst-open");if(b){b.click();setTimeout(()=>{const i=$("addst-name");if(i)i.focus()},60)}});
 function roomsHtml(){if(!ROOMS||!ROOMS.length)return "";
   const ready=ROOMS.filter(r=>(!r.stay||r.outToday)&&r.state!=="dirty").length,dirty=ROOMS.filter(r=>r.state==="dirty"&&(!r.stay||r.outToday)).length,live=ROOMS.filter(r=>r.stay&&!r.outToday).length;
   const groups={};ROOMS.forEach(r=>{const g=unitOf(r.apt).group||"";(groups[g]=groups[g]||[]).push(r)});
   const card=r=>{const st=r.stay&&!r.outToday?["Занят","occ"]:RST[r.state]||RST.clean,sub=r.outToday?"выезд сегодня":r.stay?"живёт до "+dm(r.stay.till):r.inToday?"заезд сегодня":"свободен";
-    return `<button type="button" class="rm ${st[1]}${roomOpen===r.apt?" on":""}" data-room="${esc(r.apt)}"><b>${esc(mono(r.apt).length<=4&&unitOf(r.apt).group?mono(r.apt):r.apt)}</b><span>${st[0]}</span><small>${esc(sub)}</small></button>`};
+    return `<button type="button" class="rm ${st[1]}${roomOpen===r.apt?" on":""}" data-room="${esc(r.apt)}"><b>${esc(r.apt)}</b><span>${st[0]}</span><small>${esc(sub)}</small></button>`};
   const op=ROOMS.find(r=>r.apt===roomOpen);
   return `<section class="rooms"><div class="rmh"><h3>Номера сейчас</h3><span><i class="ok"></i>${ready} готовы · <i class="bad"></i>${dirty} грязных · ${live} заняты</span></div>
     ${Object.entries(groups).map(([g,l])=>`${Object.keys(groups).length>1?`<div class="rmg">${esc(g||"Другие")}</div>`:""}<div class="rmgrid">${l.map(card).join("")}</div>`).join("")}
@@ -5898,16 +5918,16 @@ function renderCln(){
     <div class="cldays" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),cnt=x===d?0:0,lab=x===tdS?"Сегодня":x===tmS?"Завтра":x===fromT(toT(tdS)-DAY)?"Вчера":WD[wdx];return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${lab}</span><b>${dm(x)}</b></button>`}).join("")}</div>
     <div class="clttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
     ${live.length?`<div class="clbig"><div class="ok"><b>${nDone}</b><span>убрано</span></div><div><b>${nLeft}</b><span>осталось</span></div></div>
-    <div class="clbar">${live.map(r=>`<i class="${r.status==="done"?"on":""}"></i>`).join("")}</div>`:`<div class="clbig"><div><b>0</b><span>уборок на этот день</span></div></div>`}
+    <div class="clbar">${live.map(r=>`<i class="${r.status==="done"?"on":""}"></i>`).join("")}</div>`:`<div class="clnone"><i>✨</i><div><b>Нет уборок</b><span>в этот день никто не выезжает</span></div></div>`}
     ${sendLine}
   </section>`;
   if(d===tdS)h+=`<div id="rooms-box">${roomsHtml()}</div>`;
   if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span>🌙</span><div><b>Завтра ${tr.length} ${plural(tr.length,"уборка","уборки","уборок")} — не отправлено</b><small>Вечером отправь список горничной на завтра</small></div><em>›</em></button>`}
   if(d===tmS)h+=`<p class="small" style="margin:10px 2px 0">Список на завтра отправляют вечером. Если днём что-то поменяется (новый выезд, другое время) — появится «Отправить изменения».</p>`;
   // maids: two per row, tap = works that day / how paid / contact
-  h+=`<div class="mhead"><h3>Горничные · ${dm(d)}</h3><button type="button" class="maddbtn" id="addst-open" aria-label="Добавить горничную">+</button></div>${clnAddSt?`<div class="card" style="margin:0 0 10px;padding:12px"><b>Новая горничная</b><p class="small" style="margin:4px 0 8px">Сразу будет работать ${dm(d)}. Оплату, телефон и мессенджер настроишь, нажав на неё.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Имя" style="flex:1"><button class="btn primary" id="addst-save">Добавить</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Отмена</button></div>`:""}<div class="mgrid">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length,mm=dayPayOf(st,d),ct=contactOf(st);
+  h+=`<div class="mhead"><h3>Горничные · ${dm(d)}</h3><button type="button" class="maddbtn" id="addst-open" aria-label="Добавить горничную">+</button></div>${clnAddSt?`<div class="card" style="margin:0 0 10px;padding:12px"><b>Новая горничная</b><p class="small" style="margin:4px 0 8px">Сразу будет работать ${dm(d)}. Оплату, телефон и мессенджер настроишь, нажав на неё.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Имя" style="flex:1"><button class="btn primary" id="addst-save">Добавить</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Отмена</button></div>`:""}${staff.length?"":`<div class="mempty"><span>🧹</span><b>Пока нет горничных</b><p>Добавь горничную — ей будет уходить список уборок на день в WhatsApp или Viber.</p><button type="button" class="mempty-add" data-addst="1">+ Добавить горничную</button></div>`}<div class="mgrid">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length,mm=dayPayOf(st,d),ct=contactOf(st);
       return `<div class="mt2${on?" on":""}"><button type="button" class="mt2-main" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}</span><b>${esc(st.name)}</b><small>${on?`${mm.type==="none"?"фикс в месяц":DPAY_T[mm.type]}${n?" · "+n+" кв.":""}`:"не работает"}</small></button>${ct?`<a class="mt2-msg ${ct.app}" href="${esc(ct.url)}" target="_blank" rel="noopener" aria-label="Написать ${esc(st.name)} в ${MSG_N[ct.app]}">${MSG_I}<i>${MSG_S[ct.app]}</i></a>`:""}</div>`}).join("")}</div>`;
-  h+=`<h3>Кто что убирает</h3>`;
+  if(staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)))h+=`<h3>Кто что убирает</h3>`;
   staff.filter(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)).forEach(st=>{h+=listBlock(st,rows.filter(r=>r.staff===st.id),d)});
   h+="";if(false)h+=`<div class="card" style="margin-top:12px;padding:12px"><b>Ещё горничная</b><p class="small" style="margin:4px 0 8px">Например помощница на сегодня. Без графика — работает только в дни, когда ты её добавишь. PIN можно задать потом в ⚙.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Имя" style="flex:1"><button class="btn primary" id="addst-save">Добавить на ${dm(d)}</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Отмена</button></div>`
     ;
