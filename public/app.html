@@ -876,12 +876,12 @@ nav.tabs button[aria-current="true"]{color:var(--accent);font-weight:600}
   .qsheet .qi svg{width:22px;height:22px}
   .qsheet b{display:block;font-size:16px;font-weight:700}
   .qsheet small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-weight:500}
-  .msheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 8px}
-  .msheet button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 12px;color:var(--fg);text-align:left;min-height:96px}
-  .msheet .qi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-  .msheet .qi svg{width:20px;height:20px}
-  .msheet b{font-size:14.5px;font-weight:700}
-  .msheet small{color:var(--muted);font-size:11.5px;font-weight:500}
+  .secsheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 8px}
+  .secsheet button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 12px;color:var(--fg);text-align:left;min-height:96px}
+  .secsheet .qi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+  .secsheet .qi svg{width:20px;height:20px}
+  .secsheet b{font-size:14.5px;font-weight:700}
+  .secsheet small{color:var(--muted);font-size:11.5px;font-weight:500}
   /* skin colors for the floating pill (after base layout) */
   :root[data-skin="host"] nav.tabs{background:rgba(255,255,255,.94);border-color:rgba(26,35,50,.08);box-shadow:0 10px 28px rgba(26,35,50,.14),0 2px 6px rgba(26,35,50,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   :root[data-skin="host"] nav.tabs button.tab-ph{color:var(--muted)}
@@ -2116,7 +2116,7 @@ html:root[data-skin="wow"] .sh .fp{color:#3A3F4C!important;font-size:10px!import
 
 /* ===== RealtyCalendar clone (14.12): white grid, 29x27 cells, price in each free day, bars in the booking colour,
    debt in a white tag with red digits, payment line at the bottom, weekday above the date, blue names ===== */
-html:root[data-skin="host"]{--accent:#7215e7;--accent-h:#5c0fc4;--accent-ink:#fff;--accent-soft:#f3ebfe;--a1:#7215e7;--a1-rgb:114,21,231;--a-soft:#f3ebfe;--hl:#7215e7;--hl-rgb:114,21,231;--hink:#7215e7;--hink-rgb:114,21,231;--goldd:#7215e7;--occ:#f3ebfe;--occ-ink:#5c0fc4;--ch-req:#2e9e47;--ring:0 0 0 3px rgba(114,21,231,.18);--font:Ubuntu,Roboto,"Segoe UI",system-ui,-apple-system,sans-serif}
+html:root[data-skin="host"]{--accent:#7215e7;--accent-h:#5c0fc4;--accent-ink:#fff;--accent-soft:#f3ebfe;--a1:#7215e7;--a1-rgb:114,21,231;--a-soft:#f3ebfe;--hl:#7215e7;--hl-rgb:114,21,231;--hink:#ffffff;--hink-rgb:255,255,255;--goldd:#7215e7;--occ:#f3ebfe;--occ-ink:#5c0fc4;--ch-req:#2e9e47;--ring:0 0 0 3px rgba(114,21,231,.18);--font:Ubuntu,Roboto,"Segoe UI",system-ui,-apple-system,sans-serif}
 html:root[data-skin="host"] .sh.sq .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row.z1 .sh-tl{background:#fff!important;background-image:none!important}
 html:root[data-skin="host"] .sh.sq .sh-row{border-bottom:1px solid #e3e3e3!important}
 html:root[data-skin="host"] .sh.sq .sh-row:hover .sh-tl,html:root[data-skin="host"] .sh.sq .sh-row:hover .sh-name{background:#fde9d6!important}
@@ -2622,6 +2622,25 @@ html.rc #v-cln .rmact{position:fixed;left:12px;right:12px;bottom:calc(78px + max
 html.rc #v-cln .rmact b{color:#2e2a5c;font-size:17px}html.rc #v-cln .rmact small{display:block;color:#8d88a3;margin-top:2px}
 html.rc #v-cln .rmact .actions{display:flex;gap:8px;margin-top:12px}html.rc #v-cln .rmact .btn{flex:1;height:44px;border-radius:999px!important;border:0!important;font-weight:800!important;background:#f4f1fb!important;color:#2e2a5c!important}
 html.rc #v-cln .rmact .btn.primary{background:linear-gradient(120deg,#a23cd8,#7a17e4 50%,#4d45e3)!important;color:#fff!important}
+/* ===== Housekeeper sheet (Espace look) ===== */
+html.rc .msheet{display:block!important;padding:2px 0 90px}
+html.rc .msheet .ms-seg,html.rc .msheet .dpseg,html.rc .msheet .ms-seg3{display:grid!important;gap:6px!important;background:#f4f1fb;padding:4px;border-radius:16px}
+html.rc .msheet .ms-seg,html.rc .msheet .dpseg{grid-template-columns:1fr 1fr!important}html.rc .msheet .ms-seg3{grid-template-columns:repeat(3,1fr)!important}
+html.rc .msheet .ms-seg button,html.rc .msheet .dpseg button,html.rc .msheet .ms-seg3 button{height:42px!important;min-height:0!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#5b5675!important;font-weight:700!important;font-size:14px!important;box-shadow:none!important;padding:0 6px!important;display:flex!important;align-items:center;justify-content:center;flex-direction:row!important;text-align:center}
+html.rc .msheet .ms-seg button[aria-pressed="true"],html.rc .msheet .dpseg button[aria-pressed="true"],html.rc .msheet .ms-seg3 button[aria-pressed="true"]{background:#fff!important;color:#7215e7!important;box-shadow:0 2px 8px rgba(46,42,92,.12)!important}
+html.rc .msheet .ms-box{background:#fff!important;border-radius:20px!important;padding:14px!important;margin-top:12px!important;box-shadow:0 2px 12px rgba(46,42,92,.07),0 0 0 1px #efecf7}
+html.rc .msheet .ms-h{color:#2e2a5c;font-size:15.5px!important;margin-bottom:10px!important}
+html.rc .msheet .grid2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:10px}
+html.rc .msheet label{font-size:12.5px;color:#7a7494;font-weight:600}
+html.rc .msheet input:not([type=checkbox]),html.rc .msheet select{height:44px;border-radius:12px!important;border:1px solid #e3def3!important;background:#faf8ff!important;font-size:16px!important;color:#2e2a5c;margin-top:4px}
+html.rc .msheet .ms-sum{background:#f4f1fb!important;border-radius:14px!important}html.rc .msheet .ms-sum b{color:#16a34a!important}
+html.rc .msheet .ms-open{border-radius:999px!important;height:46px!important}
+html.rc .msheet .ms-open.wa{background:#22c55e!important}html.rc .msheet .ms-open.vb{background:#7360f2!important}html.rc .msheet .ms-open.tg{background:#27a7e7!important}
+html.rc .msheet .ms-arch{border-radius:999px!important;border-color:#f3c5cf!important;color:#e11d48!important;background:#fff!important}
+html.rc:has(#sheet:not([hidden])) #rc-fb{display:none!important}
+html.rc:root[data-skin] :is(#sheet,#app,#rcf) :is(.ms-seg,.ms-seg3,.dpseg) button[aria-pressed="true"]{background:#fff!important;color:#7215e7!important;box-shadow:0 2px 8px rgba(46,42,92,.12)!important}
+html.rc:root[data-skin] .dpseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f4f1fb;padding:4px;border-radius:16px}
+html.rc:root[data-skin] .dpseg button{height:42px;border:0;border-radius:12px;background:transparent!important;color:#5b5675!important;font-weight:700}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5870,7 +5889,7 @@ function tabBadge(){const c=hubCounts(),n=c.rep||0;[["tab-badge","tab-badge-dk"]
 function openMoreSheet(){
   const c=hubCounts(),vb=+(($("v-badge")||{}).textContent||0)||0;
   const item=(go,ic,l,sub,n)=>`<button type="button" data-go="${go}"><span class="qi">${svgI(ic||go)}</span><span><b>${l}</b><small>${sub||""}</small></span>${n?`<em style="margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;background:#d0021b;color:#fff;border-radius:10px;min-width:20px;height:20px;line-height:20px;padding:0 6px;align-self:center">${n}</em>`:""}</button>`;
-  openSheet("Разделы",`<div class="msheet">
+  openSheet("Разделы",`<div class="secsheet">
     ${item("today","today","Смена","касса и пересменка")}
     ${item("azi","today","Сегодня","заезды и выезды")}
     ${item("clean","clean","Уборки","список на день")}
