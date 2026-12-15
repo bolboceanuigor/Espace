@@ -2914,6 +2914,17 @@ html.rc #rc-fb button{color:#16161a!important;background:none!important}
 html.rc #rc-fb button.on{color:#2f2fe4!important;background:none!important}
 html.rc #rc-fb svg .if{display:none}html.rc #rc-fb button.on svg .io{display:none}html.rc #rc-fb button.on svg .if{display:inline}
 html.rc #rc-fb button svg{width:25px!important;height:25px!important}
+html.rc:root[data-skin] .sh.sq .bar{border:0!important;border-left:0!important;border-radius:4px!important;background-image:none!important;box-shadow:none!important;align-items:center!important;padding:0 7px!important;top:2px!important;height:calc(var(--H) - 5px)!important;gap:6px!important}
+html.rc:root[data-skin] .sh.sq .bar .nm{font-size:13px!important;line-height:16px!important;font-weight:600!important;color:#16163a!important;letter-spacing:-.1px}
+html.rc:root[data-skin] .sh.sq .bar .amt{background:none!important;padding:0!important;margin-left:auto!important;color:#16163a!important;opacity:.72!important;font-size:11px!important;font-weight:700!important;box-shadow:none!important;backdrop-filter:none!important}
+html.rc:root[data-skin] .sh.sq .bar .amt.pst{color:#c4152b!important;opacity:1!important}
+html.rc:root[data-skin] .sh.sq .bar .pg{left:7px!important;right:7px!important;bottom:4px!important;height:3px!important;border-radius:2px!important;background:rgba(22,22,58,.10)!important;overflow:hidden}
+html.rc:root[data-skin] .sh.sq .bar .pg i{background:#14915f!important;border-radius:2px}
+html.rc:root[data-skin] .sh.sq .bar.unp{box-shadow:none!important}
+html.rc:root[data-skin] .sh.sq .bar,html.rc:root[data-skin] .sh.sq .bar:not(.unp):not(.cancel){display:flex!important;background-image:none!important}
+html.rc:root[data-skin] .sh.sq .bar .amt{position:static!important;transform:none!important}
+html.rc:root[data-skin] .sh.sq .bar .nm{flex:1 1 auto;min-width:0;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html.rc:root[data-skin] .sh.sq .bar .nm{text-overflow:clip!important;font-size:12.5px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -3515,7 +3526,7 @@ function readX(){const g=id=>$(id)?$(id).value.trim():null;if(g("f-kids")===null
   const x={...(form.x||{}),col:g("f-col")||"",kids:parseInt(g("f-kids"),10)||0,lang:g("f-lang"),tin:g("f-tin"),tout:g("f-tout"),team:g("f-team"),dep:n(g("f-dep")),dep_cur:g("f-depcur")||"MDL",dep_st:g("f-depst"),dep_kept:n(g("f-depkept")),dep_note:g("f-depnote"),com_pct:Math.min(100,n(g("f-compct"))),com:n(g("f-com"))};
   if(!x.dep&&!x.dep_st)delete x.dep_cur;for(const k in x)if(x[k]===""||x[k]===0)delete x[k];return x}
 const RC_SWN=["Авто (по источнику)","Розовый","Зелёный","Голубой","Синий","Фиолетовый","Жёлтый","Коричневый","Оранжевый","Серый"];
-const RC_SW=["","#fbb8cf","#b6ead3","#cfe6fd","#b7c3fb","#d9ccfd","#fde9a6","#e6d3c3","#fdd2b0","#9d98b3"];
+const RC_SW=["","#f6a3b8","#86dcb8","#93d2f5","#a9b0ff","#c9aefb","#fbd56e","#e3c4a2","#ffb88f","#b3b9c8"];
 function fColsDraw(){const el=$("f-cols");if(!el)return;const v=($("f-col")||{}).value||"";el.innerHTML=RC_SW.map(c=>`<button type="button" role="radio" aria-checked="${c===v}" data-fcol="${c}" title="${c?c:"Авто — по источнику"}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fcol]");if(!t)return;$("f-col").value=t.dataset.fcol;fColsDraw()});
 function comPct(src){const c=cfg.com||{};return +c[src]||0}
@@ -5117,8 +5128,8 @@ const LIGHT=()=>document.documentElement.getAttribute("data-skin")==="host";
 const CH_VAR={"Airbnb":"--ch-airbnb","Booking":"--ch-booking","Прямой":"--ch-direct","Instagram":"--ch-insta","Viber/Telegram":"--ch-msg","Повторный":"--ch-repeat"};
 function barColLight(b){const tg=tagOf(b);if(tg==="cancel")return "var(--ch-closed)";if(tg==="closed")return "var(--ch-closed)";if(tg==="req")return "var(--ch-req)";if(tg==="airbnb"||b.source==="Airbnb"||b.pay==="Airbnb")return "var(--ch-airbnb)";if(tg==="booking")return "var(--ch-booking)";
   const v=CH_VAR[b.source];return v?`var(${v})`:b.source?"var(--ch-other)":"var(--ch-direct)"}
-const RC_COL={req:"#b6ead3",airbnb:"#fbb8cf",booking:"#b7c3fb",closed:"#9d98b3",cancel:"#e6e3ee",direct:"#d9ccfd"};
-const RC_OLD={"#fe7f7f":"#fbb8cf","#99e599":"#b6ead3","#c5e9ff":"#cfe6fd","#80a6ef":"#b7c3fb","#bf7fbf":"#d9ccfd","#ffff80":"#fde9a6","#ccb299":"#e6d3c3","#fada98":"#fdd2b0","#7f7f7f":"#9d98b3"};
+const RC_COL={req:"#86dcb8",airbnb:"#f6a3b8",booking:"#a9b0ff",closed:"#b3b9c8",cancel:"#e6e3ee",direct:"#c9aefb"};
+const RC_OLD={"#fe7f7f":"#f6a3b8","#99e599":"#86dcb8","#c5e9ff":"#93d2f5","#80a6ef":"#a9b0ff","#bf7fbf":"#c9aefb","#ffff80":"#fbd56e","#ccb299":"#e3c4a2","#fada98":"#ffb88f","#7f7f7f":"#b3b9c8","#fbb8cf":"#f6a3b8","#b6ead3":"#86dcb8","#cfe6fd":"#93d2f5","#b7c3fb":"#a9b0ff","#d9ccfd":"#c9aefb","#fde9a6":"#fbd56e","#e6d3c3":"#e3c4a2","#fdd2b0":"#ffb88f","#9d98b3":"#b3b9c8"};
 function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return RC_OLD[own]||own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
