@@ -4538,7 +4538,7 @@ const CAL_ST=[["all","All"],["book","Bookings"],["req","Requests"],["cancel","Ca
 function calSt(){try{const v=localStorage.getItem("kv_calst")||"all";return CAL_ST.some(x=>x[0]===v)?v:"all"}catch(e){return"all"}}
 /* size = how many days fit on screen (Realty-style); cell side is derived from viewport */
 const CAL_SZ={sm:{days:10,label:"Small"},md:{days:9,label:"Standard"},lg:{days:7,label:"Large"}};
-function calSz(){try{const v=localStorage.getItem("kv_calsz3")||(LIGHT()?"sm":"md");return CAL_SZ[v]?v:"md"}catch(e){return"md"}}
+function calSz(){if(LIGHT()&&innerWidth<600)return"sm";try{const v=localStorage.getItem("kv_calsz3")||(LIGHT()?"sm":"md");return CAL_SZ[v]?v:"md"}catch(e){return"md"}}
 function calSzBtns(){const sz=calSz();return `<div class="cbsz" role="group" aria-label="Calendar size">${[["sm","Small"],["md","Standard"],["lg","Large"]].map(([k,l])=>`<button type="button" class="cbsz-b" data-calsz="${k}" aria-pressed="${sz===k}" title="${l} · ${CAL_SZ[k].days} days"><i class="cbsz-i ${k}"></i><span>${l}</span></button>`).join("")}</div>`}
 /* Hostfully: photos in circles (default); tap → retract photo, expand name text */
 const mono=a=>{const u=(cfg.units||{})[a]||{};if((u.kind==="room"||u.kind==="bed"||u.kind==="dorm")&&/·|\s\d/.test(String(a))){const m=String(a).match(/(\S+)\s*$/);if(m)return m[1].slice(0,4).toUpperCase()}const tk=String(a).replace(/[^\p{L}\p{N} ]/gu," ").trim().split(/\s+/),w=tk.filter(x=>/^\p{L}/u.test(x)),nr=tk.find(x=>/^\d/.test(x));if(nr&&w.length)return (w[0][0]+nr).slice(0,3).toUpperCase();return ((w.length>1?w[0][0]+w[1][0]:(w[0]||String(a)).slice(0,2))||"?").toUpperCase()};
@@ -4701,7 +4701,7 @@ function rcSplit(el){const sh=el.querySelector(".sh.sq");if(!sh)return false;con
   // V = one vertical scroller holding: sticky header, names column and the grid (H = #c-body, sideways only).
   // Names and rows live in the same vertical scroller, so they move together natively — no lag.
   let V=$("rc-v");if(!V){V=document.createElement("div");V.id="rc-v";V.innerHTML=`<div class="rcv-h"><div class="rcv-c"><button type="button" data-rcgo="today">← Today</button></div><div class="rcv-clip"></div><div class="rcv-mon"></div></div><div class="rcv-b"><div class="rcv-n"></div></div>`;el.parentNode.insertBefore(V,el);V.querySelector(".rcv-b").appendChild(el)}
-  const cs=getComputedStyle(sh),Lw=Math.max(92,parseFloat(cs.getPropertyValue("--L"))||0,parseFloat(cs.getPropertyValue("--L-name"))||0),clip=V.querySelector(".rcv-clip"),ncol=V.querySelector(".rcv-n");
+  const cs=getComputedStyle(sh),Lw=Math.max(78,parseFloat(cs.getPropertyValue("--L"))||0,parseFloat(cs.getPropertyValue("--L-name"))||0),clip=V.querySelector(".rcv-clip"),ncol=V.querySelector(".rcv-n");
   V.style.setProperty("--L",Lw+"px");
   el.classList.add("rcsplit");el.style.height="auto";el.style.overflowY="hidden";
   clip.innerHTML="";const hw=document.createElement("div");hw.className=sh.className+" rcv-hw";hw.setAttribute("style",sh.getAttribute("style")||"");hw.appendChild(head);clip.appendChild(hw);
@@ -4741,7 +4741,7 @@ function calFold(){try{return new Set(JSON.parse(localStorage.getItem("kv_calfol
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-calfold]");if(!t)return;const f=calFold(),k=t.dataset.calfold;f.has(k)?f.delete(k):f.add(k);try{localStorage.setItem("kv_calfold",JSON.stringify([...f]))}catch(x){}const el=$("c-body"),x=el.scrollLeft,y=el.scrollTop;renderCal();el.scrollLeft=x;el.scrollTop=y});
 function renderCal(){
   calGrps();
-  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?(innerWidth<600?{sm:9,md:8,lg:7}:{sm:10,md:9,lg:7}):{sm:7,md:6,lg:5})[sz]:CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
+  const LT=LIGHT(), sz=calSz();let days=innerWidth<600?(LT?9:{sm:7,md:6,lg:5}[sz]):CAL_SZ[sz].days, BACK=calB=60, n=BACK+366, td=toT(todayStr()), s0=calS0=td-BACK*DAY, tdIdx=BACK;
   const box=$("c-body"), CW=(LT&&innerWidth<600)?innerWidth:(box.clientWidth||innerWidth);
   const nav=$("tabs"), navR=nav.getBoundingClientRect(), navH=getComputedStyle(nav).position==="fixed"&&navR.top>innerHeight/2?Math.max(0,innerHeight-navR.top):0;
   const HEADH=LT?(sz==="lg"?80:sz==="sm"?66:74):(sz==="lg"?84:sz==="sm"?68:76);
@@ -4749,7 +4749,7 @@ function renderCal(){
   // fit exactly N days on this device: cell = f(viewport, rail); squares W===H
   const picOn=innerWidth<600?false:calPicOn();
   const MIN_CELL=LT?26:28;
-  let Lname=LT?(innerWidth<600?Math.max(92,Math.min(110,Math.round(CW*.245))):190)
+  let Lname=LT?(innerWidth<600?Math.max(innerWidth<360?80:92,Math.min(110,Math.round(CW*.245))):190)
     :(innerWidth<600?Math.max(104,Math.min(132,Math.round(CW*.31))):Math.max(150,Math.min(190,Math.round(CW*.2))));
   // names: shrink rail if needed so N day-columns always fit (narrow phones)
   // light look on a computer: square cells of a fixed size, as many days as fit (RealtyCalendar-like)
