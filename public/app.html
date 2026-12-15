@@ -2535,6 +2535,24 @@ html.rc:root[data-skin] #rc-v .rcv-clip .sh-day small{font-size:10px!important;l
 html.rc #rc-v .rcv-c button{font-size:12px!important;padding:4px!important}
 }
 #rcf.rcm{transition:opacity .22s ease,transform .22s cubic-bezier(.3,.7,.4,1)}#rcf.rcm.rcm-out{opacity:0;transform:translateY(28px);pointer-events:none}
+/* ===== Cleanings page, Rentwill layout in the Espace violet look ===== */
+html.rc #v-cln #hub-nav .ptitle{display:none}
+html.rc #v-cln .clbal{position:relative;overflow:hidden;border:0!important;border-radius:26px!important;padding:16px 14px 16px!important;color:#fff!important;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%),linear-gradient(150deg,#a23cd8 0%,#7a17e4 50%,#4d45e3 100%)!important;box-shadow:0 14px 34px rgba(114,21,231,.28)!important}
+html.rc #v-cln .clbal::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);pointer-events:none}
+html.rc #v-cln .cldays button{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+html.rc #v-cln .cldays button span{color:rgba(255,255,255,.8)!important}html.rc #v-cln .cldays button b{color:#fff!important}
+html.rc #v-cln .cldays button[aria-pressed="true"]{background:#fff!important}html.rc #v-cln .cldays button[aria-pressed="true"] span,html.rc #v-cln .cldays button[aria-pressed="true"] b{color:#7215e7!important}
+html.rc #v-cln .clttl{color:rgba(255,255,255,.9)!important;font-weight:600}
+html.rc #v-cln .clbig{gap:10px!important}
+html.rc #v-cln .clbig>div{background:rgba(255,255,255,.16)!important;border-radius:20px!important;padding:14px 16px!important;color:#fff!important;border:0!important}
+html.rc #v-cln .clbig>div.ok{background:#fff!important}
+html.rc #v-cln .clbig>div b{font-size:44px!important;line-height:1!important;font-weight:800!important;color:#fff!important}
+html.rc #v-cln .clbig>div span{color:rgba(255,255,255,.85)!important;font-weight:600}
+html.rc #v-cln .clbig>div.ok b{color:#7215e7!important}html.rc #v-cln .clbig>div.ok span{color:#2e2a5c!important}
+html.rc #v-cln .clbar i{background:rgba(255,255,255,.3)!important;height:9px!important;border-radius:9px!important}html.rc #v-cln .clbar i.on,html.rc #v-cln .clbar i.done,html.rc #v-cln .clbar i[class~="ok"]{background:#fff!important}
+html.rc #v-cln .clst{background:#2e1a6b!important;color:#f3ebfe!important;border:0!important;border-radius:999px!important;font-weight:700}
+html.rc #v-cln .mhead{margin-top:18px}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2599,7 +2617,7 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
 </aside>
 <nav id="rc-fb" aria-label="Меню">
   <button type="button" data-rcnav="cal" aria-label="Календарь"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect class="fbf" x="7" y="12" width="4" height="4" rx="1"/></svg></button>
-  <button type="button" data-rcnav="gb" aria-label="Гости и брони"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 3.1-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17.6 13.6c2 .4 3.2 2.2 3.4 4.6"/></svg></button>
+  <button type="button" data-rcnav="cln" aria-label="Уборки"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 9 13"/><path d="M5 14h10l2 7H3z"/><path d="M8 17v4M12 17v4"/></svg></button>
   <button type="button" data-rcnav="st" aria-label="Статистика"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></button>
   <button type="button" data-rcnav="dp" aria-label="Залоги"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></button>
   <button type="button" id="rc-fbbell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5"/><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-fbbell-n" hidden></i></button>
@@ -6844,11 +6862,11 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.prct){contactsPage().then(()=>ctOpen(t.dataset.prct))}});
 
 /* ===== RealtyCalendar shell: sidebar + top bar (light look) ===== */
-const RCV={cal:"cal",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"st",dp:"dp",settings:"settings"};
+const RCV={cal:"cal",cln:"cln",gb:"gb",pr:"pr",cm:"cm",st:"st",fin:"st",dp:"dp",settings:"settings"};
 function rcOn(){return LIGHT()}
 function rcSync(){document.documentElement.classList.toggle("rc",rcOn());const o=$("rc-org");if(o&&ME&&ME.org)o.textContent=ME.org.name||ME.org.code||"espace";const a=$("rc-accn");if(a&&ME&&ME.org)a.textContent=ME.org.code||"";
-  {const tt=$("rc-ttl");if(tt)tt.textContent=({cal:"Шахматка",gb:"Гости и брони",pr:"Партнеры",cm:"Менеджер каналов",st:ST.mode==="rep"?"Отчеты":"Статистика",dp:"Залоги",settings:"Настройки",obj:"Объект",tr:"Корзина"})[view]||"Шахматка"}
-  const nav=view==="cln"?"":view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav],#rc-fb [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));{const av=$("rc-fbava");if(av)av.textContent=(typeof meIni==="function"?meIni():"E")}document.documentElement.classList.remove("fb-hide");
+  {const tt=$("rc-ttl");if(tt)tt.textContent=({cal:"Шахматка",cln:"Уборки",gb:"Гости и брони",pr:"Партнеры",cm:"Менеджер каналов",st:ST.mode==="rep"?"Отчеты":"Статистика",dp:"Залоги",settings:"Настройки",obj:"Объект",tr:"Корзина"})[view]||"Шахматка"}
+  const nav=view==="cln"?(clnTab==="cln"?"cln":""):view==="st"?(ST.mode==="rep"?"fin":"st"):view;document.querySelectorAll("#rc-side [data-rcnav],#rc-fb [data-rcnav]").forEach(b=>b.classList.toggle("on",b.dataset.rcnav===nav));{const av=$("rc-fbava");if(av)av.textContent=(typeof meIni==="function"?meIni():"E")}document.documentElement.classList.remove("fb-hide");
   const seen=+(ls.get("bellseen")||0),bn=(notifs||[]).filter(x=>x.id>seen).length,bb=$("rc-bell-n");if(bb){bb.hidden=!bn;bb.textContent=bn>9?"9+":bn||""}const bf=$("rc-fbbell-n");if(bf){bf.hidden=!bn;bf.textContent=bn>9?"9+":bn||""}const bm=$("rc-mail-n");if(bm){bm.hidden=!bn;bm.textContent=bn>9?"9+":bn||""}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rcnav],#rc-ham,#rc-add,#rc-acc,[data-rcadd],[data-rcout],#rc-trash,#rc-bell,#rc-flt,#rc-new,#rc-mail");
   if(!t){document.querySelectorAll(".rc-menu").forEach(m=>m.hidden=true);if(!(e.target.closest&&e.target.closest("#rc-side")))document.documentElement.classList.remove("rc-open");return}
