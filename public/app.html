@@ -2534,6 +2534,7 @@ html.rc:root[data-skin] #rc-v .rcv-clip .sh-day b{font-size:12px!important;line-
 html.rc:root[data-skin] #rc-v .rcv-clip .sh-day small{font-size:10px!important;line-height:1!important;margin:0!important}
 html.rc #rc-v .rcv-c button{font-size:12px!important;padding:4px!important}
 }
+#rcf.rcm{transition:opacity .22s ease,transform .22s cubic-bezier(.3,.7,.4,1)}#rcf.rcm.rcm-out{opacity:0;transform:translateY(28px);pointer-events:none}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -6983,13 +6984,20 @@ function rcfRead(){if(!RF||RF.tab!=="i"||RF.view)return;const g=id=>{const e=$(i
   const t=k=>{const e=$(k);if(e&&e.type==="time")return e.value||"";const h=g(k+"-h"),mi=g(k+"-m");return h?h+":"+(mi||"00"):""};x.tin=t("rcf-tin");x.tout=t("rcf-tout");
   b.note=g("rcf-note")||"";b.phone=g("rcf-phone")||"";b.guest=g("rcf-guest")||"";b.email=g("rcf-email")||"";x.phone2=g("rcf-phone2")||"";b.pax=g("rcf-pax")||"";
   b.price_cur=g("rcf-cur")||b.price_cur;b.price=g("rcf-price")||"";x.com=+g("rcf-com")||0;b.x=x}
-async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push("Выберите объект");if(!/^\d{4}-\d\d-\d\d$/.test(b.date))errs.push("Укажите дату заезда");if(!(b.nights>0)&&b.tag!=="req")errs.push("Выезд должен быть позже заезда");
+async function rcfSave(force){if(!RF||RF.saving)return;rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push("Выберите объект");if(!/^\d{4}-\d\d-\d\d$/.test(b.date))errs.push("Укажите дату заезда");if(!(b.nights>0)&&b.tag!=="req")errs.push("Выезд должен быть позже заезда");
   if(errs.length){$("rcf-msgs").innerHTML=errs.map(t=>`<div class="msg bad">${esc(t)}</div>`).join("");toast(errs[0]);return}
   const o={tag:b.tag||"",price:+b.price||0,price_cur:b.price_cur||"EUR",pay_status:b.pay_status||"",util:+b.util||0,util_cur:b.util_cur||"MDL",oth:+b.oth||0,oth_cur:b.oth_cur||"",id:b.id||null,apt:b.apt,date:b.date,nights:+b.nights||0,guest:String(b.guest||"").trim(),phone:String(b.phone||"").trim(),email:String(b.email||"").trim().toLowerCase(),pax:parseInt(b.pax,10)||0,mdl:+b.mdl||0,eur:+b.eur||0,usd:+b.usd||0,pay:b.pay||"",who:b.who||"",source:b.source||"",note:String(b.note||"").trim(),x:b.x};
   const btn=$("rcf-save");if(btn)btn.disabled=true;
-  try{await api("kv_save",{b:o,force:force===true});await reload();toast("Сохранено: "+(o.guest||"без имени")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
-  catch(e){if(e.code==="taken")return takenAsk(()=>rcfSave(true));toast(navigator.onLine?"Не сохранилось":"Нет интернета")}finally{const b2=$("rcf-save");if(b2)b2.disabled=false}}
-function rcfClose(){const m=$("rcf");if(m){m.hidden=true;m.innerHTML=""}document.body.classList.remove("rcf-on");RF=null}
+  RF.saving=true;try{await api("kv_save",{b:o,force:force===true});await reload();toast("Сохранено: "+(o.guest||"без имени")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
+  catch(e){if(RF)RF.saving=false;if(e.code==="taken")return takenAsk(()=>rcfSave(true));toast(navigator.onLine?"Не сохранилось":"Нет интернета")}finally{if(RF)RF.saving=false;const b2=$("rcf-save");if(b2)b2.disabled=false}}
+
+// iPhone: first tap on "Сохранить" while the keyboard is open only closed the keyboard. Act on pointerup instead.
+let rcfTapT=0;
+document.addEventListener("pointerup",e=>{if(!RF||!document.body.classList.contains("rcf-on"))return;const t=e.target.closest&&e.target.closest("#rcf-save");if(!t)return;
+  rcfTapT=Date.now();const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();
+  setTimeout(()=>{if(RF)rcfSave()},0)},true);
+document.addEventListener("click",e=>{if(Date.now()-rcfTapT<600&&e.target.closest&&e.target.closest("#rcf-save")){e.stopImmediatePropagation();e.preventDefault()}},true);
+function rcfClose(){const m=$("rcf");RF=null;if(m&&m.classList.contains("rcm")&&!m.hidden){m.classList.add("rcm-out");setTimeout(()=>{m.classList.remove("rcm-out");if(!RF){m.hidden=true;m.innerHTML="";document.body.classList.remove("rcf-on")}},230);return}if(m){m.hidden=true;m.innerHTML=""}document.body.classList.remove("rcf-on")}
 document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcmcol],[data-rcmcolok],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],[data-rcfview],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
   const b=RF.b,ds=t.dataset;
   if(ds.rcfx){rcfClose();return}
