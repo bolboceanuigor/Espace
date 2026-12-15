@@ -390,5 +390,9 @@
 "По вызову": "On call",
 "Смены": "Shifts",
 "Список на день": "Day list",
-"горничную": "housekeeper"
+"горничную": "housekeeper",
+"Нажми на горничную выше, чтобы она работала в этот день.": "Tap a housekeeper above to put her on this day.",
+"Добавь горничную — ей будет уходить список уборок.": "Add a housekeeper — she will get the cleaning list.",
+"Сегодня никто не на смене": "Nobody on shift today",
+"Номера": "Rooms"
 }

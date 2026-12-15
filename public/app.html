@@ -2727,6 +2727,39 @@ html.rc #v-cln .owrow{border:0!important;border-radius:16px;background:#fff;padd
 html.rc #v-cln .pc-add{width:100%;height:44px;border-radius:999px;border:1.5px dashed #d6cff0!important;background:#fff!important;color:#7215e7!important;font-weight:700;margin-top:8px}
 html.rc #v-cln .pjwrap>p.small,html.rc #v-cln details>p.small{padding:0 14px 14px;margin:6px 0 0!important;font-size:12.5px;color:#8d88a3;line-height:1.45}
 html.rc #v-cln details{overflow:hidden}html.rc #v-cln .owlist{padding:0 12px}
+/* ===== Cleanings v4: tabs cleanings / rooms / pay, task cards ===== */
+html.rc #v-cln .cl2{background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0}
+html.rc #v-cln .cl2-days button{background:#fff;box-shadow:0 1px 4px rgba(46,42,92,.06),0 0 0 1px #efecf7}
+html.rc #v-cln .cl2-ttl{display:none}
+html.rc #v-cln .cl2-stats{margin-top:12px}html.rc #v-cln .cl2-stats div{background:#fff;box-shadow:0 1px 4px rgba(46,42,92,.05),0 0 0 1px #efecf7}
+html.rc #v-cln .cl2-none{margin-top:12px;background:#fff;box-shadow:0 0 0 1px #efecf7}
+html.rc #v-cln .cl3-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#efeaf9;border-radius:16px;padding:4px;margin:14px 0 6px}
+html.rc #v-cln .cl3-tabs button{height:40px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:#6b6684;display:flex;align-items:center;justify-content:center;gap:6px}
+html.rc #v-cln .cl3-tabs i{font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;display:grid;place-items:center;background:#ddd3f7;color:#5b21b6}
+html.rc:root[data-skin] #v-cln .cl3-tabs button[aria-pressed="true"]{background:#fff!important;color:#2e2a5c!important;box-shadow:0 2px 8px rgba(46,42,92,.12)!important;border:0!important}
+html.rc:root[data-skin] #v-cln .cl3-tabs button[aria-pressed="true"] i{background:#7215e7;color:#fff}
+/* tab visibility */
+html.rc #cln-body[data-cltab="list"] :is(#rooms-box,details.pjwrap,details.deepwrap,#cln-body>p.small){display:none!important}
+html.rc #cln-body[data-cltab="rooms"]>*:not(.cl2):not(.cl3-tabs):not(#rooms-box):not(.clsw):not(#hub-nav){display:none!important}
+html.rc #cln-body[data-cltab="pay"]>*:not(.cl2):not(.cl3-tabs):not(details.pjwrap):not(details.deepwrap):not(#hub-nav){display:none!important}
+html.rc #cln-body[data-cltab="rooms"] #rooms-box{order:0!important;margin-top:6px}
+html.rc #cln-body[data-cltab="pay"] details{order:0!important}
+html.rc #cln-body[data-cltab] .clnext{order:0}
+/* task cards */
+html.rc #v-cln #cln-body>.card{padding:14px!important}
+html.rc #v-cln .lrc{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"tm la ok" "act act act";align-items:center;column-gap:10px;row-gap:6px;border:0!important;border-radius:16px;background:#f8f6fd;padding:10px!important;margin-top:8px}
+html.rc #v-cln .lrc .lnum{display:none!important}
+html.rc #v-cln .lrc .ltm{grid-area:tm}html.rc #v-cln .lrc .la{grid-area:la;min-width:0}html.rc #v-cln .lrc .lok{grid-area:ok}html.rc #v-cln .lrc .lact,html.rc #v-cln .lrc .actions{grid-area:act}
+html.rc #app #v-cln .lrc .ltm{width:78px!important;min-width:78px!important;height:44px!important;border:0!important;background:#fff!important;border-radius:12px!important;font-weight:800!important;font-size:15px!important;color:#7215e7!important;box-shadow:0 0 0 1px #e8e3f5!important}
+html.rc #v-cln .lrc .lok{width:44px!important;height:44px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 0 1.5px #d6cff0!important;color:#c4bce0!important}
+html.rc #v-cln .lrc.done{background:#effaf3}html.rc #v-cln .lrc.done .la b{text-decoration:line-through;color:#8d88a3!important}
+html.rc #v-cln .lrc.done .lok{background:linear-gradient(150deg,#34d399,#10b981)!important;box-shadow:none!important;color:#fff!important}
+html.rc #v-cln .lrc .la{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;background:none;border:0;padding:0}
+html.rc #v-cln .lrc .la b{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.rc #v-cln .lrc .la>span{font-size:12.5px;color:#8d88a3}
+html.rc #v-cln .lstart{display:none}
+html.rc #v-cln .cl3-empty{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #efecf7;padding:26px 18px;text-align:center;margin-top:12px}
+html.rc #v-cln .cl3-empty span{font-size:34px}html.rc #v-cln .cl3-empty b{display:block;color:#2e2a5c;font-size:17px;margin-top:6px}html.rc #v-cln .cl3-empty p{color:#8d88a3;font-size:14px;margin:6px 0 0}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5923,6 +5956,7 @@ document.addEventListener("input",e=>{if(/^po-(mdl|eur|usd|reur|rusd)$/.test(e.t
 document.addEventListener("change",e=>{if(e.target.id==="f-srcsel"){form.source=e.target.value;if(!form.id&&$("f-compct")&&!(form.x||{}).com_pct)$("f-compct").value=comPct(form.source)||"";xHints();infoB()}if(e.target.id==="f-depst")xHints()
   if(e.target.id==="fin-from"||e.target.id==="fin-to"){if(e.target.id==="fin-from")finFrom=e.target.value;else finTo=e.target.value;finPer="custom";renderView()}});
 document.addEventListener("input",e=>{if(["f-compct","f-com","f-price","f-kids"].includes(e.target.id)){readB();xHints();infoB()}});
+let clnT3=(()=>{try{return localStorage.getItem("kv_clnt3")||"list"}catch(e){return "list"}})();
 let clnPayForm=null,clnJm=null,clnJOpen=false,clnOwOpen=false,clnPoDel=null,clnDeepOpen=false,clnDeepAll=false;
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("pjwrap"))return;if(d.querySelector("[data-jtoggle]"))clnJOpen=d.open;else if(d.querySelector("[data-owtoggle]"))clnOwOpen=d.open},true);
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("deepwrap"))clnDeepOpen=d.open},true);
@@ -6056,14 +6090,16 @@ function renderCln(){
     ${live.length?`<div class="cl2-stats"><div><b>${live.length}</b><span>${plural(live.length,"уборка","уборки","уборок")}</span></div><div class="ok"><b>${nDone}</b><span>убрано</span></div><div class="${nLeft?"warn":"ok"}"><b>${nLeft}</b><span>осталось</span></div></div>
       <div class="cl2-bar"><i style="width:${Math.round(nDone/live.length*100)}%"></i></div>`:`<div class="cl2-none"><span>✨</span><div><b>Нет уборок</b><small>в этот день никто не выезжает</small></div></div>`}
     ${sendLine}</section>`;
-  let h=sw+(LIGHT()?hero2:`<section class="bal clbal">
+  const owT=(()=>{try{return owedAll().reduce((a,o)=>a+Math.max(0,o.owed),0)}catch(_){return 0}})();
+  const tabs3=`<div class="cl3-tabs">${[["list","Уборки",live.length||""],["rooms","Номера",""],["pay","Оплата",owT?fmt0(owT):""]].map(([k,l,n])=>`<button type="button" data-ct3="${k}" aria-pressed="${clnT3===k}">${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}</div>`;
+  let h=sw+(LIGHT()?hero2+tabs3:`<section class="bal clbal">
     <div class="cldays" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),cnt=x===d?0:0,lab=x===tdS?"Сегодня":x===tmS?"Завтра":x===fromT(toT(tdS)-DAY)?"Вчера":WD[wdx];return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${lab}</span><b>${dm(x)}</b></button>`}).join("")}</div>
     <div class="clttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
     ${live.length?`<div class="clbig"><div class="ok"><b>${nDone}</b><span>убрано</span></div><div><b>${nLeft}</b><span>осталось</span></div></div>
     <div class="clbar">${live.map(r=>`<i class="${r.status==="done"?"on":""}"></i>`).join("")}</div>`:`<div class="clnone"><i>✨</i><div><b>Нет уборок</b><span>в этот день никто не выезжает</span></div></div>`}
     ${sendLine}
   </section>`);
-  if(d===tdS)h+=`<div id="rooms-box">${roomsHtml()}</div>`;
+  if(d===tdS||LIGHT())h+=`<div id="rooms-box">${roomsHtml()}</div>`;
   if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span>🌙</span><div><b>Завтра ${tr.length} ${plural(tr.length,"уборка","уборки","уборок")} — не отправлено</b><small>Вечером отправь список горничной на завтра</small></div><em>›</em></button>`}
   if(d===tmS)h+=`<p class="small" style="margin:10px 2px 0">Список на завтра отправляют вечером. Если днём что-то поменяется (новый выезд, другое время) — появится «Отправить изменения».</p>`;
   // maids: two per row, tap = works that day / how paid / contact
@@ -6075,6 +6111,7 @@ function renderCln(){
   h+="";if(false)h+=`<div class="card" style="margin-top:12px;padding:12px"><b>Ещё горничная</b><p class="small" style="margin:4px 0 8px">Например помощница на сегодня. Без графика — работает только в дни, когда ты её добавишь. PIN можно задать потом в ⚙.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Имя" style="flex:1"><button class="btn primary" id="addst-save">Добавить на ${dm(d)}</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Отмена</button></div>`
     ;
   const orphan=rows.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)); if(orphan.length) h+=listBlock(null,orphan,d);
+  if(LIGHT()&&!staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id))&&!orphan.length)h+=`<div class="cl3-empty"><span>🧽</span><b>${staff.length?"Сегодня никто не на смене":"Пока нет горничных"}</b><p>${staff.length?"Нажми на горничную выше, чтобы она работала в этот день.":"Добавь горничную — ей будет уходить список уборок."}</p></div>`;
   if(clnForm){const g=clnForm!=="repair";h+=`<div class="card" style="margin-top:10px"><b>${clnForm==="clean"?"Уборка — любая квартира":g?"Генеральная уборка":"Что починить"}</b>
     <div class="grid2" style="margin-top:8px"><div><label class="l">Квартира</label><select id="cf-apt" style="width:100%;height:40px">${cfg.apts.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
     ${g?`<div><label class="l">Дата</label><input type="date" id="cf-date" value="${d}"></div>`:""}</div>
@@ -6083,7 +6120,7 @@ function renderCln(){
     <div class="actions"><button class="btn primary" id="cf-save">Сохранить</button><button class="btn" id="cf-cancel">Отмена</button></div></div>`}
   // ---- who is owed what (all months: earned − paid, paid off oldest months first)
   {const ow=owedAll(),tot=ow.reduce((a,o)=>a+Math.max(0,o.owed),0);
-   h+=`<details class="pjwrap"${clnPayForm||clnOwOpen?" open":""}><summary data-owtoggle="1"><span class="pj-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8v6M14 11h6"/></svg></span><div><b>Горничные — к оплате</b><small>${tot?`всего ${fmt0(tot)} лей`:"всё выплачено"}</small></div><em>▾</em></summary>
+   h+=`<details class="pjwrap"${clnPayForm||clnOwOpen||LIGHT()?" open":""}><summary data-owtoggle="1"><span class="pj-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8v6M14 11h6"/></svg></span><div><b>Горничные — к оплате</b><small>${tot?`всего ${fmt0(tot)} лей`:"всё выплачено"}</small></div><em>▾</em></summary>
      <div class="owlist">${ow.filter(o=>o.st.active!==false||Math.abs(o.owed)>0).map(o=>{const cur=o.cur,form=clnPayForm===o.st.id;return `<div class="owrow"><div class="ow-h"><span class="ava">${esc(o.st.name.slice(0,1))}</span><div><b>${esc(o.st.name)}${o.st.active===false?` <small>(уже не работает)</small>`:""}</b><small>${cur?esc(MONTHS[mon.m].toLowerCase()+": "+cur.how):""}</small></div><em class="${o.owed>0?"due":"ok"}">${o.owed>0?fmt0(o.owed)+" лей":o.owed<0?"переплата "+fmt0(-o.owed):"✓ 0"}</em></div>
        ${o.months.length?`<div class="ow-m">${o.months.map(x=>`<span>${x.prior?"до приложения":MONTHS[x.m].toLowerCase()+(x.y!==new Date().getFullYear()?" "+x.y:"")} · ${fmt0(x.left)} лей</span>`).join("")}</div>`:""}
        ${form?`<div class="pc-form pc3" data-owed="${Math.max(0,Math.round(o.owed))}"><div class="po3"><label><input inputmode="decimal" id="po-mdl" placeholder="0"><span>лей</span></label><label><input inputmode="decimal" id="po-eur" placeholder="0"><span>€</span></label><label><input inputmode="decimal" id="po-usd" placeholder="0"><span>$</span></label></div>
@@ -6112,8 +6149,8 @@ function renderCln(){
        ${overdue.length?`<div class="dp-over">${overdue.sort((x,y)=>y.items.length-x.items.length).slice(0,clnDeepAll?99:6).map(o=>{const w=o.items.sort((x,y)=>(y.age??1e4)-(x.age??1e4))[0];return `<div><span>${esc(o.a)}</span><p>${esc(w.c.text)} · <em>${w.age==null?"ни разу":w.age+" дн."}</em></p><button type="button" class="dp-ok" data-chkdone="${esc(o.a)}" data-item="${esc(w.c.id)}" aria-label="Отметить: сделано">✓</button></div>`}).join("")}</div>${overdue.length>6&&!clnDeepAll?`<button type="button" class="linkbtn" data-deepall="1">Показать все ${overdue.length}</button>`:""}`:`<div class="empty">Всё сделано вовремя</div>`}
        <button type="button" class="linkbtn" data-setsec="check" style="margin-top:10px">Изменить пункты и как часто — ⚙ Настройки → Чек-лист</button>
      </div></details>`;}
-  $("cln-body").innerHTML=h;
-  if(d===tdS)loadRooms();
+  $("cln-body").innerHTML=h;$("cln-body").dataset.cltab=LIGHT()?clnT3:"";
+  if(d===tdS||LIGHT())loadRooms();
   requestAnimationFrame(()=>{const st=$("cl-days"),on=st&&st.querySelector('[aria-pressed="true"]');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2});
 }
 let hubMode="clean";
@@ -7532,6 +7569,7 @@ document.addEventListener("click",e=>{
   if(ds.pocur){document.querySelectorAll("[data-pocur]").forEach(b=>b.setAttribute("aria-pressed",b===t));const k=ds.pocur,box=$("po-ratebox"),amt=$("po-amt"),owed=+amt.dataset.owed||0;box.hidden=k==="mdl";const rate=k==="eur"?(+cfg.rates.eur||20):k==="usd"?Math.round((+cfg.rates.usd||0.85)*(+cfg.rates.eur||20)*100)/100:1;
     if(k!=="mdl"){$("po-rc").textContent=k==="eur"?"€":"$";$("po-rate").value=rate}amt.value=owed?(k==="mdl"?owed:Math.round(owed/rate)):amt.value;amt.dataset.cur=k;poEq();return}
   if(ds.jm){const n=clnJm.y*12+clnJm.m+(+ds.jm);clnJm={y:Math.floor(n/12),m:n%12};clnJOpen=true;renderCln();return}
+  if(ds.ct3){clnT3=ds.ct3;try{localStorage.setItem("kv_clnt3",clnT3)}catch(_){}const b=$("cln-body");if(b){b.dataset.cltab=clnT3;b.querySelectorAll("[data-ct3]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ct3===clnT3))}scrollTo({top:0});return}
   if(ds.poadd){clnPayForm=ds.poadd;clnOwOpen=true;renderCln();setTimeout(()=>{const f=$("po-mdl");if(f)f.focus()},50);return}
   if(ds.pox){clnPayForm=null;renderCln();return}
   if(ds.posave){const v=poVals(),sid=ds.posave,date=$("po-date").value||todayStr(),note=$("po-note").value.trim();if(!v.total){toast("Напиши сумму");return}if((v.e&&!v.re)||(v.u&&!v.ru)){toast("Укажи курс");return}

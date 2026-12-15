@@ -390,5 +390,9 @@
 "По вызову": "La cerere",
 "Смены": "Ture",
 "Список на день": "Lista pe zi",
-"горничную": "menajeră"
+"горничную": "menajeră",
+"Нажми на горничную выше, чтобы она работала в этот день.": "Atinge o menajeră de mai sus ca să lucreze în această zi.",
+"Добавь горничную — ей будет уходить список уборок.": "Adaugă o menajeră — va primi lista curățeniilor.",
+"Сегодня никто не на смене": "Azi nu e nimeni de tură",
+"Номера": "Camere"
 }
