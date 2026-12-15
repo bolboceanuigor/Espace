@@ -2553,6 +2553,45 @@ html.rc #v-cln .clbig>div.ok b{color:#7215e7!important}html.rc #v-cln .clbig>div
 html.rc #v-cln .clbar i{background:rgba(255,255,255,.3)!important;height:9px!important;border-radius:9px!important}html.rc #v-cln .clbar i.on,html.rc #v-cln .clbar i.done,html.rc #v-cln .clbar i[class~="ok"]{background:#fff!important}
 html.rc #v-cln .clst{background:#2e1a6b!important;color:#f3ebfe!important;border:0!important;border-radius:999px!important;font-weight:700}
 html.rc #v-cln .mhead{margin-top:18px}
+/* ===== Cleanings page: Rentwill order (hero, team, who cleans what, rooms, pay) + Espace violet look ===== */
+html.rc #v-cln #cln-body{display:flex;flex-direction:column}
+html.rc #v-cln #rooms-box{order:5;margin-top:18px}html.rc #v-cln #cln-body>details{order:6}
+html.rc #v-cln .mhead{margin:20px 2px 8px!important}
+html.rc #v-cln .mhead,html.rc #v-cln #cln-body>h3,html.rc #v-cln #rooms-box .clsec,html.rc #v-cln #rooms-box h3{font-size:12.5px!important;letter-spacing:.06em;text-transform:uppercase;color:#7a7494!important;font-weight:700!important}
+html.rc #v-cln #cln-body>h3{margin:22px 2px 2px!important}
+/* team cards */
+html.rc #v-cln .mgrid{gap:10px!important}
+html.rc #v-cln .mt2{border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 2px 10px rgba(46,42,92,.07),0 0 0 1px #efecf7!important;overflow:hidden}
+html.rc #v-cln .mt2.on{box-shadow:0 6px 18px rgba(114,21,231,.14),0 0 0 1.5px #c9b5f7!important;background:linear-gradient(180deg,#faf7ff,#fff)!important}
+html.rc #v-cln .mt2 .ava{width:40px!important;height:40px!important;border-radius:50%!important;background:linear-gradient(150deg,#a23cd8,#7a17e4 55%,#4d45e3)!important;color:#fff!important;font-weight:800!important;font-size:17px!important}
+html.rc #v-cln .mt2 b{color:#2e2a5c!important;font-size:16.5px!important}html.rc #v-cln .mt2 small{color:#7215e7!important;font-weight:600}
+html.rc #v-cln .mt2:not(.on) small{color:#8d88a3!important;font-weight:500}
+/* who cleans what */
+html.rc #v-cln #cln-body>.card{border:0!important;border-radius:24px!important;background:#fff!important;box-shadow:0 2px 12px rgba(46,42,92,.08),0 0 0 1px #efecf7!important;padding:16px!important}
+html.rc #v-cln .stname{font-size:19px!important;font-weight:800!important;color:#2e2a5c!important}
+html.rc #v-cln .pill.ok{background:#e6f7ee!important;color:#13945b!important;border:0!important;font-weight:700}
+html.rc #v-cln .lstart{color:#8d88a3!important}html.rc #v-cln .lstart b{color:#2e2a5c}
+html.rc #v-cln .lrc{border-top:1px dashed #e7e3f2!important;padding:10px 0!important;gap:8px!important;align-items:center}
+html.rc #v-cln .lnum{width:28px!important;height:28px!important;border-radius:50%!important;background:#f1ecfd!important;color:#7215e7!important;display:grid!important;place-items:center;font-weight:800!important;font-size:13px!important;flex:none}
+html.rc #v-cln .la b{color:#2e2a5c!important;font-size:16.5px!important}
+html.rc #v-cln .la em{color:#d97706!important;font-style:normal;font-weight:700}
+html.rc #v-cln .ldeep{color:#7a5cd6!important}
+html.rc #v-cln .ltm{min-width:84px!important;width:84px!important;height:40px!important;border-radius:12px!important;border:1px solid #e3def3!important;background:#faf8ff!important;color:#2e2a5c!important;font-weight:700!important;font-size:15px!important;text-align:center;padding:0 6px!important;-webkit-appearance:none;appearance:none}
+html.rc #v-cln .ltm::-webkit-calendar-picker-indicator{display:none}
+html.rc #v-cln .lok{width:44px!important;height:40px!important;border-radius:12px!important;border:0!important;background:#efeaff!important;color:#7215e7!important;font-weight:800!important;font-size:18px!important;flex:none}
+html.rc #v-cln .lok.on,html.rc #v-cln .lrc.done .lok{background:linear-gradient(150deg,#34d399,#10b981)!important;color:#fff!important}
+html.rc #v-cln .lfoot .btn{border-radius:999px!important;background:#f4f1fb!important;border:0!important;color:#2e2a5c!important;font-weight:700!important;height:40px;padding:0 16px!important}
+html.rc #v-cln .lcopy{border-radius:12px!important;background:#f4f1fb!important;border:0!important;color:#5b5675!important}
+html.rc #v-cln .sendbtn{width:100%;height:54px!important;border-radius:999px!important;border:0!important;color:#fff!important;font-weight:800!important;font-size:16px!important;display:flex!important;align-items:center;justify-content:center;gap:10px;margin-top:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),linear-gradient(120deg,#a23cd8 0%,#7a17e4 50%,#4d45e3 100%)!important;box-shadow:0 10px 24px rgba(114,21,231,.30)!important}
+html.rc #v-cln .sendbtn i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+/* pay / journal / special attention */
+html.rc #v-cln .pjwrap,html.rc #v-cln .deepwrap{border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 2px 12px rgba(46,42,92,.07),0 0 0 1px #efecf7!important;margin-top:10px!important}
+html.rc #v-cln .deepwrap summary small{color:#8d88a3!important}html.rc #v-cln .deepwrap summary b{color:#2e2a5c!important}
+html.rc #v-cln .dp-ic,html.rc #v-cln .pjwrap summary>span:first-child{width:40px!important;height:40px!important;border-radius:14px!important;background:#f1ecfd!important;color:#7215e7!important;display:grid!important;place-items:center;flex:none}
+/* rooms grid */
+html.rc #v-cln #rooms-box .room,html.rc #v-cln #rooms-box [class*="rm-"]{border-radius:16px!important}
+html.rc #v-cln .deepwrap,html.rc #v-cln .deepwrap summary,html.rc #v-cln .deepwrap[open]{background:#fff!important;background-image:none!important;border:0!important}html.rc #v-cln .deepwrap{box-shadow:0 2px 12px rgba(46,42,92,.07),0 0 0 1px #efecf7!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
