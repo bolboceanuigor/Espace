@@ -2474,7 +2474,6 @@ html.rc #c-body.rcsplit .sh.sq > .sh-row .sh-name{display:none!important}
   html.rc .rc-fbme span{width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#a23cd8,#7215e7);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:700}
   html.rc #rc-v{padding-bottom:84px;box-sizing:border-box}
   html.rc #app main,html.rc #app .wrap{padding-bottom:96px!important}
-  html.rc #rc-mail{display:none!important}
 }
 @media (max-width:599px){
   /* smaller type, like the RC app */
@@ -2761,7 +2760,7 @@ html.rc #v-cln .lstart{display:none}
 html.rc #v-cln .cl3-empty{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #efecf7;padding:26px 18px;text-align:center;margin-top:12px}
 html.rc #v-cln .cl3-empty span{font-size:34px}html.rc #v-cln .cl3-empty b{display:block;color:#2e2a5c;font-size:17px;margin-top:6px}html.rc #v-cln .cl3-empty p{color:#8d88a3;font-size:14px;margin:6px 0 0}
 /* ===== Cleanings v5: restrained, professional (borders not shadows, one accent, no emoji) ===== */
-html.rc #v-cln{--pv:#6d28d9;--pv-soft:#f3effd;--ink:#1f1d2b;--ink2:#5f5b72;--ink3:#9a96ab;--ln:#e9e7f0;--bg2:#f7f6fa}
+html.rc #v-cln{--pv:var(--mc,#6d28d9);--pv-soft:#f3effd;--ink:#1f1d2b;--ink2:#5f5b72;--ink3:#9a96ab;--ln:#e9e7f0;--bg2:#f7f6fa}
 html.rc #v-cln *{letter-spacing:0}
 html.rc #v-cln .cl2-days{gap:6px}
 html.rc #v-cln .cl2-days button{flex:0 0 46px!important;height:58px!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;border:1px solid var(--ln)!important}
@@ -2844,7 +2843,7 @@ html.rc #v-cln .cl2-days button span{font-size:12px!important;max-width:none!imp
 html.rc #v-cln .cl2-days button b{font-size:19px!important}
 html.rc #v-cln .cl2-days button i{font-size:11px!important;height:auto!important}
 /* ===== Cleanings board (design B+) ===== */
-html.rc #v-cln .cb-head{background:#6d28d9;color:#fff;margin:-12px -16px 0;padding:12px 16px 14px}
+html.rc #v-cln .cb-head{background:var(--mc,#6d28d9);color:#fff;margin:-12px -16px 0;padding:12px 16px 14px}
 html.rc #v-cln .cb-nav{display:flex;align-items:center;gap:8px}
 html.rc #v-cln .cb-nav button{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.14)!important;color:#fff!important;display:grid;place-items:center;flex:none}
 html.rc #v-cln .cb-nav div{flex:1;text-align:center}html.rc #v-cln .cb-nav small{display:block;font-size:12px;opacity:.75}html.rc #v-cln .cb-nav b{display:block;font-size:18px;font-weight:700}
@@ -2856,7 +2855,7 @@ html.rc #v-cln .cb-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:no
 html.rc #v-cln .cb-chips button{flex:none;height:34px;padding:0 12px;border-radius:17px;border:1px solid #e4e0f0!important;background:#fff!important;color:#1f1d2b!important;font:inherit;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
 html.rc #v-cln .cb-chips button i{font-style:normal;opacity:.55;font-weight:500}
 html.rc:root[data-skin] #v-cln .cb-chips button[aria-pressed="true"]{background:#1f1d2b!important;border-color:#1f1d2b!important;color:#fff!important}
-html.rc #v-cln .cb-chips .add{width:34px;padding:0;justify-content:center;color:#6d28d9!important;border-style:dashed!important;font-size:18px}
+html.rc #v-cln .cb-chips .add{width:34px;padding:0;justify-content:center;color:var(--mc,#6d28d9)!important;border-style:dashed!important;font-size:18px}
 html.rc #v-cln .cb-card{background:#fff;border:1px solid #ebe9f2;border-radius:14px;overflow:hidden;margin-top:10px}
 html.rc #v-cln .cb-add{padding:12px}html.rc #v-cln .cb-add p{font-size:13px;color:#8a8699;margin:4px 0 8px}html.rc #v-cln .cb-add div{display:flex;gap:6px}html.rc #v-cln .cb-add input{flex:1}
 html.rc #v-cln .cb-unas{border-color:#fde3c3}html.rc #v-cln .cb-unas-h{padding:10px 12px;background:#fff7ed;font-size:13px;font-weight:600;color:#9a5b16}
@@ -2874,11 +2873,11 @@ html.rc #v-cln .cb-assign{position:relative;flex:none;height:30px;padding:0 10px
 html.rc #app #v-cln .cb-assign select{position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;min-height:0!important}
 html.rc #v-cln .cb-mh{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;background:#fff;border-top:1px solid #f1eff7;text-align:left;font:inherit;color:inherit}
 html.rc #v-cln .cb-m:first-child .cb-mh{border-top:0}
-html.rc #v-cln .cb-mh .ava{width:34px;height:34px;border-radius:50%;background:#ede7fb;color:#6d28d9;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
-html.rc #v-cln .cb-m.open .cb-mh .ava{background:#6d28d9;color:#fff}
+html.rc #v-cln .cb-mh .ava{width:34px;height:34px;border-radius:50%;background:#ede7fb;color:var(--mc,#6d28d9);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+html.rc #v-cln .cb-m.open .cb-mh .ava{background:var(--mc,#6d28d9);color:#fff}
 html.rc #v-cln .cb-mh .nm{flex:1 1 0;min-width:0;overflow:hidden;display:block}html.rc #v-cln .cb-mh .nm b{margin-right:6px}html.rc #v-cln .cb-mh{overflow:hidden}html.rc #v-cln .cb-maids,html.rc #v-cln #cln-body{min-width:0;max-width:100%}
 html.rc #v-cln .cb-mh .nm b{font-size:15px;font-weight:600}html.rc #v-cln .cb-mh .nm small{font-size:12.5px;color:#8a8699}
-html.rc #v-cln .cb-mh .bar{grid-column:1/-1;display:block!important;position:static!important;width:auto!important;max-width:100%!important;font-style:normal;height:4px;border-radius:4px;background:#f1eff7;margin-top:6px;overflow:hidden}html.rc #v-cln .cb-mh .bar i{display:block!important;font-style:normal;height:100%;background:#6d28d9;border-radius:4px}
+html.rc #v-cln .cb-mh .bar{grid-column:1/-1;display:block!important;position:static!important;width:auto!important;max-width:100%!important;font-style:normal;height:4px;border-radius:4px;background:#f1eff7;margin-top:6px;overflow:hidden}html.rc #v-cln .cb-mh .bar i{display:block!important;font-style:normal;height:100%;background:var(--mc,#6d28d9);border-radius:4px}
 html.rc #v-cln .cb-mh em{font-style:normal;font-size:11.5px;font-weight:600;flex:none}html.rc #v-cln .cb-mh em.ok{color:#15803d}html.rc #v-cln .cb-mh em.warn{color:#b45309}
 html.rc #v-cln .cb-mh .chev{color:#8a8699;flex:none;transition:transform .15s}html.rc #v-cln .cb-m.open .chev{transform:rotate(180deg)}
 html.rc #v-cln .cb-items{background:#faf9fd;padding:0 0 8px}
@@ -2886,7 +2885,7 @@ html.rc #v-cln .cb-items .cb-r{padding-left:18px;border-top-color:#f1eff7}
 html.rc #v-cln .cb-ex{display:flex;gap:6px;padding:6px 12px 8px 18px}html.rc #v-cln .cb-ex button{width:40px;min-height:36px;border-radius:10px;border:1px solid #e4e0f0;background:#fff}html.rc #v-cln .cb-ex select{flex:1;min-height:36px!important}html.rc #v-cln .cb-ex .del{color:#e11d48}
 html.rc #v-cln .cb-act{display:flex;gap:8px;padding:10px 12px 2px 18px;align-items:center}
 html.rc #app #v-cln .cb-act .btn{min-height:36px!important;height:36px;font-size:13px!important;padding:0 12px!important;border-radius:10px!important}
-html.rc #app #v-cln .cb-act .btn:not(.primary){background:#fff!important;border:1px solid #e4e0f0!important;color:#6d28d9!important}
+html.rc #app #v-cln .cb-act .btn:not(.primary){background:#fff!important;border:1px solid #e4e0f0!important;color:var(--mc,#6d28d9)!important}
 html.rc #app #v-cln .cb-act .btn.ic{width:36px;padding:0!important;display:grid;place-items:center;margin-left:auto;color:#5f5b72!important}
 html.rc #app #v-cln .cb-act .btn.ic+.btn.ic{margin-left:0}html.rc #app #v-cln .cb-act .wa{color:#16a34a!important}html.rc #v-cln .cb-act .wa svg{width:18px;height:18px}
 html.rc #v-cln .cb-pick{padding:8px 12px 4px 18px}
@@ -2894,11 +2893,39 @@ html.rc #v-cln .cb-empty{padding:22px 16px;text-align:center}html.rc #v-cln .cb-
 html.rc #v-cln .cb-sendall{width:100%;height:48px;margin-top:12px;border-radius:14px;border:0;background:#1f1d2b;color:#fff;font:inherit;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 html.rc #v-cln .cl3-tabs{margin-top:0!important}
 /* cleanings: the app bar and the day header are ONE violet block */
-html.rc #v-cln .cb-head{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:16px!important;padding-right:16px!important;background:#6d28d9!important;border-radius:0 0 22px 22px}
-html.rc:has(#v-cln:not([hidden])) #rc-top{background:#6d28d9!important;box-shadow:none!important;border-bottom:0!important}
+html.rc #v-cln .cb-head{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:16px!important;padding-right:16px!important;background:var(--mc,#6d28d9)!important;border-radius:0 0 22px 22px}
+html.rc:has(#v-cln:not([hidden])) #rc-top{background:var(--mc,#6d28d9)!important;box-shadow:none!important;border-bottom:0!important}
 html.rc:has(#v-cln:not([hidden])) #rc-top::before,html.rc:has(#v-cln:not([hidden])) #rc-top::after{display:none!important}
 html.rc #v-cln .cb-chips{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
 
+html.rc #rc-top #rc-mail{position:relative}
+html.rc #rc-top #rc-mail .rc-badge{position:absolute;top:2px;right:0;background:#ff6b3d;color:#fff;font-style:normal;font-size:9.5px;font-weight:700;border-radius:8px;padding:0 4px;line-height:15px;min-width:15px;text-align:center;box-shadow:0 0 0 1.5px var(--mc,#6d28d9)}
+html.rc:not(:has(#v-cal:not([hidden]))) #rc-flt{display:none!important}
+html.rc #rc-fb button .fbf{fill:currentColor;fill-opacity:0;stroke:none}
+html.rc #rc-fb button.on .fbf{fill-opacity:.18}
+html.rc #rc-fb button svg{width:24px!important;height:24px!important}
+html.rc:has(#v-cal:not([hidden])){--mc:#7215e7}
+html.rc:has(#v-cal:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#a23cd8 0%,#7a17e4 50%,#4d45e3 100%)!important}
+html.rc:has(#v-cln:not([hidden])){--mc:#b60071}
+html.rc:has(#v-cln:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#d6197f 0%,#b60071 50%,#86087a 100%)!important}
+html.rc:has(#v-gb:not([hidden])){--mc:#e4003a}
+html.rc:has(#v-gb:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#f5385c 0%,#e4003a 50%,#bd0051 100%)!important}
+html.rc:has(#v-st:not([hidden])){--mc:#eb5b00}
+html.rc:has(#v-st:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#fb8a1e 0%,#eb5b00 50%,#d63a12 100%)!important}
+html.rc:has(#v-dp:not([hidden])){--mc:#c77700}
+html.rc:has(#v-dp:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#ffbd2e 0%,#f0a000 50%,#e57200 100%)!important}
+html.rc:has(#v-fin:not([hidden])){--mc:#eb5b00}
+html.rc:has(#v-fin:not([hidden])) #rc-top{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 100%),linear-gradient(120deg,#fb8a1e 0%,#eb5b00 50%,#d63a12 100%)!important}
+html.rc:has(#v-cln:not([hidden])) #rc-top{background:var(--mc)!important}
+html.rc #rc-fb button[data-rcnav="cal"]{--fc:#7215e7}html.rc #rc-fb button[data-rcnav="cln"]{--fc:#b60071}html.rc #rc-fb button[data-rcnav="gb"]{--fc:#e4003a}html.rc #rc-fb button[data-rcnav="st"]{--fc:#eb5b00}html.rc #rc-fb button[data-rcnav="dp"]{--fc:#d98a00}
+html.rc #rc-fb button.on{color:var(--fc,#7215e7)!important;background:color-mix(in srgb,var(--fc,#7215e7) 12%,transparent)!important}
+html.rc #rc-top #rc-mail .rc-badge{box-shadow:0 0 0 1.5px var(--mc,#7215e7)}
+html.rc #rc-top #rc-mail .rc-badge{background:#fff!important;color:var(--mc,#7215e7)!important;box-shadow:none!important}
+html.rc .rc-ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#v-gb,#v-st,#v-fin,#v-dp) :is(a,.rcbtn,.rclink,.gb-tabs button,.gb-seg button,.gb-o a,.dp-o a,.gb-ln a){color:var(--mc)!important}
+:is(#v-gb,#v-st,#v-fin,#v-dp) :is(.rcbtn,.gb-seg,.gb-seg button){border-color:var(--mc)!important}
+:is(#v-gb,#v-st,#v-fin,#v-dp) .gb-seg button[aria-pressed="true"]{background:var(--mc)!important;color:#fff!important;box-shadow:none!important}
+:is(#v-gb,#v-st,#v-fin,#v-dp) .st-bar i{background:var(--mc)!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -2962,17 +2989,17 @@ setTimeout(function(){window.bootDone()},8000)})();</script>
   </nav>
 </aside>
 <nav id="rc-fb" aria-label="Меню">
-  <button type="button" data-rcnav="cal" aria-label="Календарь"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect class="fbf" x="7" y="12" width="4" height="4" rx="1"/></svg></button>
-  <button type="button" data-rcnav="cln" aria-label="Уборки"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 9 13"/><path d="M5 14h10l2 7H3z"/><path d="M8 17v4M12 17v4"/></svg></button>
-  <button type="button" data-rcnav="st" aria-label="Статистика"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></button>
-  <button type="button" data-rcnav="dp" aria-label="Залоги"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></button>
-  <button type="button" id="rc-fbbell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5"/><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-fbbell-n" hidden></i></button>
+  <button type="button" data-rcnav="cal" aria-label="Календарь"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="fbf" d="M3.75 9.25h16.5V7.5a2.5 2.5 0 0 0-2.5-2.5H6.25a2.5 2.5 0 0 0-2.5 2.5z"/><rect x="3.75" y="5" width="16.5" height="15.25" rx="2.5"/><path d="M3.75 9.25h16.5M8 3.25v3.5M16 3.25v3.5"/><path d="M7.75 13h.01M12 13h.01M16.25 13h.01M7.75 16.5h.01M12 16.5h.01" stroke-width="2.2"/></svg></button>
+  <button type="button" data-rcnav="cln" aria-label="Уборки"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="fbf" d="M5 14.5h11l1.25 6.25H3.75z"/><path d="M15.5 3.25 11.25 12"/><path d="M8.25 12h7.5a1.5 1.5 0 0 1 1.5 1.5v1H6.75v-1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M6.25 14.5 4.5 20.75h12.25l-1.25-6.25M9 17.5v3.25M12.25 17.5v3.25"/><path d="M18.5 4.5v2M17.5 5.5h2M20.25 9v1.5M19.5 9.75H21" stroke-width="1.5"/></svg></button>
+  <button type="button" data-rcnav="gb" aria-label="Гости и брони"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="fbf" cx="9.5" cy="8" r="3.5"/><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 19.75c.6-3.25 3-5.25 6-5.25s5.4 2 6 5.25"/><path d="M15.75 4.9a3.25 3.25 0 0 1 0 6.2M18 14.9c1.4.75 2.3 2.4 2.5 4.85"/></svg></button>
+  <button type="button" data-rcnav="st" aria-label="Статистика"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="fbf" x="10" y="4" width="4" height="16.25" rx="1.25"/><rect x="3.75" y="11" width="4" height="9.25" rx="1.25"/><rect x="10" y="4" width="4" height="16.25" rx="1.25"/><rect x="16.25" y="8" width="4" height="12.25" rx="1.25"/></svg></button>
+  <button type="button" data-rcnav="dp" aria-label="Залоги"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="fbf" d="M12 3.25 19.25 6v5.5c0 4.5-3.1 7.9-7.25 9.25-4.15-1.35-7.25-4.75-7.25-9.25V6z"/><path d="M12 3.25 19.25 6v5.5c0 4.5-3.1 7.9-7.25 9.25-4.15-1.35-7.25-4.75-7.25-9.25V6z"/><path d="m8.75 12.25 2.25 2.25 4.25-4.5"/></svg></button>
   <button type="button" id="rc-fbme" class="rc-fbme" aria-label="Меню"><span id="rc-fbava">E</span></button>
 </nav>
 <div id="rc-top">
   <button type="button" class="rc-ham" id="rc-ham" aria-label="Меню"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="rc-help"><a href="mailto:support@espace.md">support@espace.md</a><small>Написать в техподдержку</small></span>
-  <span class="rc-sp"></span><b class="rc-ttl" id="rc-ttl">Шахматка</b><button type="button" class="rc-tb rc-ph" id="rc-mail" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 7 9-7M3 18l7-6M21 18l-7-6"/></svg><i class="rc-badge" id="rc-mail-n" hidden></i></button><button type="button" class="rc-tb rc-ph" id="rc-flt" aria-label="Фильтр"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><button type="button" class="rc-tb rc-ph" id="rc-new" aria-label="Новая бронь"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button>
+  <span class="rc-sp"></span><b class="rc-ttl" id="rc-ttl">Шахматка</b><button type="button" class="rc-tb rc-ph" id="rc-flt" aria-label="Фильтр"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><button type="button" class="rc-tb rc-ph" id="rc-new" aria-label="Новая бронь"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button><button type="button" class="rc-tb rc-ph" id="rc-mail" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.25 9.25a5.75 5.75 0 0 1 11.5 0c0 3.6.9 5.6 1.75 6.7.4.5 0 1.3-.65 1.3H5.15c-.65 0-1.05-.8-.65-1.3.85-1.1 1.75-3.1 1.75-6.7z"/><path d="M9.75 20a2.4 2.4 0 0 0 4.5 0"/></svg><i class="rc-badge" id="rc-mail-n" hidden></i></button>
   <button type="button" class="rc-tb" id="rc-bell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="rc-badge" id="rc-bell-n" hidden></i></button>
   <button type="button" class="rc-tb" id="rc-trash"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Корзина</span></button>
   <div class="rc-dd"><button type="button" class="rc-tb" id="rc-add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg><span>Добавить…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></button>
