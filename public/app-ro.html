@@ -2427,21 +2427,24 @@ html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior
   html.rc #rcpop{display:none!important}
 }
 
-/* RC phone split scrolling */
-#c-body.rcsplit{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-#c-body.rcsplit .sh.sq{display:block}
-#c-body.rcsplit .rcvs{overflow-y:auto;overflow-x:hidden;width:max-content;min-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
-#c-body.rcsplit .sh-head{position:relative!important;top:auto!important}
-#c-body.rcsplit .sh-name,#c-body.rcsplit .sh-corner{visibility:hidden}
-#v-cal{position:relative}
-#rc-ncol{position:absolute;z-index:8;background:#fff;box-shadow:2px 0 6px rgba(0,0,0,.10);overflow:hidden;pointer-events:auto}
-#rc-ncol .rcn-c{display:flex;align-items:center;justify-content:center;background:#f3f4f6;border-bottom:1px solid #e2e4e8;box-sizing:border-box}
-#rc-ncol .rcn-c button{border:0;background:none;color:#1aa3e8;font:inherit;font-weight:700;font-size:13.5px;padding:6px}
-#rc-ncol .rcn-v{overflow:hidden}#rc-ncol .rcn-l{will-change:transform}
-#rc-ncol .rcn-r{box-sizing:border-box;border-bottom:1px solid #e2e4e8;display:flex;align-items:center;background:#fff}#rc-ncol .rcn-r.z0{background:#eef0f3}
-#rc-ncol .rcn-r .sh-name{visibility:visible!important;position:static!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;padding-left:8px;background:transparent!important;box-shadow:none!important;border:0!important;box-sizing:border-box}
-#rc-ncol .rcn-r .sh-name span{font-size:13px;font-weight:700;color:#1aa3e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#rc-ncol .rcn-r .sh-name::after,#rc-ncol .rcn-r .sh-name .tn,#rc-ncol .rcn-r .sh-name em{display:none!important}
+
+/* RC phone: V (vertical) > sticky header + [names | #c-body (sideways)] */
+#rc-v{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative;background:#fff}
+#rc-v .rcv-h{position:sticky;top:0;z-index:6;display:flex;background:#fff;box-shadow:0 1px 0 #e2e4e8}
+#rc-v .rcv-c{flex:none;width:var(--L);display:flex;align-items:center;justify-content:center;background:#f3f4f6;box-shadow:2px 0 6px rgba(0,0,0,.08);z-index:2}
+#rc-v .rcv-c button{border:0;background:none;color:#1aa3e8;font:inherit;font-weight:700;font-size:13.5px;padding:6px}
+#rc-v .rcv-clip{flex:1;overflow:hidden;position:relative}#rc-v .rcv-clip .rcv-hw{will-change:transform;width:max-content}#rc-v .rcv-clip .sh-head{position:relative!important;top:auto!important}
+#rc-v .rcv-clip .sh-corner{display:none!important}
+#rc-v .rcv-b{display:flex;align-items:flex-start}
+#rc-v .rcv-n{flex:none;width:var(--L);position:relative;z-index:2;box-shadow:2px 0 6px rgba(0,0,0,.08);background:#fff}
+#rc-v .rcn-r{box-sizing:border-box;border-bottom:1px solid #e2e4e8;display:flex;align-items:center;background:#fff}#rc-v .rcn-r.z0{background:#eef0f3}
+#rc-v .rcn-r .sh-name{visibility:visible!important;position:static!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;padding-left:8px;background:transparent!important;box-shadow:none!important;border:0!important;box-sizing:border-box}
+#rc-v .rcn-r .sh-name span{font-size:13px;font-weight:700;color:#1aa3e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#rc-v .rcn-r .sh-name::after,#rc-v .rcn-r .sh-name .tn,#rc-v .rcn-r .sh-name em{display:none!important}
+html.rc #c-body.rcsplit{flex:1;min-width:0;width:auto!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+html.rc #c-body.rcsplit .sh.sq > .sh-row .sh-name{display:none!important}
+#c-body.rcsplit .sh.sq{width:max-content}
+#rc-v .rcv-mon{position:absolute;left:var(--L);right:0;top:0;height:30px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;color:#222;pointer-events:none;background:no-repeat calc(50% - 80px) center/18px;z-index:3}#rc-v .rcv-mon::before{content:"";width:18px;height:18px;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333aaee' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2'/%3E%3C/svg%3E")}#rc-v .rcv-clip .rc-mrow span{visibility:hidden}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4640,7 +4643,7 @@ const RC_COL={req:"#99e599",airbnb:"#fe7f7f",booking:"#80a6ef",closed:"#7f7f7f",
 function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
-let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el&&el.classList.contains("rcsplit")){const v=el.querySelector(".rcvs"),hd=el.querySelector(".sh-head"),nc=$("rc-ncol");if(v&&hd){const h=Math.min(hd.offsetHeight+v.scrollHeight+2,Math.max(220,innerHeight-el.getBoundingClientRect().top-6));el.style.height=h+"px";v.style.height=(h-hd.offsetHeight)+"px";if(nc){nc.style.height=h+"px";nc.querySelector(".rcn-v").style.height=(h-hd.offsetHeight)+"px"}}return}if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
+let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el&&el.classList.contains("rcsplit")){rcVFit();return}if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
 function tinyAmt(b,k=1){const r=v=>String(Math.round(v*k));const parts=[b.mdl?r(b.mdl):"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+b.oth_cur[0]:""].filter(Boolean);return parts.join("+")}
 function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" lei":"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+" "+b.oth_cur:"",+b.util?"com. "+r(+b.util)+(b.util_cur==="EUR"?"€":b.util_cur==="USD"?"$":" lei"):""].filter(Boolean);return parts.join(" + ")}
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
@@ -4655,20 +4658,19 @@ let calAx=null;
    #c-body scrolls only sideways (header + grid move together), an inner box scrolls only up/down,
    so iOS itself keeps «today» in place while you scroll vertically — smooth native momentum, no JS dragging. */
 function rcSplit(el){const sh=el.querySelector(".sh.sq");if(!sh)return false;const head=sh.querySelector(".sh-head"),rows=[...sh.querySelectorAll(":scope > .sh-row")];if(!head||!rows.length)return false;
-  const vs=document.createElement("div");vs.className="rcvs";rows.forEach(r=>vs.appendChild(r));sh.appendChild(vs);
-  el.classList.add("rcsplit");el.style.overflowY="hidden";
-  const hH=head.offsetHeight,Lw=parseFloat(getComputedStyle(sh).getPropertyValue("--L"))||96;
-  const maxH=Math.max(220,innerHeight-el.getBoundingClientRect().top-6),need=hH+vs.scrollHeight+2,h=Math.min(need,maxH);
-  el.style.height=h+"px";vs.style.height=(h-hH)+"px";
-  // names column: fixed on the left, follows the vertical scroll of the grid
-  let nc=$("rc-ncol");if(!nc){nc=document.createElement("div");nc.id="rc-ncol";el.parentNode.insertBefore(nc,el.nextSibling)}
-  nc.style.cssText=`top:${el.offsetTop}px;left:${el.offsetLeft}px;width:${Lw}px;height:${h}px`;
-  nc.innerHTML=`<div class="rcn-c" style="height:${hH}px"><button type="button" data-rcgo="today">← Azi</button></div><div class="rcn-v" style="height:${h-hH}px"><div class="rcn-l"></div></div>`;
-  const lst=nc.querySelector(".rcn-l");
-  rows.forEach(r=>{const n=r.querySelector(".sh-name"),d=document.createElement("div");d.className="rcn-r "+[...r.classList].filter(c=>/^z\d|^grp|^sh-sum|^sh-grp/.test(c)).join(" ");d.style.height=r.offsetHeight+"px";if(r.hidden||getComputedStyle(r).display==="none")d.style.display="none";if(n){const c=n.cloneNode(true);c.removeAttribute("id");d.appendChild(c)}lst.appendChild(d)});
-  vs.addEventListener("scroll",()=>{lst.style.transform=`translate3d(0,${-vs.scrollTop}px,0)`},{passive:true});
-  return true}
-function rcUnsplit(){const nc=$("rc-ncol");if(nc)nc.remove()}
+  // V = one vertical scroller holding: sticky header, names column and the grid (H = #c-body, sideways only).
+  // Names and rows live in the same vertical scroller, so they move together natively — no lag.
+  let V=$("rc-v");if(!V){V=document.createElement("div");V.id="rc-v";V.innerHTML=`<div class="rcv-h"><div class="rcv-c"><button type="button" data-rcgo="today">← Azi</button></div><div class="rcv-clip"></div><div class="rcv-mon"></div></div><div class="rcv-b"><div class="rcv-n"></div></div>`;el.parentNode.insertBefore(V,el);V.querySelector(".rcv-b").appendChild(el)}
+  const cs=getComputedStyle(sh),Lw=Math.max(92,parseFloat(cs.getPropertyValue("--L"))||0,parseFloat(cs.getPropertyValue("--L-name"))||0),clip=V.querySelector(".rcv-clip"),ncol=V.querySelector(".rcv-n");
+  V.style.setProperty("--L",Lw+"px");
+  el.classList.add("rcsplit");el.style.height="auto";el.style.overflowY="hidden";
+  clip.innerHTML="";const hw=document.createElement("div");hw.className=sh.className+" rcv-hw";hw.setAttribute("style",sh.getAttribute("style")||"");hw.appendChild(head);clip.appendChild(hw);
+  ncol.innerHTML="";rows.forEach(r=>{const n=r.querySelector(".sh-name"),d=document.createElement("div");d.className="rcn-r "+[...r.classList].filter(c=>/^z\d/.test(c)).join(" ");d.style.height=r.offsetHeight+"px";if(getComputedStyle(r).display==="none")d.style.display="none";if(n){const c=n.cloneNode(true);c.removeAttribute("id");d.appendChild(c)}ncol.appendChild(d)});
+  if(!el._hsync){el._hsync=1;el.addEventListener("scroll",rcHSync,{passive:true})}rcHSync();
+  rcVFit();return true}
+function rcHSync(){const V=$("rc-v"),el=$("c-body");if(!V||!el)return;const h=V.querySelector(".rcv-clip .rcv-hw");if(h)h.style.transform=`translate3d(${-el.scrollLeft}px,0,0)`;const m=V.querySelector(".rcv-mon");if(m&&calW){const d=new Date(calS0+Math.round(el.scrollLeft/calW)*DAY),t=MONTHS[d.getUTCMonth()]+", "+d.getUTCFullYear();if(m.textContent!==t)m.textContent=t}}
+function rcVFit(){const V=$("rc-v");if(!V)return;const top=V.getBoundingClientRect().top,maxH=Math.max(220,innerHeight-top-6),need=V.querySelector(".rcv-h").offsetHeight+V.querySelector(".rcv-b").scrollHeight+2;V.style.height=Math.min(need,maxH)+"px"}
+function rcUnsplit(){const V=$("rc-v");if(!V)return;const el=$("c-body");if(el){el.classList.remove("rcsplit");V.parentNode.insertBefore(el,V)}V.remove()}
 function calPan(el){if(el._pan)return;el._pan=1;let sx=0,sy=0,l0=0,t0=0,ax=null,last=[],raf=0;
   const stop=()=>{cancelAnimationFrame(raf);raf=0};
   el.addEventListener("touchstart",e=>{if(e.touches.length!==1){ax="multi";return}stop();const t=e.touches[0];sx=t.clientX;sy=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;ax=null;last=[{x:t.clientX,y:t.clientY,t:performance.now()}]},{passive:true});
@@ -4785,7 +4787,7 @@ function renderCal(){
   document.body.classList.toggle("calpm",calPM);
   $("c-body").innerHTML=`<div class="sh sq sz-${sz}${calPM?" pm":""}${picOn?" pics":" names"}" style="--W:${W}px;--L:${Lw}px;--L-pic:${Lpic}px;--L-name:${Lname}px;--H:${H}px;--cell:${cell}px;--days:${days};--days-w:${n*W}px">${head}${rows}</div>`;const rcPages=LT?Math.ceil(rcTot/RCP):1;if(calPg>=rcPages&&calPg){calPg=0;return renderCal()}
   $("c-empty").innerHTML=(rcPages>1?`<div class="rc-pages rc-cpg">${Array.from({length:rcPages},(_,i)=>`<button type="button" data-calpg="${i}" class="${i===calPg?"on":""}">${i+1}</button>`).join("")}</div>`:"")+`${!RO&&!bookings.length?`<div class="cal-empty"><b>Încă nicio rezervare</b><p>Apăsați pe un pătrățel liber din calendar — e o rezervare nouă pentru acel apartament și acea zi. Sau legați Airbnb și Booking — rezervările apar singure.</p><div class="cal-empty-a"><button type="button" class="btn primary" data-calnew="1">+ Rezervare nouă</button><button type="button" class="btn" data-setup="ical">Leagă calendarul</button></div></div>`:""}`;
-  {const el=$("c-body"),key=todayStr()+"|"+sz+"|"+W+"|"+P+"|"+CW+"|"+(picOn?"p":"n"),keep=calKey===key?el.scrollLeft:null,t0=(el.querySelector(".rcvs")||el).scrollTop;calKey=el.clientWidth?key:null; // hidden (before login): scroll to today on the next paint
+  {const el=$("c-body"),key=todayStr()+"|"+sz+"|"+W+"|"+P+"|"+CW+"|"+(picOn?"p":"n"),keep=calKey===key?el.scrollLeft:null,t0=($("rc-v")||el).scrollTop;calKey=el.clientWidth?key:null; // hidden (before login): scroll to today on the next paint
    el.style.height="auto";const bodyH=Math.max(HEADH+nRow*H+nG*22+nS*28+exH+2,el.scrollHeight+2);
    const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-navH-8);
    el.style.height=Math.min(bodyH,maxH)+"px";el.style.overflowY=bodyH>maxH?"auto":"hidden";el.style.scrollPaddingLeft=Lw+"px";
@@ -4796,7 +4798,7 @@ function renderCal(){
      // old LT offset (BACK-1) hid "today" under a 1-cell photo rail — nudge forward
      if(Lw<=W+1&&go<todayX&&go>=todayX-W-1)go=todayX;
      const split=rcPhone()&&rcSplit(el);if(!split)rcUnsplit();
-     el.scrollLeft=go;if(!split)el.scrollTop=t0;else{const v=el.querySelector(".rcvs");if(v)v.scrollTop=t0}
+     el.scrollLeft=go;if(!split)el.scrollTop=t0;else{const V=$("rc-v");if(V)V.scrollTop=t0;const h=V&&V.querySelector(".rcv-clip .rcv-hw");if(h)h.style.transform=`translate3d(${-el.scrollLeft}px,0,0)`}
      calMon();calStick();calAxisLock(el);el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
      // re-fit cell if real width differed from first paint (device chrome / keyboard)
      const CW2=el.clientWidth||CW,cell2=Math.max(MIN_CELL,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
