@@ -2423,7 +2423,7 @@ html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior
   /* the page itself must never scroll sideways: only the grid does (names stay put) */
   html.rc,html.rc body{overflow-x:hidden!important;max-width:100vw;overscroll-behavior:none}
   html.rc #app,html.rc #app main,html.rc #app .wrap,html.rc #v-cal{max-width:100vw!important;overflow-x:hidden!important}
-  html.rc #c-body{width:100vw!important;max-width:100vw!important;overflow-x:auto!important;overflow-y:auto!important;touch-action:pan-x pan-y;overscroll-behavior:contain!important}
+  html.rc #c-body{width:100vw!important;max-width:100vw!important;overflow-x:auto!important;overflow-y:auto!important;touch-action:none;overscroll-behavior:contain!important}
   html.rc #rcpop{display:none!important}
 }
 </style>
@@ -4634,7 +4634,19 @@ function calStick(){if(LIGHT()){document.querySelectorAll("#c-body .bar.stk").fo
   el.querySelectorAll(".sh-tl .bar").forEach(b=>{const d=Math.max(0,Math.min(edge-b.getBoundingClientRect().left,b.offsetWidth-56));if(d>0){b.style.setProperty("--stk",d+"px");b.classList.add("stk")}else if(b.classList.contains("stk")){b.classList.remove("stk")}})}
 // one direction at a time: a vertical swipe never drags the days sideways (and the other way round)
 let calAx=null;
-function calAxisLock(el){if(el._ax||LIGHT())return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
+/* RC phone: own touch scrolling for the grid — one axis per gesture, so «today» never drifts sideways while you scroll up/down */
+function calPan(el){if(el._pan)return;el._pan=1;let sx=0,sy=0,l0=0,t0=0,ax=null,last=[],raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);raf=0};
+  el.addEventListener("touchstart",e=>{if(e.touches.length!==1){ax="multi";return}stop();const t=e.touches[0];sx=t.clientX;sy=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;ax=null;last=[{x:t.clientX,y:t.clientY,t:performance.now()}]},{passive:true});
+  el.addEventListener("touchmove",e=>{if(ax==="multi"||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(!ax){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;ax=Math.abs(dy)>=Math.abs(dx)?"y":"x"}
+    e.preventDefault();if(ax==="y")el.scrollTop=t0-dy;else el.scrollLeft=l0-dx;
+    const now=performance.now();last.push({x:t.clientX,y:t.clientY,t:now});while(last.length>5||(last.length>2&&now-last[0].t>100))last.shift()},{passive:false});
+  el.addEventListener("touchend",()=>{if(!ax||ax==="multi"){ax=null;return}const a=last[0],b=last[last.length-1],dt=Math.max(16,b.t-a.t);
+    let v=ax==="y"?(b.y-a.y)/dt:(b.x-a.x)/dt;const k=ax;ax=null;if(Math.abs(v)<.15||performance.now()-b.t>80)return;v=Math.max(-6,Math.min(6,v));
+    let prev=performance.now();const step=now=>{const d=now-prev;prev=now;if(k==="y")el.scrollTop-=v*d;else el.scrollLeft-=v*d;v*=Math.pow(.9965,d);if(Math.abs(v)>.02)raf=requestAnimationFrame(step);else raf=0};raf=requestAnimationFrame(step)},{passive:true});
+  el.addEventListener("touchcancel",()=>{ax=null},{passive:true})}
+function calAxisLock(el){if(LIGHT()&&matchMedia("(pointer:coarse)").matches){calPan(el);return}if(el._ax||LIGHT())return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
   el.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;calAx=null;clearTimeout(tm)},{passive:true});
   el.addEventListener("touchmove",e=>{if(calAx)return;const t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);if(dx<6&&dy<6)return;calAx=dy>dx?"y":"x";
     if(calAx==="y")el._l=l0;else el._t=t0},{passive:true});
