@@ -2876,9 +2876,9 @@ html.rc #v-cln .cb-mh{width:100%;display:flex;align-items:center;gap:10px;paddin
 html.rc #v-cln .cb-m:first-child .cb-mh{border-top:0}
 html.rc #v-cln .cb-mh .ava{width:34px;height:34px;border-radius:50%;background:#ede7fb;color:#6d28d9;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
 html.rc #v-cln .cb-m.open .cb-mh .ava{background:#6d28d9;color:#fff}
-html.rc #v-cln .cb-mh .nm{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+html.rc #v-cln .cb-mh .nm{flex:1 1 0;min-width:0;overflow:hidden;display:block}html.rc #v-cln .cb-mh .nm b{margin-right:6px}html.rc #v-cln .cb-mh{overflow:hidden}html.rc #v-cln .cb-maids,html.rc #v-cln #cln-body{min-width:0;max-width:100%}
 html.rc #v-cln .cb-mh .nm b{font-size:15px;font-weight:600}html.rc #v-cln .cb-mh .nm small{font-size:12.5px;color:#8a8699}
-html.rc #v-cln .cb-mh .bar{grid-column:1/-1;display:block!important;width:100%;font-style:normal;height:4px;border-radius:4px;background:#f1eff7;margin-top:6px;overflow:hidden}html.rc #v-cln .cb-mh .bar i{display:block!important;font-style:normal;height:100%;background:#6d28d9;border-radius:4px}
+html.rc #v-cln .cb-mh .bar{grid-column:1/-1;display:block!important;position:static!important;width:auto!important;max-width:100%!important;font-style:normal;height:4px;border-radius:4px;background:#f1eff7;margin-top:6px;overflow:hidden}html.rc #v-cln .cb-mh .bar i{display:block!important;font-style:normal;height:100%;background:#6d28d9;border-radius:4px}
 html.rc #v-cln .cb-mh em{font-style:normal;font-size:11.5px;font-weight:600;flex:none}html.rc #v-cln .cb-mh em.ok{color:#15803d}html.rc #v-cln .cb-mh em.warn{color:#b45309}
 html.rc #v-cln .cb-mh .chev{color:#8a8699;flex:none;transition:transform .15s}html.rc #v-cln .cb-m.open .chev{transform:rotate(180deg)}
 html.rc #v-cln .cb-items{background:#faf9fd;padding:0 0 8px}
@@ -2893,6 +2893,12 @@ html.rc #v-cln .cb-pick{padding:8px 12px 4px 18px}
 html.rc #v-cln .cb-empty{padding:22px 16px;text-align:center}html.rc #v-cln .cb-empty b{display:block;font-size:15px}html.rc #v-cln .cb-empty p{font-size:13px;color:#8a8699;margin:6px 0 0}
 html.rc #v-cln .cb-sendall{width:100%;height:48px;margin-top:12px;border-radius:14px;border:0;background:#1f1d2b;color:#fff;font:inherit;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 html.rc #v-cln .cl3-tabs{margin-top:0!important}
+/* cleanings: the app bar and the day header are ONE violet block */
+html.rc #v-cln .cb-head{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:16px!important;padding-right:16px!important;background:#6d28d9!important;border-radius:0 0 22px 22px}
+html.rc:has(#v-cln:not([hidden])) #rc-top{background:#6d28d9!important;box-shadow:none!important;border-bottom:0!important}
+html.rc:has(#v-cln:not([hidden])) #rc-top::before,html.rc:has(#v-cln:not([hidden])) #rc-top::after{display:none!important}
+html.rc #v-cln .cb-chips{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
