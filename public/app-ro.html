@@ -6037,7 +6037,10 @@ const addH=(t,h)=>{const [a,b]=t.split(":").map(Number);const m=Math.max(0,Math.
 // first cleaning 10:00, each next one hour later; a set time moves everything after it
 function withTimes(rows){const ao=a=>cfg.apts.indexOf(a.apt);const out=[...rows.filter(r=>r.time).sort((a,b)=>a.time.localeCompare(b.time)||ao(a)-ao(b)),...rows.filter(r=>!r.time).sort((a,b)=>ao(a)-ao(b))];let prev=null;out.forEach(r=>{r.eff=r.time||(prev?addH(prev,1):"10:00");prev=r.eff});return out}
 const blockRows=st=>withTimes(window._clnRows.filter(x=>x.staff===st&&x.status!=="skip"));
-async function saveMany(list,msg){try{for(const t of list)await api("kv_task_save",{t});await reload();if(msg)toast(msg)}catch(e){toast("Nu s-a salvat");reload()}}
+async function saveMany(list,msg){const old=tasks.slice();list=list.map(t=>t.id||!(self.crypto&&crypto.randomUUID)?t:{...t,id:crypto.randomUUID()});
+  list.forEach(t=>{const k=t.id?tasks.findIndex(x=>x.id===t.id):-1;if(k>=0)tasks[k]={...tasks[k],...t};else tasks.push({...t})});
+  try{keepScroll(()=>renderView())}catch(e){}
+  try{await Promise.all(list.map(t=>api("kv_task_save",{t})));const back=scrPos();await reload();back();if(msg)toast(msg)}catch(e){tasks=old;toast("Nu s-a salvat");reload()}}
 
 // ---- Cleanings board (phone/RC look): maid filter chips, unassigned first, one collapsible row per maid
 let clnMaidF="",clnMaidOpen=new Set();
@@ -7800,9 +7803,9 @@ document.addEventListener("click",e=>{
   if(ds.podel){clnPoDel=null;const p=(cfg.payouts||[]).find(x=>x.id===ds.podel);(async()=>{try{if(p&&p.shift)await payoutFromShift(p);await saveCfg({...cfg,payouts:(cfg.payouts||[]).filter(x=>x.id!==ds.podel)},"Plata a fost ștearsă"+(p&&p.shift?" (și din Tură)":""));await reload()}catch(e){toast("Nu s-a reușit")}})();return}
   if(ds.lok!=null){const r=window._clnRows[+ds.lok];if(!r)return;const st=r.status==="done"?"todo":"done";clnSaveTask({...rowTask(r),status:st,keep_sent:true},st==="done"?"Marcat: curățat":"Bifa a fost anulată");return}
   if(ds.ldel!=null){const r=window._clnRows[+ds.ldel];if(!r)return;
-    if(r.t&&r.manual&&!r.sent){const ord=blockRows(r.staff),k=ord.indexOf(r),shift=ord.slice(k+1).map((x,j)=>({...rowTask(x),time:ord[k+j].eff}));api("kv_task_delete",{p_id:r.t.id}).then(()=>saveMany(shift,"Scos din listă"));return}
+    if(r.t&&r.manual&&!r.sent){const ord=blockRows(r.staff),k=ord.indexOf(r),shift=ord.slice(k+1).map((x,j)=>({...rowTask(x),time:ord[k+j].eff}));const id=r.t.id;tasks=tasks.filter(x=>x.id!==id);try{keepScroll(()=>renderView())}catch(e){}api("kv_task_delete",{p_id:id}).then(()=>saveMany(shift),()=>{toast("Nu s-a salvat");reload()});return}
     const ord=blockRows(r.staff),k=ord.indexOf(r),shift=ord.slice(k+1).map((x,j)=>({...rowTask(x),time:ord[k+j].eff}));
-    saveMany([r.t?.sent?{...rowTask(r),status:"skip"}:{...rowTask(r),status:"skip",sent:true},...shift],Date.now()-(window._prlToast||0)<3000?r.apt+": prelungire — nu e nevoie de curățenie":"Scos din listă");return}
+    saveMany([r.t?.sent?{...rowTask(r),status:"skip"}:{...rowTask(r),status:"skip",sent:true},...shift]);return}
   if(ds.pick){clnPick=ds.pick;clnPickKind="clean";renderCln();return}
   if(ds.pclose){clnPick=null;renderCln();return}
   if(ds.pkind){clnPickKind=ds.pkind;renderCln();return}
@@ -8122,7 +8125,7 @@ function renderCl(){
 }
 
 /* ask before every delete — easy to tap ✕ by mistake on the go */
-const DEL_SEL="[data-repdel],[data-remdel],[data-chkdel],[data-ocdel],[data-podel],[data-ldel],[data-hvdelrow],#f-del,#e-del,#hv-del,[data-repreopen]";
+const DEL_SEL="[data-repdel],[data-remdel],[data-chkdel],[data-ocdel],[data-podel],[data-hvdelrow],#f-del,#e-del,#hv-del,[data-repreopen]";
 function askDel(text,sub,ok,yes,extra){const w=document.createElement("div");w.className="delask";w.innerHTML=`<div class="delbox" role="alertdialog" aria-modal="true"><b>${text}</b>${sub?`<p>${sub}</p>`:""}<div class="delbtns${extra?" three":""}"><button type="button" class="btn" data-x="0">Anulare</button>${extra?`<button type="button" class="btn primary" data-x="2">${extra.label}</button>`:""}<button type="button" class="btn ${yes?"primary":"danger"}" data-x="1">${yes||"Șterge"}</button></div></div>`;document.body.appendChild(w);const close=v=>{w.remove();if(v)ok()};w.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){if(b.dataset.x==="2"){w.remove();extra.fn()}else close(b.dataset.x==="1")}else if(e.target===w)close(false)});setTimeout(()=>{const b=w.querySelector('[data-x="0"]');if(b)b.focus({preventScroll:true})},30)}
 document.addEventListener("click",e=>{const b=e.target.closest(DEL_SEL);if(!b)return;if(b.dataset.okdel==="1"){delete b.dataset.okdel;return}
   e.preventDefault();e.stopImmediatePropagation();
