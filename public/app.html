@@ -2423,9 +2423,25 @@ html.rc body.calmode #c-body{scroll-snap-type:none!important;overscroll-behavior
   /* the page itself must never scroll sideways: only the grid does (names stay put) */
   html.rc,html.rc body{overflow-x:hidden!important;max-width:100vw;overscroll-behavior:none}
   html.rc #app,html.rc #app main,html.rc #app .wrap,html.rc #v-cal{max-width:100vw!important;overflow-x:hidden!important}
-  html.rc #c-body{width:100vw!important;max-width:100vw!important;overflow-x:auto!important;overflow-y:auto!important;touch-action:none;overscroll-behavior:contain!important}
+  html.rc #c-body{width:100vw!important;max-width:100vw!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x pan-y;overscroll-behavior:contain!important}
   html.rc #rcpop{display:none!important}
 }
+
+/* RC phone split scrolling */
+#c-body.rcsplit{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#c-body.rcsplit .sh.sq{display:block}
+#c-body.rcsplit .rcvs{overflow-y:auto;overflow-x:hidden;width:max-content;min-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#c-body.rcsplit .sh-head{position:relative!important;top:auto!important}
+#c-body.rcsplit .sh-name,#c-body.rcsplit .sh-corner{visibility:hidden}
+#v-cal{position:relative}
+#rc-ncol{position:absolute;z-index:8;background:#fff;box-shadow:2px 0 6px rgba(0,0,0,.10);overflow:hidden;pointer-events:auto}
+#rc-ncol .rcn-c{display:flex;align-items:center;justify-content:center;background:#f3f4f6;border-bottom:1px solid #e2e4e8;box-sizing:border-box}
+#rc-ncol .rcn-c button{border:0;background:none;color:#1aa3e8;font:inherit;font-weight:700;font-size:13.5px;padding:6px}
+#rc-ncol .rcn-v{overflow:hidden}#rc-ncol .rcn-l{will-change:transform}
+#rc-ncol .rcn-r{box-sizing:border-box;border-bottom:1px solid #e2e4e8;display:flex;align-items:center;background:#fff}#rc-ncol .rcn-r.z0{background:#eef0f3}
+#rc-ncol .rcn-r .sh-name{visibility:visible!important;position:static!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;padding-left:8px;background:transparent!important;box-shadow:none!important;border:0!important;box-sizing:border-box}
+#rc-ncol .rcn-r .sh-name span{font-size:13px;font-weight:700;color:#1aa3e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#rc-ncol .rcn-r .sh-name::after,#rc-ncol .rcn-r .sh-name .tn,#rc-ncol .rcn-r .sh-name em{display:none!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -4624,7 +4640,7 @@ const RC_COL={req:"#99e599",airbnb:"#fe7f7f",booking:"#80a6ef",closed:"#7f7f7f",
 function barCol(b){const own=b.x&&b.x.col;if(own&&b.tag!=="cancel")return own;if(LIGHT()){const tg=tagOf(b);if(RC_COL[tg])return RC_COL[tg];if(b.source==="Airbnb"||b.pay==="Airbnb")return RC_COL.airbnb;if(b.source==="Booking")return RC_COL.booking;return RC_COL.direct}const tg=tagOf(b),c=(TAGS.find(x=>x[0]===tg)||[])[2];if(c)return c;if(b.source==="Airbnb"||b.pay==="Airbnb")return "#f6a5a3";const i=cfg.people.indexOf(b.who);return i>=0&&i<WHO_COL.length?WHO_COL[i]:"#e4e2e8"}
 function fitCal(){const el=$("c-body");if(!el||$("v-cal").hidden)return;if(el.querySelector(".sh.sq"))return;const top=el.getBoundingClientRect().top;const nav=$("tabs");const bottom=getComputedStyle(nav).position==="fixed"?Math.max(0,window.innerHeight-nav.getBoundingClientRect().top):0;el.style.height=Math.max(260,window.innerHeight-top-bottom-10)+"px"}
 let calW=46, calRT=null;
-let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
+let calRW=innerWidth;window.addEventListener("resize",()=>{fitCal();clearTimeout(calRT);calRT=setTimeout(()=>{if(view!=="cal")return;if(innerWidth===calRW&&LIGHT()){const el=$("c-body");if(el&&el.classList.contains("rcsplit")){const v=el.querySelector(".rcvs"),hd=el.querySelector(".sh-head"),nc=$("rc-ncol");if(v&&hd){const h=Math.min(hd.offsetHeight+v.scrollHeight+2,Math.max(220,innerHeight-el.getBoundingClientRect().top-6));el.style.height=h+"px";v.style.height=(h-hd.offsetHeight)+"px";if(nc){nc.style.height=h+"px";nc.querySelector(".rcn-v").style.height=(h-hd.offsetHeight)+"px"}}return}if(el){const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-8);el.style.height=Math.min(el.scrollHeight+2,maxH)+"px"}return}calRW=innerWidth;renderCal()},200)});
 function tinyAmt(b,k=1){const r=v=>String(Math.round(v*k));const parts=[b.mdl?r(b.mdl):"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+b.oth_cur[0]:""].filter(Boolean);return parts.join("+")}
 function shortAmt(b,k=1){const r=v=>fmt0(v*k);const parts=[b.mdl?r(b.mdl)+" лей":"",b.eur?r(b.eur)+"€":"",b.usd?"$"+r(b.usd):"",b.oth&&b.oth_cur?r(b.oth)+" "+b.oth_cur:"",+b.util?"ком. "+r(+b.util)+(b.util_cur==="EUR"?"€":b.util_cur==="USD"?"$":" лей"):""].filter(Boolean);return parts.join(" + ")}
 let calKey="",calOff=0,calS0=0,calRefit=false,calP=10,calMR=0,calB=60;
@@ -4635,6 +4651,24 @@ function calStick(){if(LIGHT()){document.querySelectorAll("#c-body .bar.stk").fo
 // one direction at a time: a vertical swipe never drags the days sideways (and the other way round)
 let calAx=null;
 /* RC phone: own touch scrolling for the grid — one axis per gesture, so «today» never drifts sideways while you scroll up/down */
+/* RC phone: two native scrollers instead of one 2-D scroller.
+   #c-body scrolls only sideways (header + grid move together), an inner box scrolls only up/down,
+   so iOS itself keeps «today» in place while you scroll vertically — smooth native momentum, no JS dragging. */
+function rcSplit(el){const sh=el.querySelector(".sh.sq");if(!sh)return false;const head=sh.querySelector(".sh-head"),rows=[...sh.querySelectorAll(":scope > .sh-row")];if(!head||!rows.length)return false;
+  const vs=document.createElement("div");vs.className="rcvs";rows.forEach(r=>vs.appendChild(r));sh.appendChild(vs);
+  el.classList.add("rcsplit");el.style.overflowY="hidden";
+  const hH=head.offsetHeight,Lw=parseFloat(getComputedStyle(sh).getPropertyValue("--L"))||96;
+  const maxH=Math.max(220,innerHeight-el.getBoundingClientRect().top-6),need=hH+vs.scrollHeight+2,h=Math.min(need,maxH);
+  el.style.height=h+"px";vs.style.height=(h-hH)+"px";
+  // names column: fixed on the left, follows the vertical scroll of the grid
+  let nc=$("rc-ncol");if(!nc){nc=document.createElement("div");nc.id="rc-ncol";el.parentNode.insertBefore(nc,el.nextSibling)}
+  nc.style.cssText=`top:${el.offsetTop}px;left:${el.offsetLeft}px;width:${Lw}px;height:${h}px`;
+  nc.innerHTML=`<div class="rcn-c" style="height:${hH}px"><button type="button" data-rcgo="today">← Сегодня</button></div><div class="rcn-v" style="height:${h-hH}px"><div class="rcn-l"></div></div>`;
+  const lst=nc.querySelector(".rcn-l");
+  rows.forEach(r=>{const n=r.querySelector(".sh-name"),d=document.createElement("div");d.className="rcn-r "+[...r.classList].filter(c=>/^z\d|^grp|^sh-sum|^sh-grp/.test(c)).join(" ");d.style.height=r.offsetHeight+"px";if(r.hidden||getComputedStyle(r).display==="none")d.style.display="none";if(n){const c=n.cloneNode(true);c.removeAttribute("id");d.appendChild(c)}lst.appendChild(d)});
+  vs.addEventListener("scroll",()=>{lst.style.transform=`translate3d(0,${-vs.scrollTop}px,0)`},{passive:true});
+  return true}
+function rcUnsplit(){const nc=$("rc-ncol");if(nc)nc.remove()}
 function calPan(el){if(el._pan)return;el._pan=1;let sx=0,sy=0,l0=0,t0=0,ax=null,last=[],raf=0;
   const stop=()=>{cancelAnimationFrame(raf);raf=0};
   el.addEventListener("touchstart",e=>{if(e.touches.length!==1){ax="multi";return}stop();const t=e.touches[0];sx=t.clientX;sy=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;ax=null;last=[{x:t.clientX,y:t.clientY,t:performance.now()}]},{passive:true});
@@ -4646,7 +4680,7 @@ function calPan(el){if(el._pan)return;el._pan=1;let sx=0,sy=0,l0=0,t0=0,ax=null,
     let v=ax==="y"?(b.y-a.y)/dt:(b.x-a.x)/dt;const k=ax;ax=null;if(Math.abs(v)<.15||performance.now()-b.t>80)return;v=Math.max(-6,Math.min(6,v));
     let prev=performance.now();const step=now=>{const d=now-prev;prev=now;if(k==="y")el.scrollTop-=v*d;else el.scrollLeft-=v*d;v*=Math.pow(.9965,d);if(Math.abs(v)>.02)raf=requestAnimationFrame(step);else raf=0};raf=requestAnimationFrame(step)},{passive:true});
   el.addEventListener("touchcancel",()=>{ax=null},{passive:true})}
-function calAxisLock(el){if(LIGHT()&&matchMedia("(pointer:coarse)").matches){calPan(el);return}if(el._ax||LIGHT())return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
+function calAxisLock(el){if(LIGHT())return;if(el._ax||LIGHT())return;el._ax=1;let x0=0,y0=0,l0=0,t0=0,tm=0;
   el.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=el.scrollLeft;t0=el.scrollTop;calAx=null;clearTimeout(tm)},{passive:true});
   el.addEventListener("touchmove",e=>{if(calAx)return;const t=e.touches[0],dx=Math.abs(t.clientX-x0),dy=Math.abs(t.clientY-y0);if(dx<6&&dy<6)return;calAx=dy>dx?"y":"x";
     if(calAx==="y")el._l=l0;else el._t=t0},{passive:true});
@@ -4751,7 +4785,7 @@ function renderCal(){
   document.body.classList.toggle("calpm",calPM);
   $("c-body").innerHTML=`<div class="sh sq sz-${sz}${calPM?" pm":""}${picOn?" pics":" names"}" style="--W:${W}px;--L:${Lw}px;--L-pic:${Lpic}px;--L-name:${Lname}px;--H:${H}px;--cell:${cell}px;--days:${days};--days-w:${n*W}px">${head}${rows}</div>`;const rcPages=LT?Math.ceil(rcTot/RCP):1;if(calPg>=rcPages&&calPg){calPg=0;return renderCal()}
   $("c-empty").innerHTML=(rcPages>1?`<div class="rc-pages rc-cpg">${Array.from({length:rcPages},(_,i)=>`<button type="button" data-calpg="${i}" class="${i===calPg?"on":""}">${i+1}</button>`).join("")}</div>`:"")+`${!RO&&!bookings.length?`<div class="cal-empty"><b>Пока нет броней</b><p>Нажмите на свободный квадратик в календаре — это новая бронь на эту квартиру и дату. Или подключите Airbnb и Booking — брони появятся сами.</p><div class="cal-empty-a"><button type="button" class="btn primary" data-calnew="1">+ Новая бронь</button><button type="button" class="btn" data-setup="ical">Подключить календарь</button></div></div>`:""}`;
-  {const el=$("c-body"),key=todayStr()+"|"+sz+"|"+W+"|"+P+"|"+CW+"|"+(picOn?"p":"n"),keep=calKey===key?el.scrollLeft:null,t0=el.scrollTop;calKey=el.clientWidth?key:null; // hidden (before login): scroll to today on the next paint
+  {const el=$("c-body"),key=todayStr()+"|"+sz+"|"+W+"|"+P+"|"+CW+"|"+(picOn?"p":"n"),keep=calKey===key?el.scrollLeft:null,t0=(el.querySelector(".rcvs")||el).scrollTop;calKey=el.clientWidth?key:null; // hidden (before login): scroll to today on the next paint
    el.style.height="auto";const bodyH=Math.max(HEADH+nRow*H+nG*22+nS*28+exH+2,el.scrollHeight+2);
    const maxH=Math.max(260,innerHeight-el.getBoundingClientRect().top-navH-8);
    el.style.height=Math.min(bodyH,maxH)+"px";el.style.overflowY=bodyH>maxH?"auto":"hidden";el.style.scrollPaddingLeft=Lw+"px";
@@ -4761,7 +4795,8 @@ function renderCal(){
      let go=keep!=null?keep:todayX;
      // old LT offset (BACK-1) hid "today" under a 1-cell photo rail — nudge forward
      if(Lw<=W+1&&go<todayX&&go>=todayX-W-1)go=todayX;
-     el.scrollLeft=go;el.scrollTop=t0;
+     const split=rcPhone()&&rcSplit(el);if(!split)rcUnsplit();
+     el.scrollLeft=go;if(!split)el.scrollTop=t0;else{const v=el.querySelector(".rcvs");if(v)v.scrollTop=t0}
      calMon();calStick();calAxisLock(el);el.onscroll=()=>{cancelAnimationFrame(calMR);calMR=requestAnimationFrame(()=>{calMon();calStick()})};
      // re-fit cell if real width differed from first paint (device chrome / keyboard)
      const CW2=el.clientWidth||CW,cell2=Math.max(MIN_CELL,picOn?Math.floor(CW2/(days+1)):Math.floor((CW2-Lname)/days));
@@ -7010,7 +7045,7 @@ async function renderTR(){const box=$("tr-body");if(!box)return;if(!TR){box.inne
 async function trRestore(id,force){try{await api("kv_trash_restore",{id,force:!!force});await reload();TR=null;toast("Бронь восстановлена");renderTR()}
   catch(e){if(e.code==="taken"){if(ROLE==="owner"||ROLE==="manager")askDel("Эти даты уже заняты","На эти ночи в объекте уже есть другая бронь. Восстановить всё равно (овербукинг)?",()=>trRestore(id,true),"Восстановить");else toast("Эти даты уже заняты");return}toast("Не удалось восстановить")}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-trrest]");if(t)trRestore(t.dataset.trrest)});
-function renderView(){try{rcSync()}catch(e){}
+function renderView(){try{rcSync()}catch(e){}if(view!=="cal")rcUnsplit();
   $("mlabel").textContent=MONTHS[mon.m]+" "+mon.y;
   if(view==="azi") renderAzi();
   else if(view==="today") renderToday();
