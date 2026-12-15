@@ -2525,6 +2525,15 @@ html.rc:root[data-skin] .sh.sq .bar{border-radius:7px!important;border:0!importa
 html.rc:root[data-skin] .sh.sq .bar:not(.unp):not(.cancel){background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 100%)!important}
 html.rc:root[data-skin] .sh.sq .bar,html.rc:root[data-skin] .sh.sq .bar .nm,html.rc:root[data-skin] .sh.sq .bar span:not(.pg):not(.bd):not(.amt){color:var(--th-ink)!important}
 html.rc .rcv-mon::before{filter:none}
+@media (max-width:599px){
+html.rc #rc-v .rcv-clip .rc-mrow{height:24px!important;min-height:24px!important}
+html.rc #rc-v .rcv-mon{height:24px!important;font-size:13px!important}html.rc #rc-v .rcv-mon::before{width:15px!important;height:15px!important;background-size:15px!important}
+html.rc #rc-v .rcv-clip .sh-head,html.rc #rc-v .rcv-clip .sh-hcol{height:auto!important;min-height:0!important}
+html.rc:root[data-skin] #rc-v .rcv-clip .sh-day{height:33px!important;min-height:0!important;padding:0 0 2px!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:1px;line-height:1!important}
+html.rc:root[data-skin] #rc-v .rcv-clip .sh-day b{font-size:12px!important;line-height:1!important;margin:0!important}
+html.rc:root[data-skin] #rc-v .rcv-clip .sh-day small{font-size:10px!important;line-height:1!important;margin:0!important}
+html.rc #rc-v .rcv-c button{font-size:12px!important;padding:4px!important}
+}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
