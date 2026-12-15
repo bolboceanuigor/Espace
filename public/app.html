@@ -2393,6 +2393,15 @@ html.rc .subbar:first-child,html.rc #app>.subbar:first-of-type{padding:6px 10px!
 .rcm-f div:has(select + select){display:flex;align-items:center;gap:4px}.rcm-f select[id$="-h"],.rcm-f select[id$="-m"]{width:auto}
 .rcm-f div:has(.rcm-cur){display:flex;gap:6px}.rcm-cur{width:52px!important}
 .rcm-ta{align-items:start}#rcf.rcm .rcm-ta textarea{border:1px solid #e3e3e3!important;border-radius:8px;padding:6px!important}
+.rcm-pk{position:relative;display:flex;align-items:center;flex:1;min-height:30px}.rcm-pk b{font-weight:400;color:#333;pointer-events:none}.rcm-pk.ph b{color:#aaa}
+.rcm-pk input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;-webkit-appearance:none;appearance:none;border:0!important;background:transparent!important;margin:0!important;padding:0!important}
+#rcf .rcm-colrow{width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.rcm-colrow>div{display:flex;align-items:center;justify-content:space-between;flex:1}.rcm-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;border:1px solid rgba(0,0,0,.18)}.rcm-dot.auto{background:#222}.rcm-chev{font-style:normal;color:#bbb;font-size:22px;padding-right:2px}
+.rcm-shbg{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.25)}.rcm-sh{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;max-height:62vh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.rcm-shb{background:#1ab3e8;display:flex;justify-content:flex-end}.rcm-shb button{border:0;background:none;color:#fff;font:inherit;font-size:17px;padding:12px 16px}
+.rcm-shl{overflow:auto}.rcm-shl button{display:flex;align-items:center;gap:18px;width:100%;border:0;background:#fff;padding:10px 16px;font:inherit;font-size:15px;color:#222;text-align:left}
+.rcm-shl button span{flex:1;border-bottom:1px solid #e6e6e6;padding:10px 0}.rcm-shl button i{width:24px;height:24px;flex:none;border:1px solid rgba(0,0,0,.25);font-style:normal;font-size:10px;color:#fff;display:grid;place-items:center;background:#222}
+.rcm-shl button.on span{color:#1aa3e8;font-weight:600}.rcm-shl button.on span::after{content:"✓";float:right;color:#1aa3e8}
 .rcm-cols{display:flex;flex-wrap:wrap;gap:6px}.rcm-cols button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:10px;color:#666}.rcm-cols button[aria-pressed="true"]{outline:2px solid #1aa3e8;outline-offset:2px}
 .rcm-links{display:flex;gap:18px;padding:8px 0 12px}.rcm-links a{color:#1aa3e8;text-decoration:none;font-size:15px}
 .rcm-msg{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}.rcm-btn{background:#1aa3e8;color:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;font-size:15px}
@@ -3075,6 +3084,7 @@ function readX(){const g=id=>$(id)?$(id).value.trim():null;if(g("f-kids")===null
   const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)&&x>0?Math.round(x*100)/100:0};
   const x={...(form.x||{}),col:g("f-col")||"",kids:parseInt(g("f-kids"),10)||0,lang:g("f-lang"),tin:g("f-tin"),tout:g("f-tout"),team:g("f-team"),dep:n(g("f-dep")),dep_cur:g("f-depcur")||"MDL",dep_st:g("f-depst"),dep_kept:n(g("f-depkept")),dep_note:g("f-depnote"),com_pct:Math.min(100,n(g("f-compct"))),com:n(g("f-com"))};
   if(!x.dep&&!x.dep_st)delete x.dep_cur;for(const k in x)if(x[k]===""||x[k]===0)delete x[k];return x}
+const RC_SWN=["Авто (по источнику)","Красный","Зелёный","Голубой","Синий","Фиолетовый","Жёлтый","Коричневый","Оранжевый","Серый"];
 const RC_SW=["","#fe7f7f","#99e599","#c5e9ff","#80a6ef","#bf7fbf","#ffff80","#ccb299","#fada98","#7f7f7f"];
 function fColsDraw(){const el=$("f-cols");if(!el)return;const v=($("f-col")||{}).value||"";el.innerHTML=RC_SW.map(c=>`<button type="button" role="radio" aria-checked="${c===v}" data-fcol="${c}" title="${c?c:"Авто — по источнику"}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fcol]");if(!t)return;$("f-col").value=t.dataset.fcol;fColsDraw()});
@@ -6842,13 +6852,15 @@ function rcmView(){const b=RF.b,x=b.x||{},n=+b.nights||0,cur=b.price_cur||"EUR",
 function rcmForm(){const b=RF.b,x=b.x||{},n=Math.max(0,+b.nights||0),out=fromT(toT(b.date)+n*DAY),cur=b.price_cur||"EUR",st=rcfSt(b.tag),srcs=[...new Set([...(cfg.sources||[]),...(b.source?[b.source]:[])])];
   const hh=Array.from({length:24},(_,i)=>String(i).padStart(2,"0")),mm=["00","15","30","45"],tsel=(id,v)=>{const [h,mi]=(v||"").split(":");return `<select id="${id}-h"><option value="">--</option>${hh.map(z=>`<option ${z===h?"selected":""}>${z}</option>`).join("")}</select>:<select id="${id}-m"><option value="">--</option>${mm.map(z=>`<option ${z===mi?"selected":""}>${z}</option>`).join("")}</select>`};
   const R=(ic,l,inp)=>`<label class="rcm-f">${MIC[ic]}<span>${l}</span><div>${inp}</div></label>`;
-  return `<div class="rcm-top"><button type="button" class="rcm-back" data-rcmback="1">‹</button><b>${b.id?"Редактирование":"Новое событие"}</b><span>${RO?"":`<button type="button" class="rcm-save" id="rcf-save">Сохранить</button>`}</span></div>
+  const pk=(txt,inp)=>`<span class="rcm-pk${txt?"":" ph"}"><b>${esc(txt||"Выберите время")}</b>${inp}</span>`;
+  const sheet=RF.colSh?`<div class="rcm-shbg" data-rcmcolok="1"></div><div class="rcm-sh"><div class="rcm-shb"><button type="button" data-rcmcolok="1">Готово</button></div><div class="rcm-shl">${RC_SW.map((c,i)=>`<button type="button" data-rcfcol="${c}" class="${(x.col||"")===c?"on":""}"><i style="${c?"background:"+c:""}">${c?"":"A"}</i><span>${RC_SWN[i]}</span></button>`).join("")}</div></div>`:"";
+  return sheet+`<div class="rcm-top"><button type="button" class="rcm-back" data-rcmback="1">‹</button><b>${b.id?"Редактирование":"Новое событие"}</b><span>${RO?"":`<button type="button" class="rcm-save" id="rcf-save">Сохранить</button>`}</span></div>
   <div class="rcm-body"><div class="rcm-card"><h4>Проживание</h4>
     ${R("obj","Объект",`<select id="rcf-apt">${cfg.apts.map(a=>`<option ${a===b.apt?"selected":""}>${esc(a)}</option>`).join("")}</select>`)}
     ${R("st","Статус",`<select id="rcf-st">${[["book","Бронь"],["req","Заявка"],["closed","Закрыто"],["cancel","Отмена"]].map(([k,l])=>`<option value="${k}" ${st===k?"selected":""}>${l}</option>`).join("")}</select>`)}
-    <div class="rcm-f">${MIC.col}<span>Цвет</span><div class="rcm-cols">${RC_SW.map(c=>`<button type="button" data-rcfcol="${c}" aria-pressed="${(x.col||"")===c}" style="${c?"background:"+c:""}">${c?"":"A"}</button>`).join("")}</div></div>
-    ${R("in","Заезд",`<input type="date" id="rcf-in" value="${esc(b.date)}">`)}${R("time","Время заезда",tsel("rcf-tin",x.tin))}
-    ${R("out","Выезд",`<input type="date" id="rcf-out" value="${esc(out)}">`)}${R("time","Время выезда",tsel("rcf-tout",x.tout))}
+    <button type="button" class="rcm-f rcm-colrow" data-rcmcol="1">${MIC.col}<span>Цвет</span><div><i class="rcm-dot${x.col?"":" auto"}" style="${x.col?"background:"+x.col:""}">${x.col?"":"A"}</i><em class="rcm-chev">›</em></div></button>
+    ${R("in","Заезд",pk(dLongN(b.date),`<input type="date" id="rcf-in" value="${esc(b.date)}">`))}${R("time","Время заезда",pk(x.tin||"",`<input type="time" id="rcf-tin" value="${esc(x.tin||"")}">`))}
+    ${R("out","Выезд",pk(dLongN(out),`<input type="date" id="rcf-out" value="${esc(out)}">`))}${R("time","Время выезда",pk(x.tout||"",`<input type="time" id="rcf-tout" value="${esc(x.tout||"")}">`))}
     ${R("wal","Цена за сутки",`<input type="number" inputmode="decimal" id="rcf-pn" value="${n&&+b.price?Math.round(+b.price/n*100)/100:""}">`)}
     ${R("sum","Сумма",`<input type="number" inputmode="decimal" id="rcf-price" value="${esc(b.price||"")}"><select id="rcf-cur" class="rcm-cur">${["MDL","EUR","USD"].map(c=>`<option value="${c}" ${c===cur?"selected":""}>${{MDL:"L",EUR:"€",USD:"$"}[c]}</option>`).join("")}</select>`)}
     ${R("com","Комиссия площадки",`<input type="number" inputmode="decimal" id="rcf-com" value="${esc(x.com||"")}">`)}
@@ -6917,7 +6929,7 @@ function rcfDraw(){if(!RF)return;{const lg=document.querySelector("#v-add #f-fil
 function rcfRead(){if(!RF||RF.tab!=="i"||RF.view)return;const g=id=>{const e=$(id);return e?e.value:null},b=RF.b,x={...(b.x||{})};
   b.apt=g("rcf-apt")||b.apt;const st=g("rcf-st");b.tag=st==="book"?(["req","closed","cancel"].includes(b.tag)?"":b.tag):st;
   b.source=g("rcf-src")||"";const din=g("rcf-in"),dout=g("rcf-out");if(din)b.date=din;if(din&&dout){const nn=Math.round((toT(dout)-toT(din))/DAY);b.nights=Math.max(0,nn)}
-  const t=k=>{const h=g(k+"-h"),mi=g(k+"-m");return h?h+":"+(mi||"00"):""};x.tin=t("rcf-tin");x.tout=t("rcf-tout");
+  const t=k=>{const e=$(k);if(e&&e.type==="time")return e.value||"";const h=g(k+"-h"),mi=g(k+"-m");return h?h+":"+(mi||"00"):""};x.tin=t("rcf-tin");x.tout=t("rcf-tout");
   b.note=g("rcf-note")||"";b.phone=g("rcf-phone")||"";b.guest=g("rcf-guest")||"";b.email=g("rcf-email")||"";x.phone2=g("rcf-phone2")||"";b.pax=g("rcf-pax")||"";
   b.price_cur=g("rcf-cur")||b.price_cur;b.price=g("rcf-price")||"";x.com=+g("rcf-com")||0;b.x=x}
 async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push("Выберите объект");if(!/^\d{4}-\d\d-\d\d$/.test(b.date))errs.push("Укажите дату заезда");if(!(b.nights>0)&&b.tag!=="req")errs.push("Выезд должен быть позже заезда");
@@ -6927,13 +6939,15 @@ async function rcfSave(force){rcfRead();const b=RF.b,errs=[];if(!b.apt)errs.push
   try{await api("kv_save",{b:o,force:force===true});await reload();toast("Сохранено: "+(o.guest||"без имени")+" · "+o.apt);rcfClose();if(view==="cal")renderCal();else renderView()}
   catch(e){if(e.code==="taken")return takenAsk(()=>rcfSave(true));toast(navigator.onLine?"Не сохранилось":"Нет интернета")}finally{const b2=$("rcf-save");if(b2)b2.disabled=false}}
 function rcfClose(){const m=$("rcf");if(m){m.hidden=true;m.innerHTML=""}document.body.classList.remove("rcf-on");RF=null}
-document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],[data-rcfview],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
+document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.target.closest("[data-rcfx],[data-rcftab],[data-rcfcol],[data-rcmcol],[data-rcmcolok],[data-rcfpay],[data-rcfpayok],[data-rcfdep],[data-rcfdepok],[data-rcfdepback],[data-rcfkept],[data-rcfkeptok],[data-rcfcontract],[data-rcffiles],[data-rcfmore],[data-rcfview],#rcf-save,#rcf-del");if(!t)return;e.preventDefault();
   const b=RF.b,ds=t.dataset;
   if(ds.rcfx){rcfClose();return}
   if(t.id==="rcf-save"){rcfSave();return}
   if(t.id==="rcf-del"){askDel("Удалить бронь?",esc(b.guest||"без имени")+" · "+esc(b.apt)+" · "+dm(b.date),async()=>{try{await api("kv_delete",{p_id:b.id});await reload();rcfClose();toast("Бронь в корзине — восстановить можно 60 дней");if(view==="cal")renderCal();else renderView()}catch(x){toast("Не удалось")}},"Удалить");return}
   rcfRead();
   if(ds.rcftab){RF.tab=ds.rcftab;rcfDraw();return}
+  if(ds.rcmcol){RF.colSh=true;rcfDraw();return}
+  if(ds.rcmcolok){RF.colSh=false;rcfDraw();return}
   if(ds.rcfcol!=null){b.x={...(b.x||{}),col:ds.rcfcol};rcfDraw();return}
   if(ds.rcfpay){RF.pay=RF.pay===ds.rcfpay?null:ds.rcfpay;rcfDraw();return}
   if(ds.rcfpayok){const v=+($("rcf-pa").value||0),k=$("rcf-pc").value;if(!(v>0)){toast("Укажите сумму");return}b[k]=Math.max(0,(+b[k]||0)+(ds.rcfpayok==="add"?v:-v));b.pay=$("rcf-pm").value||b.pay;if(!b.who)b.who=ls.get("who")||(cfg.people||[])[0]||"";RF.pay=null;rcfDraw();return}
@@ -6944,10 +6958,10 @@ document.addEventListener("click",e=>{if(!RF)return;const t=e.target.closest&&e.
   if(ds.rcfkeptok){b.x={...(b.x||{}),dep_st:"kept",dep_kept:+($("rcf-dk").value||0),dep_note:$("rcf-dn").value||""};RF.kept=false;rcfDraw();return}
   if(ds.rcfview){const id=b.id;rcfClose();bookView(id);return}
   if(ds.rcfcontract||ds.rcffiles||ds.rcfmore){const id=b.id;rcfClose();if(id){editB(id,true)}else{setSec="contract";show("settings");renderView()}}});
-document.addEventListener("input",e=>{if(!RF||!e.target.id||!e.target.id.startsWith("rcf-"))return;const id=e.target.id;
+document.addEventListener("input",e=>{if(RF&&(e.target.id==="rcf-tin"||e.target.id==="rcf-tout")){const w=e.target.closest(".rcm-pk");if(w){w.classList.toggle("ph",!e.target.value);w.querySelector("b").textContent=e.target.value||"Выберите время"}}if(!RF||!e.target.id||!e.target.id.startsWith("rcf-"))return;const id=e.target.id;
   if(id==="rcf-pn"){const n=Math.max(1,Math.round((toT($("rcf-out").value)-toT($("rcf-in").value))/DAY)||1);$("rcf-price").value=Math.round((+e.target.value||0)*n*100)/100}
   if(id==="rcf-price"){const n=Math.max(1,Math.round((toT($("rcf-out").value)-toT($("rcf-in").value))/DAY)||1);$("rcf-pn").value=Math.round((+e.target.value||0)/n*100)/100}});
-document.addEventListener("change",e=>{if(!RF)return;const id=e.target.id;if(["rcf-in","rcf-out","rcf-apt","rcf-src","rcf-cur"].includes(id)){const was=RF.b.price;rcfRead();const b=RF.b;
+document.addEventListener("change",e=>{if(!RF)return;const id=e.target.id;if((id==="rcf-tin"||id==="rcf-tout")&&e.target.closest(".rcm-pk")){const w=e.target.closest(".rcm-pk");w.classList.toggle("ph",!e.target.value);w.querySelector("b").textContent=e.target.value||"Выберите время"}if(["rcf-in","rcf-out","rcf-apt","rcf-src","rcf-cur"].includes(id)){const was=RF.b.price;rcfRead();const b=RF.b;
   if(id==="rcf-in"&&b.nights<1){b.nights=1}
   if(!b.id&&(id!=="rcf-src")&&b.apt&&b.nights>0){const q=uQuote(b.apt,b.date,b.nights,0,0);if(q&&q.base>0)b.price=String(Math.round(q.total))}
   if(id==="rcf-src"&&!b.id){const pc=comPct(b.source);if(pc&&+b.price)b.x={...b.x,com:Math.round(+b.price*pc)/100}}
