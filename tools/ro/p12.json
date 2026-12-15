@@ -395,5 +395,18 @@
 "Добавь горничную — ей будет уходить список уборок.": "Adaugă o menajeră — va primi lista curățeniilor.",
 "Сегодня никто не на смене": "Azi nu e nimeni de tură",
 "Номера": "Camere",
-"нет уборок": "fără curățenii"
+"нет уборок": "fără curățenii",
+"Нажми «+», чтобы добавить, или открой горничную и отметь, что она работает.": "Apasă „+” ca să adaugi, sau deschide o menajeră și marcheaz-o că lucrează.",
+"Отправить все списки": "Trimite toate listele",
+"Предыдущий день": "Ziua precedentă",
+"Следующий день": "Ziua următoare",
+"без горничной": "fără menajeră",
+"Без горничной": "Fără menajeră",
+"Кто убирает": "Cine curăță",
+"отправлено": "trimis",
+"Назначить": "Atribuie",
+"списков": "liste",
+"списка": "liste",
+"список": "listă",
+"Кто?": "Cine?"
 }

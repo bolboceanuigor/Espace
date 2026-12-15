@@ -2843,6 +2843,56 @@ html.rc #v-cln .cl2-days button{flex:0 0 calc((100% - 16px)/3)!important;height:
 html.rc #v-cln .cl2-days button span{font-size:12px!important;max-width:none!important}
 html.rc #v-cln .cl2-days button b{font-size:19px!important}
 html.rc #v-cln .cl2-days button i{font-size:11px!important;height:auto!important}
+/* ===== Cleanings board (design B+) ===== */
+html.rc #v-cln .cb-head{background:#6d28d9;color:#fff;margin:-12px -16px 0;padding:12px 16px 14px}
+html.rc #v-cln .cb-nav{display:flex;align-items:center;gap:8px}
+html.rc #v-cln .cb-nav button{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.14)!important;color:#fff!important;display:grid;place-items:center;flex:none}
+html.rc #v-cln .cb-nav div{flex:1;text-align:center}html.rc #v-cln .cb-nav small{display:block;font-size:12px;opacity:.75}html.rc #v-cln .cb-nav b{display:block;font-size:18px;font-weight:700}
+html.rc #v-cln .cb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+html.rc #v-cln .cb-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+html.rc #v-cln .cb-stats b{display:block;font-size:20px;font-weight:700;color:#fff}html.rc #v-cln .cb-stats span{font-size:11.5px;opacity:.82;color:#fff}
+html.rc #v-cln .cb-stats .warn{background:rgba(255,190,120,.25)}
+html.rc #v-cln .cb-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px}html.rc #v-cln .cb-chips::-webkit-scrollbar{display:none}
+html.rc #v-cln .cb-chips button{flex:none;height:34px;padding:0 12px;border-radius:17px;border:1px solid #e4e0f0!important;background:#fff!important;color:#1f1d2b!important;font:inherit;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+html.rc #v-cln .cb-chips button i{font-style:normal;opacity:.55;font-weight:500}
+html.rc:root[data-skin] #v-cln .cb-chips button[aria-pressed="true"]{background:#1f1d2b!important;border-color:#1f1d2b!important;color:#fff!important}
+html.rc #v-cln .cb-chips .add{width:34px;padding:0;justify-content:center;color:#6d28d9!important;border-style:dashed!important;font-size:18px}
+html.rc #v-cln .cb-card{background:#fff;border:1px solid #ebe9f2;border-radius:14px;overflow:hidden;margin-top:10px}
+html.rc #v-cln .cb-add{padding:12px}html.rc #v-cln .cb-add p{font-size:13px;color:#8a8699;margin:4px 0 8px}html.rc #v-cln .cb-add div{display:flex;gap:6px}html.rc #v-cln .cb-add input{flex:1}
+html.rc #v-cln .cb-unas{border-color:#fde3c3}html.rc #v-cln .cb-unas-h{padding:10px 12px;background:#fff7ed;font-size:13px;font-weight:600;color:#9a5b16}
+html.rc #v-cln .cb-r{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #f1eff7}
+html.rc #v-cln .cb-r .t{width:48px;flex:none;font-size:13px;font-weight:600;color:#8a8699;font-variant-numeric:tabular-nums}
+html.rc #app #v-cln .cb-r input.t{width:56px!important;min-width:56px!important;min-height:32px!important;height:32px!important;padding:0 2px!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:13.5px!important;font-weight:700!important;color:#5f5b72!important;text-align:left}
+html.rc #app #v-cln .cb-r input.t::-webkit-calendar-picker-indicator{display:none}
+html.rc #v-cln .cb-r .a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:none;padding:0;text-align:left;font:inherit}
+html.rc #v-cln .cb-r .a b{font-size:14.5px;font-weight:600;color:#1f1d2b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.rc #v-cln .cb-r .a small{font-size:11.5px;color:#8a8699}html.rc #v-cln .cb-r .a small.hot{color:#b45309;font-weight:600}
+html.rc #v-cln .cb-r.done .a b{color:#8a8699;text-decoration:line-through;font-weight:500}
+html.rc #v-cln .cb-r .ck{width:28px!important;height:28px!important;min-height:0!important;border-radius:50%!important;border:1.5px solid #cfcbdc!important;background:#fff!important;box-shadow:none!important;padding:0!important;display:grid;place-items:center;flex:none;color:#fff!important}
+html.rc #v-cln .cb-r .ck.on{background:#16a34a!important;border-color:#16a34a!important}
+html.rc #v-cln .cb-assign{position:relative;flex:none;height:30px;padding:0 10px;border-radius:8px;background:#1f1d2b;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center}
+html.rc #app #v-cln .cb-assign select{position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;min-height:0!important}
+html.rc #v-cln .cb-mh{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;background:#fff;border-top:1px solid #f1eff7;text-align:left;font:inherit;color:inherit}
+html.rc #v-cln .cb-m:first-child .cb-mh{border-top:0}
+html.rc #v-cln .cb-mh .ava{width:34px;height:34px;border-radius:50%;background:#ede7fb;color:#6d28d9;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+html.rc #v-cln .cb-m.open .cb-mh .ava{background:#6d28d9;color:#fff}
+html.rc #v-cln .cb-mh .nm{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+html.rc #v-cln .cb-mh .nm b{font-size:15px;font-weight:600}html.rc #v-cln .cb-mh .nm small{font-size:12.5px;color:#8a8699}
+html.rc #v-cln .cb-mh .bar{grid-column:1/-1;display:block!important;width:100%;font-style:normal;height:4px;border-radius:4px;background:#f1eff7;margin-top:6px;overflow:hidden}html.rc #v-cln .cb-mh .bar i{display:block!important;font-style:normal;height:100%;background:#6d28d9;border-radius:4px}
+html.rc #v-cln .cb-mh em{font-style:normal;font-size:11.5px;font-weight:600;flex:none}html.rc #v-cln .cb-mh em.ok{color:#15803d}html.rc #v-cln .cb-mh em.warn{color:#b45309}
+html.rc #v-cln .cb-mh .chev{color:#8a8699;flex:none;transition:transform .15s}html.rc #v-cln .cb-m.open .chev{transform:rotate(180deg)}
+html.rc #v-cln .cb-items{background:#faf9fd;padding:0 0 8px}
+html.rc #v-cln .cb-items .cb-r{padding-left:18px;border-top-color:#f1eff7}
+html.rc #v-cln .cb-ex{display:flex;gap:6px;padding:6px 12px 8px 18px}html.rc #v-cln .cb-ex button{width:40px;min-height:36px;border-radius:10px;border:1px solid #e4e0f0;background:#fff}html.rc #v-cln .cb-ex select{flex:1;min-height:36px!important}html.rc #v-cln .cb-ex .del{color:#e11d48}
+html.rc #v-cln .cb-act{display:flex;gap:8px;padding:10px 12px 2px 18px;align-items:center}
+html.rc #app #v-cln .cb-act .btn{min-height:36px!important;height:36px;font-size:13px!important;padding:0 12px!important;border-radius:10px!important}
+html.rc #app #v-cln .cb-act .btn:not(.primary){background:#fff!important;border:1px solid #e4e0f0!important;color:#6d28d9!important}
+html.rc #app #v-cln .cb-act .btn.ic{width:36px;padding:0!important;display:grid;place-items:center;margin-left:auto;color:#5f5b72!important}
+html.rc #app #v-cln .cb-act .btn.ic+.btn.ic{margin-left:0}html.rc #app #v-cln .cb-act .wa{color:#16a34a!important}html.rc #v-cln .cb-act .wa svg{width:18px;height:18px}
+html.rc #v-cln .cb-pick{padding:8px 12px 4px 18px}
+html.rc #v-cln .cb-empty{padding:22px 16px;text-align:center}html.rc #v-cln .cb-empty b{display:block;font-size:15px}html.rc #v-cln .cb-empty p{font-size:13px;color:#8a8699;margin:6px 0 0}
+html.rc #v-cln .cb-sendall{width:100%;height:48px;margin-top:12px;border-radius:14px;border:0;background:#1f1d2b;color:#fff;font:inherit;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+html.rc #v-cln .cl3-tabs{margin-top:0!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5951,6 +6001,37 @@ const addH=(t,h)=>{const [a,b]=t.split(":").map(Number);const m=Math.max(0,Math.
 function withTimes(rows){const ao=a=>cfg.apts.indexOf(a.apt);const out=[...rows.filter(r=>r.time).sort((a,b)=>a.time.localeCompare(b.time)||ao(a)-ao(b)),...rows.filter(r=>!r.time).sort((a,b)=>ao(a)-ao(b))];let prev=null;out.forEach(r=>{r.eff=r.time||(prev?addH(prev,1):"10:00");prev=r.eff});return out}
 const blockRows=st=>withTimes(window._clnRows.filter(x=>x.staff===st&&x.status!=="skip"));
 async function saveMany(list,msg){try{for(const t of list)await api("kv_task_save",{t});await reload();if(msg)toast(msg)}catch(e){toast("Nu s-a salvat");reload()}}
+
+// ---- Cleanings board (phone/RC look): maid filter chips, unassigned first, one collapsible row per maid
+let clnMaidF="",clnMaidOpen=new Set();
+function clnBoard(d,rows){
+  const live=rows.filter(r=>r.status!=="skip"),R=window._clnRows,idx=r=>R.indexOf(r);
+  const crew=staff.filter(st=>isDuty(st,d)||live.some(r=>r.staff===st.id));
+  if(clnMaidF&&!crew.some(x=>x.id===clnMaidF))clnMaidF="";
+  const CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  let h=`<div class="cb-chips"><button type="button" data-cmf="" aria-pressed="${!clnMaidF}">Toate <i>${live.length}</i></button>${crew.map(st=>`<button type="button" data-cmf="${esc(st.id)}" aria-pressed="${clnMaidF===st.id}">${esc(st.name)} <i>${live.filter(r=>r.staff===st.id).length}</i></button>`).join("")}<button type="button" class="add" id="addst-open" aria-label="Adaugă o menajeră">+</button></div>`;
+  if(clnAddSt)h+=`<div class="cb-card cb-add"><b>Menajeră nouă</b><p>Va funcționa imediat ${dm(d)}. Plata, telefonul și mesageria le setezi apăsând pe ea.</p><div><input type="text" id="addst-name" placeholder="Nume"><button class="btn primary" id="addst-save">Adaugă</button></div><button type="button" class="linkbtn" id="addst-x">Anulare</button></div>`;
+  const orphan=withTimes(live.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)));
+  if(orphan.length&&!clnMaidF)h+=`<section class="cb-card cb-unas"><div class="cb-unas-h">Fără menajeră · ${orphan.length}</div>${orphan.map(r=>`<div class="cb-r"><span class="t">${esc(r.eff||"")}</span><span class="a"><b>${esc(r.apt)}</b></span>${staff.length?`<label class="cb-assign"><span>Atribuie</span><select data-lwho="${idx(r)}" aria-label="Cine curăță ${esc(r.apt)}"><option value="" selected disabled>Cine?</option>${staff.filter(x=>x.active!==false).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></label>`:""}</div>`).join("")}</section>`;
+  const list=clnMaidF?crew.filter(x=>x.id===clnMaidF):crew;
+  if(!list.length&&!orphan.length)return h+`<div class="cb-card cb-empty"><b>${staff.length?"Azi nu e nimeni de tură":"Încă nu ai menajere"}</b><p>${staff.length?"Apasă „+” ca să adaugi, sau deschide o menajeră și marcheaz-o că lucrează.":"Adaugă o menajeră — va primi lista curățeniilor."}</p></div>`;
+  h+=`<section class="cb-card cb-maids">`;
+  list.forEach(st=>{
+    const mine=withTimes(live.filter(r=>r.staff===st.id)),done=mine.filter(r=>r.status==="done").length,unsent=mine.filter(r=>!r.sent).length,open=clnMaidF===st.id||clnMaidOpen.has(st.id),ct=contactOf(st);
+    h+=`<div class="cb-m${open?" open":""}"><button type="button" class="cb-mh" data-cmo="${esc(st.id)}" aria-expanded="${open}"><span class="ava">${esc(st.name.slice(0,1))}</span><span class="nm"><b>${esc(st.name)}</b><small>${mine.length?`${done}/${mine.length} gata`:"de tură · gol"}</small><i class="bar"><i style="width:${mine.length?Math.round(done/mine.length*100):0}%"></i></i></span><em class="${!mine.length?"":unsent?"warn":"ok"}">${!mine.length?"":unsent?"netrimis":"trimis"}</em><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    if(open){
+      h+=`<div class="cb-items">${mine.map(r=>{const i=idx(r),dn=r.status==="done",key=r.apt+"|"+r.kind+"|"+(r.b?r.b.id:r.t?.id||""),ex=clnOpenRow===key;
+        const sub=[r.kind==="general"?"generală":r.manual?"curățenie":r.between?"între sosiri":"plecare",r.inToday?"check-in azi":""].filter(Boolean).join(" · ");
+        return `<div class="cb-r${dn?" done":""}"><input type="time" class="t ltm" data-ltime="${i}" value="${esc(r.eff||"")}" aria-label="Ora ${esc(r.apt)}"><button type="button" class="a" data-lexp="${esc(key)}"><b>${esc(r.apt)}</b><small class="${r.inToday?"hot":""}">${esc(sub)}</small></button><button type="button" class="ck lok${dn?" on":""}" data-lok="${i}" aria-label="${dn?"Readu":"Curățat"} ${esc(r.apt)}">${dn?CK:""}</button></div>${ex?`<div class="cb-ex"><button type="button" data-lmv="${i}" data-dir="-1" aria-label="Mai sus">↑</button><button type="button" data-lmv="${i}" data-dir="1" aria-label="Mai jos">↓</button><select data-lwho="${i}" aria-label="Cine">${staff.map(x=>`<option value="${esc(x.id)}" ${x.id===r.staff?"selected":""}>${esc(x.name)}</option>`).join("")}</select><button type="button" class="del" data-ldel="${i}" aria-label="Scoate din listă">✕</button></div>`:""}`}).join("")}
+        <div class="cb-act"><button type="button" class="btn" data-pick="${esc(st.id)}">+ Apartament</button>${unsent?`<button type="button" class="btn primary" data-lsend="${esc(st.id)}">Trimite lista</button>`:""}<button type="button" class="btn ic" data-mopen="${esc(st.id)}" aria-label="Setări ${esc(st.name)}">···</button>${ct?`<a class="btn ic wa ${ct.app}" href="${esc(ct.url)}" target="_blank" rel="noopener" aria-label="Scrie ${esc(st.name)}">${MSG_I}</a>`:""}</div>`;
+      if(clnPick===st.id){const used=new Set(mine.map(r=>r.apt));h+=`<div class="cb-pick"><div class="stchips">${cfg.apts.map(a=>`<button type="button" data-padd="${esc(a)}" ${used.has(a)?"disabled":""}>${esc(a)}</button>`).join("")}</div><button class="btn sm" data-pclose="1">Gata</button></div>`}
+      h+=`</div>`}
+    h+=`</div>`});
+  h+=`</section>`;
+  const pend=crew.filter(st=>live.some(r=>r.staff===st.id&&!r.sent));
+  if(pend.length>1&&!clnMaidF)h+=`<button type="button" class="cb-sendall" data-lsendall="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg>Trimite toate listele · ${pend.length} ${plural(pend.length,"menajeră","menajere","menajere")}</button>`;
+  return h;
+}
 function listBlock(st,rows,d){
   const vis=withTimes(rows.filter(r=>r.status!=="skip")), pending=rows.filter(r=>!r.sent).length, wasSent=rows.some(r=>r.sent&&r.t);
   const off=st&&!isDuty(st,d);
@@ -6175,7 +6256,12 @@ function renderCln(){
     ${sendLine}</section>`;
   const owT=(()=>{try{return owedAll().reduce((a,o)=>a+Math.max(0,o.owed),0)}catch(_){return 0}})();
   const tabs3=`<div class="cl3-tabs">${[["list","Curățenii",live.length||""],["rooms","Camere",""],["pay","Plată",owT?fmt0(owT):""]].map(([k,l,n])=>`<button type="button" data-ct3="${k}" aria-pressed="${clnT3===k}">${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}</div>`;
-  let h=sw+(LIGHT()?hero2+tabs3:`<section class="bal clbal">
+  const unas=live.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)).length,prevD=fromT(toT(d)-DAY),nextD=fromT(toT(d)+DAY),
+    dLab=(d===tdS?"Azi":d===tmS?"Mâine":d===fromT(toT(tdS)-DAY)?"Ieri":"")+(d===tdS||d===tmS||d===fromT(toT(tdS)-DAY)?", ":"")+WD[wd].toLowerCase()+" "+dm(d);
+  const CHEV=dir=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir<0?"m15 6-6 6 6 6":"m9 6 6 6-6 6"}"/></svg>`;
+  const headB=`<section class="cb-head"><div class="cb-nav"><button type="button" data-clnto="${prevD}" aria-label="Ziua precedentă">${CHEV(-1)}</button><div><b>${esc(dLab)}</b></div><button type="button" data-clnto="${nextD}" aria-label="Ziua următoare">${CHEV(1)}</button></div>
+    <div class="cb-stats"><div><b>${live.length}</b><span>${plural(live.length,"curățenie","curățenii","curățenii")}</span></div><div><b>${nDone}</b><span>gata</span></div><div class="${unas?"warn":""}"><b>${unas}</b><span>fără menajeră</span></div></div></section>`;
+  let h=sw+(LIGHT()?headB+tabs3:`<section class="bal clbal">
     <div class="cldays" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),cnt=x===d?0:0,lab=x===tdS?"Azi":x===tmS?"Mâine":x===fromT(toT(tdS)-DAY)?"Ieri":WD[wdx];return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${lab}</span><b>${dm(x)}</b></button>`}).join("")}</div>
     <div class="clttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
     ${live.length?`<div class="clbig"><div class="ok"><b>${nDone}</b><span>curățat</span></div><div><b>${nLeft}</b><span>rămas</span></div></div>
@@ -6186,15 +6272,16 @@ function renderCln(){
   if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><b>Mâine ${tr.length} ${plural(tr.length,"curățenie","curățenii","curățenii")} — netrimis</b><small>Seara trimite menajerei lista pentru mâine</small></div><em>›</em></button>`}
   if(d===tmS)h+=`<p class="small" style="margin:10px 2px 0">Lista pentru mâine se trimite seara. Dacă ziua se schimbă ceva (o plecare nouă, altă oră) — apare «Trimite modificările».</p>`;
   // maids: two per row, tap = works that day / how paid / contact
-  if(LIGHT()){h+=`<div class="cl2-sec"><h3>Echipa · ${dm(d)}</h3></div><div class="cl2-team">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length;return `<button type="button" class="${on?"on":""}" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}${on?"<em></em>":""}</span><b>${esc(st.name)}</b><small>${on?(n?n+" ap.":"de tură"):"zi liberă"}</small></button>`}).join("")}<button type="button" class="add" id="addst-open" aria-label="Adaugă o menajeră"><span class="ava">+</span><b>Adaugă</b><small>menajeră</small></button></div>${clnAddSt?`<div class="card" style="margin:10px 0;padding:12px"><b>Menajeră nouă</b><p class="small" style="margin:4px 0 8px">Va funcționa imediat ${dm(d)}. Plata, telefonul și mesageria le setezi apăsând pe ea.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`:""}`}
+  if(LIGHT())h+=clnBoard(d,rows);
+  else if(false){h+=`<div class="cl2-sec"><h3>Echipa · ${dm(d)}</h3></div><div class="cl2-team">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length;return `<button type="button" class="${on?"on":""}" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}${on?"<em></em>":""}</span><b>${esc(st.name)}</b><small>${on?(n?n+" ap.":"de tură"):"zi liberă"}</small></button>`}).join("")}<button type="button" class="add" id="addst-open" aria-label="Adaugă o menajeră"><span class="ava">+</span><b>Adaugă</b><small>menajeră</small></button></div>${clnAddSt?`<div class="card" style="margin:10px 0;padding:12px"><b>Menajeră nouă</b><p class="small" style="margin:4px 0 8px">Va funcționa imediat ${dm(d)}. Plata, telefonul și mesageria le setezi apăsând pe ea.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`:""}`}
   else h+=`<div class="mhead"><h3>Menajere · ${dm(d)}</h3><button type="button" class="maddbtn" id="addst-open" aria-label="Adaugă o menajeră">+</button></div>${clnAddSt?`<div class="card" style="margin:0 0 10px;padding:12px"><b>Menajeră nouă</b><p class="small" style="margin:4px 0 8px">Va funcționa imediat ${dm(d)}. Plata, telefonul și mesageria le setezi apăsând pe ea.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`:""}${staff.length?"":`<div class="mempty"><span>🧹</span><b>Încă nu ai menajere</b><p>Adaugă o menajeră — va primi lista curățeniilor pe zi pe WhatsApp sau Viber.</p><button type="button" class="mempty-add" data-addst="1">+ Adaugă o menajeră</button></div>`}<div class="mgrid">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length,mm=dayPayOf(st,d),ct=contactOf(st);
       return `<div class="mt2${on?" on":""}"><button type="button" class="mt2-main" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}</span><b>${esc(st.name)}</b><small>${on?`${mm.type==="none"?"fix pe lună":DPAY_T[mm.type]}${n?" · "+n+" ap.":""}`:"nu lucrează"}</small></button>${ct?`<a class="mt2-msg ${ct.app}" href="${esc(ct.url)}" target="_blank" rel="noopener" aria-label="Scrie ${esc(st.name)} în ${MSG_N[ct.app]}">${MSG_I}<i>${MSG_S[ct.app]}</i></a>`:""}</div>`}).join("")}</div>`;
-  if(staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)))h+=`<h3>${LIGHT()?"Lista pe zi":"Cine ce curăță"}</h3>`;
-  staff.filter(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)).forEach(st=>{h+=listBlock(st,rows.filter(r=>r.staff===st.id),d)});
+  if(!LIGHT()){if(staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)))h+=`<h3>Cine ce curăță</h3>`;
+  staff.filter(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id)).forEach(st=>{h+=listBlock(st,rows.filter(r=>r.staff===st.id),d)});}
   h+="";if(false)h+=`<div class="card" style="margin-top:12px;padding:12px"><b>Încă o menajeră</b><p class="small" style="margin:4px 0 8px">De exemplu un ajutor pentru azi. Fără program — lucrează doar în zilele în care o adaugi. PIN se poate seta mai târziu în ⚙.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă pe ${dm(d)}</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`
     ;
-  const orphan=rows.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)); if(orphan.length) h+=listBlock(null,orphan,d);
-  if(LIGHT()&&!staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id))&&!orphan.length)h+=`<div class="cl3-empty"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><b>${staff.length?"Azi nu e nimeni de tură":"Încă nu ai menajere"}</b><p>${staff.length?"Atinge o menajeră de mai sus ca să lucreze în această zi.":"Adaugă o menajeră — va primi lista curățeniilor."}</p></div>`;
+  const orphan=rows.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)); if(orphan.length&&!LIGHT()) h+=listBlock(null,orphan,d);
+  if(false)h+=`<div class="cl3-empty"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><b>${staff.length?"Azi nu e nimeni de tură":"Încă nu ai menajere"}</b><p>${staff.length?"Atinge o menajeră de mai sus ca să lucreze în această zi.":"Adaugă o menajeră — va primi lista curățeniilor."}</p></div>`;
   if(clnForm){const g=clnForm!=="repair";h+=`<div class="card" style="margin-top:10px"><b>${clnForm==="clean"?"Curățenie — orice apartament":g?"Curățenie generală":"Ce de reparat"}</b>
     <div class="grid2" style="margin-top:8px"><div><label class="l">Apartament</label><select id="cf-apt" style="width:100%;height:40px">${cfg.apts.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
     ${g?`<div><label class="l">Data</label><input type="date" id="cf-date" value="${d}"></div>`:""}</div>
@@ -7679,6 +7766,10 @@ document.addEventListener("click",e=>{
     if(rr){const toGen=clnPickKind==="general";if((rr.kind==="general")===toGen)return;const base=rowTask(rr);clnSaveTask({...base,kind:toGen?"general":"clean",staff_id:base.staff_id||clnPick},ds.padd+(toGen?" — generală":" — curățenie obișnuită"));return}
     const d=clnDay||todayStr();const ord=blockRows(clnPick),nt=ord.length?addH(ord[ord.length-1].eff,1):"10:00";const ex=tasks.find(x=>x.date===d&&x.apt===ds.padd&&x.status==="skip"&&(x.kind===clnPickKind||x.booking_id));
     clnSaveTask(ex?{...ex,status:"todo",staff_id:clnPick,time:nt}:{kind:clnPickKind,date:d,apt:ds.padd,staff_id:clnPick,status:"todo",time:nt},ds.padd+" — "+nt);return}
+  if(ds.cmf!=null){clnMaidF=ds.cmf;renderCln();return}
+  if(ds.cmo){const id=ds.cmo;if(clnMaidF===id){clnMaidF="";clnMaidOpen.delete(id)}else clnMaidOpen.has(id)?clnMaidOpen.delete(id):clnMaidOpen.add(id);renderCln();return}
+  if(ds.lsendall){const d=clnDay||todayStr(),live=(window._clnRows||[]).filter(r=>r.status!=="skip"),ids=[...new Set(live.filter(r=>!r.sent&&r.staff).map(r=>r.staff))];t.disabled=true;
+    (async()=>{let n=0;for(const id of ids){try{await api("kv_list_send",{date:d,staff_id:id});n++}catch(_){}}await reload();toast(`Trimis: ${n} ${plural(n,"listă","liste","liste")}`)})();return}
   if(ds.lsend){const d=clnDay||todayStr();t.disabled=true;api("kv_list_send",{date:d,staff_id:ds.lsend}).then(async r=>{clnPick=null;await reload();toast(`Trimis ${stName(ds.lsend)}: ${r.n} ${plural(r.n,"apartament","apartamente","apartamente")}`)}).catch(()=>{t.disabled=false;toast("Nu s-a trimis")});return}
   if(ds.clnnew){clnForm=ds.clnnew;renderCln();return}
   if(t.id==="cf-cancel"){clnForm=null;renderCln();return}

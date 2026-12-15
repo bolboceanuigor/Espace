@@ -395,5 +395,18 @@
 "Добавь горничную — ей будет уходить список уборок.": "Add a housekeeper — she will get the cleaning list.",
 "Сегодня никто не на смене": "Nobody on shift today",
 "Номера": "Rooms",
-"нет уборок": "no cleanings"
+"нет уборок": "no cleanings",
+"Нажми «+», чтобы добавить, или открой горничную и отметь, что она работает.": "Tap + to add one, or open a housekeeper and mark her as working.",
+"Отправить все списки": "Send all lists",
+"Предыдущий день": "Previous day",
+"Следующий день": "Next day",
+"без горничной": "unassigned",
+"Без горничной": "Unassigned",
+"Кто убирает": "Who cleans",
+"отправлено": "sent",
+"Назначить": "Assign",
+"списков": "lists",
+"списка": "lists",
+"список": "list",
+"Кто?": "Who?"
 }
