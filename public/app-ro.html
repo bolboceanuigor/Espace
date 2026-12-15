@@ -2760,6 +2760,82 @@ html.rc #v-cln .lrc .la>span{font-size:12.5px;color:#8d88a3}
 html.rc #v-cln .lstart{display:none}
 html.rc #v-cln .cl3-empty{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #efecf7;padding:26px 18px;text-align:center;margin-top:12px}
 html.rc #v-cln .cl3-empty span{font-size:34px}html.rc #v-cln .cl3-empty b{display:block;color:#2e2a5c;font-size:17px;margin-top:6px}html.rc #v-cln .cl3-empty p{color:#8d88a3;font-size:14px;margin:6px 0 0}
+/* ===== Cleanings v5: restrained, professional (borders not shadows, one accent, no emoji) ===== */
+html.rc #v-cln{--pv:#6d28d9;--pv-soft:#f3effd;--ink:#1f1d2b;--ink2:#5f5b72;--ink3:#9a96ab;--ln:#e9e7f0;--bg2:#f7f6fa}
+html.rc #v-cln *{letter-spacing:0}
+html.rc #v-cln .cl2-days{gap:6px}
+html.rc #v-cln .cl2-days button{flex:0 0 46px!important;height:58px!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;border:1px solid var(--ln)!important}
+html.rc #v-cln .cl2-days button span{font-size:10.5px!important;color:var(--ink3)!important;font-weight:500!important}
+html.rc #v-cln .cl2-days button b{font-size:17px!important;color:var(--ink)!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+html.rc #v-cln .cl2-days button i{background:transparent!important;color:var(--ink3)!important;font-size:10px!important;height:12px!important;min-width:0!important;padding:0!important}
+html.rc #v-cln .cl2-days button i.z{display:none}
+html.rc #v-cln .cl2-days button.td b{color:var(--pv)!important}
+html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"]{background:var(--pv)!important;border-color:var(--pv)!important;box-shadow:none!important}
+html.rc:root[data-skin] #v-cln .cl2-days button[aria-pressed="true"] i{color:rgba(255,255,255,.8)!important;background:transparent!important}
+html.rc #v-cln .cl2-stats{display:flex!important;gap:0!important;background:#fff;border:1px solid var(--ln);border-radius:14px;margin-top:12px;overflow:hidden}
+html.rc #v-cln .cl2-stats div{flex:1;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:10px 14px!important;border-left:1px solid var(--ln)}
+html.rc #v-cln .cl2-stats div:first-child{border-left:0}
+html.rc #v-cln .cl2-stats b{font-size:20px!important;font-weight:700!important;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+html.rc #v-cln .cl2-stats .ok b,html.rc #v-cln .cl2-stats .warn b{color:var(--ink)!important}
+html.rc #v-cln .cl2-stats span{font-size:12px!important;color:var(--ink3)!important;font-weight:500!important}
+html.rc #v-cln .cl2-bar{height:4px!important;background:var(--ln)!important;margin-top:10px}html.rc #v-cln .cl2-bar i{background:var(--pv)!important}
+html.rc #v-cln .cl2 .clst{background:transparent!important;padding:0!important;margin-top:8px;color:var(--ink2)!important;font-weight:500!important;font-size:12.5px!important;align-items:center;gap:6px}
+html.rc #v-cln .cl2 .clst.warn{color:#b45309!important}html.rc #v-cln .cl2 .clst.ok{color:#15803d!important}
+html.rc #v-cln .cl2-none{background:#fff!important;border:1px solid var(--ln);box-shadow:none!important;border-radius:14px;padding:14px!important}
+html.rc #v-cln .cl2-none span{color:var(--ink3);display:grid}html.rc #v-cln .cl2-none b{font-size:15px!important;color:var(--ink)!important}html.rc #v-cln .cl2-none small{font-size:12.5px!important;color:var(--ink3)!important}
+/* tabs: underline */
+html.rc #v-cln .cl3-tabs{background:var(--bg,#f4f3f8)!important;border-radius:0!important;padding:0!important;gap:0!important;border-bottom:1px solid var(--ln);margin:14px -16px 4px!important;padding:0 16px!important;display:flex!important}
+html.rc #v-cln .cl3-tabs button{flex:0 0 auto;height:42px!important;border-radius:0!important;padding:0 2px!important;margin-right:22px;font-size:14px!important;font-weight:600!important;color:var(--ink3)!important;border-bottom:2px solid transparent!important}
+html.rc #v-cln .cl3-tabs i{background:var(--bg2)!important;color:var(--ink2)!important;font-size:10.5px!important;font-weight:600}
+html.rc:root[data-skin] #v-cln .cl3-tabs button[aria-pressed="true"]{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border-bottom:2px solid var(--pv)!important;border-radius:0!important}
+html.rc:root[data-skin] #v-cln .cl3-tabs button[aria-pressed="true"] i{background:var(--pv-soft)!important;color:var(--pv)!important}
+/* section labels */
+html.rc #v-cln .cl2-sec h3,html.rc #v-cln #cln-body>h3{font-size:11.5px!important;color:var(--ink3)!important;font-weight:600!important;letter-spacing:.05em!important;margin:18px 2px 8px!important}
+/* team */
+html.rc #v-cln .cl2-team{gap:6px!important}
+html.rc #v-cln .cl2-team button{flex-direction:row!important;min-width:0!important;max-width:none!important;border-radius:999px!important;padding:5px 12px 5px 5px!important;box-shadow:none!important;border:1px solid var(--ln)!important;gap:8px!important;background:#fff!important}
+html.rc #v-cln .cl2-team .ava{width:28px!important;height:28px!important;font-size:12px!important;background:var(--bg2)!important;color:var(--ink2)!important}
+html.rc #v-cln .cl2-team .on .ava{background:var(--pv)!important;color:#fff!important}
+html.rc #v-cln .cl2-team .ava em{width:8px!important;height:8px!important}
+html.rc #v-cln .cl2-team b{font-size:13.5px!important;font-weight:600!important;color:var(--ink)!important}html.rc #v-cln .cl2-team small{font-size:12px!important;color:var(--ink3)!important;font-weight:500!important}
+html.rc #v-cln .cl2-team .on small{color:var(--ink3)!important}
+html.rc #v-cln .cl2-team .add{border-style:dashed!important}html.rc #v-cln .cl2-team .add .ava{background:var(--pv-soft)!important;color:var(--pv)!important;font-size:16px!important}html.rc #v-cln .cl2-team .add small{display:none}
+/* maid list card: one card, rows divided by hairlines */
+html.rc #v-cln #cln-body>.card{border-radius:16px!important;box-shadow:none!important;border:1px solid var(--ln)!important;padding:0!important;overflow:hidden;margin-top:10px!important}
+html.rc #v-cln .clh{padding:12px 14px;border-bottom:1px solid var(--ln);margin:0!important}
+html.rc #v-cln .stname{font-size:15px!important;font-weight:700!important;color:var(--ink)!important}
+html.rc #v-cln .stname .ava{width:28px!important;height:28px!important;font-size:12px!important;background:var(--pv)!important}
+html.rc #v-cln .pill.ok{background:#ecfdf3!important;color:#15803d!important;font-size:11.5px!important;font-weight:600!important;padding:2px 8px!important}
+html.rc #v-cln .lrc{background:#fff!important;border-radius:0!important;margin:0!important;padding:10px 14px!important;border-bottom:1px solid var(--ln)!important}
+html.rc #v-cln .lrc.done{background:#fafdfb!important}
+html.rc #app #v-cln .lrc .ltm{width:68px!important;min-width:68px!important;height:34px!important;background:var(--bg2)!important;box-shadow:none!important;border-radius:8px!important;font-size:14px!important;font-weight:600!important;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+html.rc #v-cln .lrc .la b{font-size:15px!important;font-weight:600!important;color:var(--ink)!important}
+html.rc #v-cln .lrc .la>span{font-size:12.5px!important;color:var(--ink3)!important}
+html.rc #v-cln .la em{color:#b45309!important;font-weight:600!important}
+html.rc #v-cln .ldeep{display:inline-flex;align-items:center;gap:4px;color:var(--ink2)!important;font-size:12.5px}
+html.rc #v-cln .lrc .lok{width:30px!important;height:30px!important;box-shadow:none!important;border:1.5px solid #cfcbdc!important;color:transparent!important;font-size:14px!important;background:#fff!important}
+html.rc #v-cln .lrc.done .lok{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+html.rc #v-cln .lfoot{padding:10px 14px;margin:0!important;display:flex;align-items:center;justify-content:space-between}
+html.rc #v-cln .lfoot .btn{min-height:34px!important;height:34px;font-size:13.5px!important;background:transparent!important;color:var(--pv)!important;padding:0 4px!important}
+html.rc #v-cln .lcopy{width:34px;height:34px;background:var(--bg2)!important}
+html.rc #v-cln .sendbtn{margin:0 14px 14px!important;width:calc(100% - 28px)!important;height:44px!important;background:var(--pv)!important;box-shadow:none!important;border-radius:12px!important;font-size:14.5px!important;font-weight:600!important}
+html.rc #v-cln .sendbtn i{width:auto!important;height:auto!important;background:transparent!important}
+html.rc #v-cln #cln-body>.card>.small{padding:10px 14px}
+html.rc #v-cln .clnext{background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;border-radius:14px!important;color:var(--ink)}
+html.rc #v-cln .clnext span{color:var(--pv);display:grid}
+html.rc #v-cln .cl3-empty{border-radius:16px!important;box-shadow:none!important;border:1px solid var(--ln)}html.rc #v-cln .cl3-empty span{color:var(--ink3);display:grid;place-items:center}
+html.rc #v-cln .cl3-empty b{font-size:15px!important;color:var(--ink)!important}html.rc #v-cln .cl3-empty p{font-size:13px!important}
+/* rooms + pay: same restraint */
+html.rc #v-cln .rm{box-shadow:none!important;border:1px solid var(--ln)!important;border-radius:12px!important}
+html.rc #v-cln .rm.bad{background:#fff!important;border-color:#f6d3da!important}
+html.rc #v-cln .rm b{font-size:14px!important;font-weight:600!important;color:var(--ink)!important}
+html.rc #v-cln .rmchips button{box-shadow:none!important;border:1px solid var(--ln)!important;font-weight:600!important;height:32px!important;font-size:13px!important}
+html.rc #v-cln .rmchips button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+html.rc #v-cln .pjwrap,html.rc #v-cln .deepwrap{box-shadow:none!important;border:1px solid var(--ln)!important;border-radius:16px!important}
+html.rc #v-cln .pj-ic,html.rc #v-cln .dp-ic{background:var(--bg2)!important;color:var(--ink2)!important;border-radius:10px!important;width:36px!important;height:36px!important}
+html.rc #v-cln .pc-add{border:1px solid var(--ln)!important;border-radius:10px!important;color:var(--pv)!important;height:40px!important;font-weight:600!important}
+html.rc #v-cln .btn.primary{background:var(--pv)!important;box-shadow:none!important;border-radius:10px!important}
+html.rc #v-cln .btn{border-radius:10px!important}
 </style>
 <script>/* JS errors go to admin → Sănătate (a few per visit) */(function(){var n=0,seen={};function rep(m,a){m=String(m||"").slice(0,300);if(!m||/^Script error/.test(m)||seen[m]||++n>5)return;seen[m]=1;try{fetch("/api/client_error",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"app",msg:m,at:String(a||"").slice(0,160)})})}catch(e){}}addEventListener("error",function(e){rep(e.message,(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.code||r.name==="AbortError"))return;rep(r&&r.message||r,"promise")})})();</script>
 </head>
@@ -5876,7 +5952,7 @@ function listBlock(st,rows,d){
     ${vis.length?`<div class="lstart">Început la <b>${esc(vis[0].eff)}</b>${vis.length>1?` · ultima pe ${esc(vis[vis.length-1].eff)}`:""}</div>`:""}`;
   const dp=st?deepPlan(vis.filter(r=>r.kind!=="general").map(r=>r.apt),d,deepN()):{};
   h+=vis.length?vis.map((r,j)=>{const i=window._clnRows.indexOf(r),done=r.status==="done",key=r.apt+"|"+r.kind+"|"+(r.b?r.b.id:r.t?.id||""),open=clnOpenRow===key;return `<div class="lrc${done?" done":""}${open?" open":""}">
-    <span class="lnum">${j+1}</span><button type="button" class="la" data-lexp="${esc(key)}"><b>${esc(r.apt)}</b><span>${r.kind==="general"?(()=>{const lg=lastGen(r.apt,clnDay||todayStr());return "<b class=\"lgen\">generală</b>"+(lg?" · trecută "+dm(lg):"")})():r.manual?"curățenie":r.between?"între sosiri":"plecare"}${r.inToday?" · ⚡ sosire":""}${!r.sent?" · <em>netrim.</em>":""} <i>${open?"▴":"▾"}</i></span>${(dp[r.apt]||[]).length?`<span class="ldeep">🚩 ${esc(dp[r.apt].map(x=>x.text.split(/[—(]/)[0].trim()).join(" · "))}</span>`:""}</button>
+    <span class="lnum">${j+1}</span><button type="button" class="la" data-lexp="${esc(key)}"><b>${esc(r.apt)}</b><span>${r.kind==="general"?(()=>{const lg=lastGen(r.apt,clnDay||todayStr());return "<b class=\"lgen\">generală</b>"+(lg?" · trecută "+dm(lg):"")})():r.manual?"curățenie":r.between?"între sosiri":"plecare"}${r.inToday?" · ⚡ sosire":""}${!r.sent?" · <em>netrim.</em>":""} <i>${open?"▴":"▾"}</i></span>${(dp[r.apt]||[]).length?`<span class="ldeep"><svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg> ${esc(dp[r.apt].map(x=>x.text.split(/[—(]/)[0].trim()).join(" · "))}</span>`:""}</button>
     <input type="time" class="ltm" data-ltime="${i}" value="${esc(r.eff)}" aria-label="Ora"><button type="button" class="lok${done?" on":""}" data-lok="${i}" aria-label="${done?"Readu":"Curățat"}">${done?"↺":"✓"}</button>
     ${open?`<div class="lact"><button type="button" data-lmv="${i}" data-dir="-1" ${j===0?"disabled":""} aria-label="Mai sus">↑</button><button type="button" data-lmv="${i}" data-dir="1" ${j===vis.length-1?"disabled":""} aria-label="Mai jos">↓</button>
       ${staff.length>1?`<select data-lwho="${i}" aria-label="Cine">${staff.map(x=>`<option value="${esc(x.id)}" ${x.id===r.staff?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`:`<span style="flex:1"></span>`}
@@ -6082,13 +6158,13 @@ function renderCln(){
   const wd=new Date(toT(d)).getUTCDay(), duty=dutyOf(d);
   const live=rows.filter(r=>r.status!=="skip"),nDone=live.filter(r=>r.status==="done").length,nLeft=live.length-nDone,nUnsent=live.filter(r=>!r.sent).length,wasSentAny=live.some(r=>r.sent);
   const tdS=todayStr(),tmS=fromT(toT(tdS)+DAY),lbl=d===tdS?"Azi":d===tmS?"Mâine":d===fromT(toT(tdS)-DAY)?"Ieri":"";
-  const sendLine=!live.length?"":nUnsent?`<span class="clst warn">📨 ${wasSentAny?"sunt modificări — netrimise":"lista încă nu e trimisă"} · ${nUnsent}</span>`:`<span class="clst ok">✓ lista e trimisă</span>`;
+  const sendLine=!live.length?"":nUnsent?`<span class="clst warn"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg> ${wasSentAny?"sunt modificări — netrimise":"lista încă nu e trimisă"} · ${nUnsent}</span>`:`<span class="clst ok">✓ lista e trimisă</span>`;
   const cntOf=x=>{const k=Math.round((toT(x)-toT(tdS))/DAY);if(k<-3||k>10)return -1;try{return dayRows(x).filter(r=>r.status!=="skip").length}catch(_){return -1}};
   const hero2=`<section class="cl2">
     <div class="cl2-days" id="cl-days">${Array.from({length:63},(_,k)=>fromT(toT(tdS)+(k-31)*DAY)).map(x=>{const wdx=new Date(toT(x)).getUTCDay(),n=cntOf(x);return `<button type="button" data-clnto="${x}" aria-pressed="${x===d}" class="${x===tdS?"td":""}"><span>${x===tdS?"Azi":x===tmS?"Mâine":WD[wdx]}</span><b>${+x.slice(8)}</b>${n>0?`<i>${n}</i>`:n===0?`<i class="z"></i>`:""}</button>`}).join("")}</div>
     <div class="cl2-ttl">${lbl?lbl+" · ":""}${WD[wd]} ${dm(d)}</div>
     ${live.length?`<div class="cl2-stats"><div><b>${live.length}</b><span>${plural(live.length,"curățenie","curățenii","curățenii")}</span></div><div class="ok"><b>${nDone}</b><span>curățat</span></div><div class="${nLeft?"warn":"ok"}"><b>${nLeft}</b><span>rămas</span></div></div>
-      <div class="cl2-bar"><i style="width:${Math.round(nDone/live.length*100)}%"></i></div>`:`<div class="cl2-none"><span>✨</span><div><b>Nicio curățenie</b><small>în această zi nu pleacă nimeni</small></div></div>`}
+      <div class="cl2-bar"><i style="width:${Math.round(nDone/live.length*100)}%"></i></div>`:`<div class="cl2-none"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><div><b>Nicio curățenie</b><small>în această zi nu pleacă nimeni</small></div></div>`}
     ${sendLine}</section>`;
   const owT=(()=>{try{return owedAll().reduce((a,o)=>a+Math.max(0,o.owed),0)}catch(_){return 0}})();
   const tabs3=`<div class="cl3-tabs">${[["list","Curățenii",live.length||""],["rooms","Camere",""],["pay","Plată",owT?fmt0(owT):""]].map(([k,l,n])=>`<button type="button" data-ct3="${k}" aria-pressed="${clnT3===k}">${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}</div>`;
@@ -6100,7 +6176,7 @@ function renderCln(){
     ${sendLine}
   </section>`);
   if(d===tdS||LIGHT())h+=`<div id="rooms-box">${roomsHtml()}</div>`;
-  if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span>🌙</span><div><b>Mâine ${tr.length} ${plural(tr.length,"curățenie","curățenii","curățenii")} — netrimis</b><small>Seara trimite menajerei lista pentru mâine</small></div><em>›</em></button>`}
+  if(d===tdS&&new Date().getHours()>=16){const tr=dayRows(tmS).filter(r=>r.status!=="skip"),tu=tr.filter(r=>!r.sent).length;if(tr.length&&tu)h+=`<button type="button" class="clnext" data-clnto="${tmS}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><b>Mâine ${tr.length} ${plural(tr.length,"curățenie","curățenii","curățenii")} — netrimis</b><small>Seara trimite menajerei lista pentru mâine</small></div><em>›</em></button>`}
   if(d===tmS)h+=`<p class="small" style="margin:10px 2px 0">Lista pentru mâine se trimite seara. Dacă ziua se schimbă ceva (o plecare nouă, altă oră) — apare «Trimite modificările».</p>`;
   // maids: two per row, tap = works that day / how paid / contact
   if(LIGHT()){h+=`<div class="cl2-sec"><h3>Echipa · ${dm(d)}</h3></div><div class="cl2-team">${staff.map(st=>{const on=isDuty(st,d),n=rows.filter(r=>r.staff===st.id&&r.status!=="skip").length;return `<button type="button" class="${on?"on":""}" data-mopen="${esc(st.id)}"><span class="ava">${esc(st.name.slice(0,1))}${on?"<em></em>":""}</span><b>${esc(st.name)}</b><small>${on?(n?n+" ap.":"de tură"):"zi liberă"}</small></button>`}).join("")}<button type="button" class="add" id="addst-open" aria-label="Adaugă o menajeră"><span class="ava">+</span><b>Adaugă</b><small>menajeră</small></button></div>${clnAddSt?`<div class="card" style="margin:10px 0;padding:12px"><b>Menajeră nouă</b><p class="small" style="margin:4px 0 8px">Va funcționa imediat ${dm(d)}. Plata, telefonul și mesageria le setezi apăsând pe ea.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`:""}`}
@@ -6111,7 +6187,7 @@ function renderCln(){
   h+="";if(false)h+=`<div class="card" style="margin-top:12px;padding:12px"><b>Încă o menajeră</b><p class="small" style="margin:4px 0 8px">De exemplu un ajutor pentru azi. Fără program — lucrează doar în zilele în care o adaugi. PIN se poate seta mai târziu în ⚙.</p><div style="display:flex;gap:6px"><input type="text" id="addst-name" placeholder="Nume" style="flex:1"><button class="btn primary" id="addst-save">Adaugă pe ${dm(d)}</button></div><button type="button" class="linkbtn" id="addst-x" style="margin-top:6px">Anulare</button></div>`
     ;
   const orphan=rows.filter(r=>!r.staff||!staff.some(x=>x.id===r.staff)); if(orphan.length) h+=listBlock(null,orphan,d);
-  if(LIGHT()&&!staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id))&&!orphan.length)h+=`<div class="cl3-empty"><span>🧽</span><b>${staff.length?"Azi nu e nimeni de tură":"Încă nu ai menajere"}</b><p>${staff.length?"Atinge o menajeră de mai sus ca să lucreze în această zi.":"Adaugă o menajeră — va primi lista curățeniilor."}</p></div>`;
+  if(LIGHT()&&!staff.some(st=>isDuty(st,d)||rows.some(r=>r.staff===st.id))&&!orphan.length)h+=`<div class="cl3-empty"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span><b>${staff.length?"Azi nu e nimeni de tură":"Încă nu ai menajere"}</b><p>${staff.length?"Atinge o menajeră de mai sus ca să lucreze în această zi.":"Adaugă o menajeră — va primi lista curățeniilor."}</p></div>`;
   if(clnForm){const g=clnForm!=="repair";h+=`<div class="card" style="margin-top:10px"><b>${clnForm==="clean"?"Curățenie — orice apartament":g?"Curățenie generală":"Ce de reparat"}</b>
     <div class="grid2" style="margin-top:8px"><div><label class="l">Apartament</label><select id="cf-apt" style="width:100%;height:40px">${cfg.apts.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
     ${g?`<div><label class="l">Data</label><input type="date" id="cf-date" value="${d}"></div>`:""}</div>
