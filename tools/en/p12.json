@@ -413,5 +413,11 @@
  "Пока нет сообщений": "No messages yet",
  "Сообщение": "Message",
  "не отправлено": "not sent",
- "Не удалилось": "Could not delete"
+ "Не удалилось": "Could not delete",
+ "Деньги и цифры": "Money and numbers",
+ "Просмотр": "Viewer",
+ "Проверка": "Checker",
+ "объект": "unit",
+ "объекта": "units",
+ "объектов": "units"
 }
