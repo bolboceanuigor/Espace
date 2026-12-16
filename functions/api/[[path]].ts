@@ -1739,6 +1739,27 @@ const handleApi: PagesFunction<Env> = async ({ request, env, params, waitUntil }
       await audit(db, O, c, "expense", "create", id, eLabel(v), snapOf(v, E_F));
       return json(id);
     }
+    case "kv_chat_list": { // team chat: the last 300 messages, oldest first; ?after=<iso> returns only newer ones
+      if (c.role === "prop") return json({ message: "forbidden" }, 403);
+      const after = str(body.after, 40);
+      const rows = after
+        ? await all(db, "SELECT id, user_id, author, text, created_at FROM chat_msgs WHERE org_id = ? AND created_at > ? ORDER BY created_at ASC LIMIT 300", O, after)
+        : (await all(db, "SELECT id, user_id, author, text, created_at FROM chat_msgs WHERE org_id = ? ORDER BY created_at DESC LIMIT 300", O)).reverse();
+      return json({ me: c.user.id, rows });
+    }
+    case "kv_chat_send": {
+      if (c.role === "prop") return json({ message: "forbidden" }, 403);
+      const text = str(body.text, 4000).trim();
+      if (!text) return json({ message: "empty" }, 400);
+      const id = isUuid(body.id) ? body.id : uuid(), at = new Date().toISOString();
+      await run(db, "INSERT INTO chat_msgs(id, org_id, user_id, author, text, created_at) VALUES (?,?,?,?,?,?)", id, O, c.user.id, str(c.user.name || c.user.email, 80), text, at);
+      return json({ id, user_id: c.user.id, author: c.user.name || c.user.email, text, created_at: at });
+    }
+    case "kv_chat_del": { // only your own message
+      if (!isUuid(body.id)) return json({ message: "bad_id" }, 400);
+      await run(db, "DELETE FROM chat_msgs WHERE org_id = ? AND id = ? AND user_id = ?", O, body.id, c.user.id);
+      return json(true);
+    }
     case "kv_delete_expense": {
       if (!isUuid(body.p_id)) return json({ message: "bad_id" }, 400);
       const old = await one(db, "SELECT * FROM expenses WHERE org_id = ? AND id = ?", O, body.p_id); if (await monthClosed(db, O, old?.date)) return CLOSED();

@@ -729,3 +729,6 @@ CREATE TABLE IF NOT EXISTS bookings_trash (
   deleted_by TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (org_id, id)
 );
+
+CREATE TABLE IF NOT EXISTS chat_msgs (id TEXT PRIMARY KEY, org_id TEXT NOT NULL, user_id TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', text TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS chat_org_idx ON chat_msgs(org_id, created_at);

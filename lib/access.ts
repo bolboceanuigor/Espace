@@ -9,13 +9,14 @@ export const READ_FNS = [
   "kv_owner_reports", "kv_owner_payouts", "kv_audit", "kv_contract_get", "kv_contract_preview",
   "bk_file_list", "bk_file_get", "kv_msg_list", "kv_msg_history", "kv_ical_org", "kv_contacts",
   "kv_contact_get", "kv_contacts_export", "kv_checkin_get", "kv_ical_status", "kv_guest_invoice_list",
-  "kv_discount_list", "kv_clean_info", "kv_offer_list", "kv_svc_orders", "kv_supply_list", "kv_pay_list", "kv_rooms",
+  "kv_discount_list", "kv_chat_list", "kv_clean_info", "kv_offer_list", "kv_svc_orders", "kv_supply_list", "kv_pay_list", "kv_rooms",
 ];
 export const CHECKER_FNS = ["kv_verify", "kv_month_close", "kv_month_open"];
 
 export function roleAllows(role: string, fn: string) {
   if (role === "owner") return true;
   if (role === "prop") return PROP_FNS.includes(fn);
+  if (fn === "kv_chat_send" || fn === "kv_chat_del") return true; // the whole team talks in the chat
   if (fn.startsWith("team_")) return false;
   if (role === "manager") return true;
   if (READ_FNS.includes(fn)) return true;
